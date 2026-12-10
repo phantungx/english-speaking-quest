@@ -10,6 +10,8 @@ export function loadModel(onProgress?: Progress): Promise<any> {
   if (loading) return loading;
   loading = (async () => {
     tjs = await import(/* @vite-ignore */ TJS);
+    // Khi trang được cách ly (cross-origin isolated) thì dùng nhiều luồng CPU để chấm nhanh hơn
+    if (self.crossOriginIsolated) tjs.env.backends.onnx.wasm.numThreads = Math.min(4, navigator.hardwareConcurrency || 2);
     const files: Record<string, { loaded: number; total: number }> = {};
     const model = await tjs.AutoModelForCTC.from_pretrained(MODEL_ID, {
       dtype: 'q4', device: 'wasm',

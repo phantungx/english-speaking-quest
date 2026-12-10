@@ -52,7 +52,8 @@ export async function scoreItem(item: Item, raw: Float32Array): Promise<Result> 
       if (!toks[i].punct && gap > 0.45 && silent * FRAME_SEC > 0.3) { pauses++; if (gap > 1) long++; }
     }
     const said = res.filter((w) => w.score >= 0.45).length / res.length; // tỷ lệ từ được đọc
-    const flu = clamp(rateScore - 0.12 * pauses - 0.13 * long) * clamp(said / 0.85);
+    // Trôi chảy chỉ có nghĩa khi đọc đúng nội dung: nhân hệ số theo điểm phát âm và tỷ lệ từ đọc được
+    const flu = clamp(rateScore - 0.12 * pauses - 0.13 * long) * clamp(said / 0.85) * clamp(pron / 0.75);
     metrics.push({ key: 'flu', label: 'Trôi chảy (Fluency)', max: 30, value: 30 * flu,
       detail: `Tốc độ ${rate.toFixed(1)} âm/giây, ${pauses} lần ngập ngừng giữa câu${long ? ` (${long} lần dài hơn 1 giây)` : ''}.` });
   } else metrics.push({ key: 'flu', label: 'Trôi chảy (Fluency)', max: 30, value: null, detail: 'Không chấm với từ hoặc cụm 1–2 từ.' });
@@ -94,7 +95,7 @@ export async function scoreItem(item: Item, raw: Float32Array): Promise<Result> 
     parts.push({ name: `Biên độ cao độ ${range.toFixed(1)} nửa cung${range < 2.5 ? ' (hơi đều đều)' : ''}`, v: range < 1.5 ? 0.3 : range < 2.5 ? 0.6 : range < 4 ? 0.85 : 1 });
   }
   metrics.push(parts.length
-    ? { key: 'pro', label: 'Ngữ điệu (Intonation & Prosody)', max: 30, value: 30 * mean(parts.map((p) => p.v)), detail: parts.map((p) => p.name).join('; ') + '. (Ước lượng từ cao độ và độ mạnh của giọng.)' }
+    ? { key: 'pro', label: 'Ngữ điệu (Intonation & Prosody)', max: 30, value: 30 * mean(parts.map((p) => p.v)) * clamp(pron / 0.75), detail: parts.map((p) => p.name).join('; ') + '. (Ước lượng từ cao độ và độ mạnh của giọng.)' }
     : { key: 'pro', label: 'Ngữ điệu (Intonation & Prosody)', max: 30, value: null, detail: 'Không có tiêu chí ngữ điệu đo được cho nội dung này (ví dụ từ một âm tiết).' });
 
   const got = metrics.filter((m) => m.value !== null);
