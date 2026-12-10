@@ -1,0 +1,22 @@
+import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'] });
+const ctx = await b.newContext({ viewport: { width: 1100, height: 900 }, permissions: ['microphone'] });
+const p = await ctx.newPage();
+const errs = []; p.on('pageerror', (e) => errs.push('pageerror ' + e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+await p.goto('http://127.0.0.1:4173/');
+await p.screenshot({ path: '/tmp/shots/1-welcome.png', fullPage: true });
+await p.fill('input >> nth=0', 'Nguyễn Văn An'); await p.fill('input >> nth=1', '10A1');
+await p.click('text=Khối 10'); await p.click('text=Bắt đầu hành trình');
+await p.screenshot({ path: '/tmp/shots/2-placement.png', fullPage: true });
+await p.click('text=Bỏ qua, vào Level 1');
+await p.screenshot({ path: '/tmp/shots/3-map.png', fullPage: true });
+await p.click('.node >> nth=0');
+await p.click('text=🎙️ Ghi âm'); await p.waitForTimeout(2500); await p.click('text=⏹ Dừng');
+await p.waitForTimeout(6000);
+await p.screenshot({ path: '/tmp/shots/4-level.png', fullPage: true });
+console.log(await p.locator('.practice').innerText());
+console.log(await p.locator('.modelbar').allInnerTexts());
+console.log('ERR', errs.slice(0, 8));
+// reload to verify persistence
+await p.reload(); await p.waitForTimeout(500); console.log('after reload:', (await p.locator('h1').first().innerText()));
+await b.close();
