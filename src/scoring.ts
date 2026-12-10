@@ -32,11 +32,19 @@ export async function scoreItem(item: Item, raw: Float32Array): Promise<Result> 
   const res = assessWords(lp, T, V, words);
   if (!res) throw new NoSpeechError('Bản ghi quá ngắn so với nội dung cần đọc. Hãy đọc hết câu nhé.');
 
-  // --- Pronunciation (40): điểm GOP trung bình của mọi âm vị chuẩn
+  // --- Kiểm tra nội dung: so chuỗi âm vị mô hình nghe được (giải mã tự do) với chuỗi chuẩn.
+  // Âm vị thừa (đọc khác bài, nói thêm) bị trừ, để không thể "ăn điểm" bằng cách nói bất kỳ thứ gì.
+  const canon = words.flatMap((w) => w.variants[0]);
+  const heard = greedy(lp, T, V);
+  const ins = insertions(heard, canon);
+  const extra = Math.max(0, ins - (1 + 0.15 * canon.length));
+  const content = clamp(1 - extra / canon.length);
+
+  // --- Pronunciation (40): điểm GOP trung bình của mọi âm vị chuẩn × mức khớp nội dung
   const allPh = res.flatMap((w) => w.phones);
-  const pron = mean(allPh.map((p) => p.score));
+  const pron = mean(allPh.map((p) => p.score)) * content;
   const metrics: Metric[] = [{ key: 'pron', label: 'Phát âm (Pronunciation)', max: 40, value: 40 * pron,
-    detail: `Mô hình nhận ra đúng ${allPh.filter((p) => p.score >= 0.55).length}/${allPh.length} âm vị chuẩn.` }];
+    detail: `Mô hình nhận ra đúng ${allPh.filter((p) => p.score >= 0.55).length}/${allPh.length} âm vị chuẩn.` + (content < 1 ? ` Có khoảng ${ins} âm thừa so với bài (đọc khác nội dung hoặc nói thêm), điểm bị trừ.` : '') }];
 
   // --- Fluency (30): chỉ đo khi có từ 3 từ trở lên
   const pitch = pitchTrack(x);
@@ -103,6 +111,7 @@ export async function scoreItem(item: Item, raw: Float32Array): Promise<Result> 
 
   // --- Phản hồi
   const weak: string[] = []; const tips: string[] = [];
+  if (content < 0.8) tips.push('Bản ghi có nhiều âm không thuộc nội dung bài. Hãy đọc đúng và chỉ đọc nội dung trên thẻ.');
   for (const w of res) for (const p of w.phones) if (p.score < 0.55) {
     const label = `/${p.show}/`;
     if (!weak.includes(label)) weak.push(label);
@@ -116,3 +125,28 @@ export async function scoreItem(item: Item, raw: Float32Array): Promise<Result> 
 const clean = (s: string) => s.replace(/[^A-Za-z'’ -]/g, '');
 export type { WordResult, Phone };
 export const _vocab = VOCAB;
+
+/** Giải mã tham lam CTC: chuỗi âm vị mô hình nghe được */
+function greedy(lp: Float32Array, T: number, V: number): number[] {
+  const out: number[] = []; let prev = -1;
+  for (let t = 0; t < T; t++) {
+    let b = 0; for (let v = 1; v < V; v++) if (lp[t * V + v] > lp[t * V + b]) b = v;
+    if (b !== prev && !SILENT.includes(b) && b < 40) out.push(b);
+    prev = b;
+  }
+  return out;
+}
+const SILENT = [0, 16, 40, 41, 42, 43];
+/** Số âm vị thừa khi căn chỉnh chuỗi nghe được với chuỗi chuẩn (khoảng cách Levenshtein) */
+function insertions(h: number[], c: Phone[]): number {
+  const n = h.length, m = c.length;
+  const D: number[][] = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)));
+  const I: number[][] = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, (_, j) => (j === 0 ? i : 0)));
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) {
+    const eq = h[i - 1] === c[j - 1].tok || c[j - 1].alts.includes(h[i - 1]);
+    const opts: [number, number][] = [[D[i - 1][j - 1] + (eq ? 0 : 1), I[i - 1][j - 1]], [D[i - 1][j] + 1, I[i - 1][j] + 1], [D[i][j - 1] + 1, I[i][j - 1]]];
+    opts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    [D[i][j], I[i][j]] = opts[0];
+  }
+  return I[n][m];
+}
