@@ -8,6 +8,8 @@ import { frameEnergy, pitchTrack, semitone, trimSilence, voiceActivity } from '.
 import { runModel } from './model';
 
 const LEX = lexicon as Record<string, string[]>;
+/** Bổ sung phiên âm (ARPAbet) cho từ mới, ví dụ khi giáo viên thêm học liệu. */
+export const addLexicon = (word: string, arpa: string[]) => { LEX[word.toLowerCase()] = arpa; };
 export interface Metric { key: 'pron' | 'flu' | 'pro'; label: string; max: number; value: number | null; detail: string }
 export interface WordView { shown: string; score: number; phones: { show: string; score: number; heard?: string }[]; stressOk?: boolean }
 export interface Result { total: number; stars: number; metrics: Metric[]; words: WordView[]; tips: string[]; weak: string[]; seconds: number }
