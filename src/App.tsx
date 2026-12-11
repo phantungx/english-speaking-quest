@@ -3,7 +3,7 @@ import { WORLDS, ZONES, PLACEMENT, plain, type Item, type Level } from './conten
 import { load, save, newProfile, touchStreak, toCSV, type DB, type Grade, type Profile } from './store';
 import { Recorder, toWav, decodeFile } from './audio';
 import { scoreItem, starsFor, NoSpeechError, type Result } from './scoring';
-import { loadModel } from './model';
+import { loadModel, modelCached } from './model';
 
 type Screen = 'welcome' | 'placement' | 'map' | 'level' | 'profile' | 'about';
 
@@ -85,9 +85,18 @@ function PracticeCard({ item, model, onResult, compact }: { item: Item; model: M
   async function startRec() {
     setErr(''); setRes(null); model.start();
     try {
-      const r = new Recorder(); r.onLevel = (v) => setLevel(Math.min(1, v * 8));
+      const r = new Recorder();
+      // Tự dừng khi em đọc xong: đã có tiếng nói, rồi im lặng một quãng thì dừng và chấm ngay
+      const t0 = Date.now(), quiet = plain(item.text).length > 60 ? 1800 : 1200;
+      let floor = 1, spoke = 0, lastLoud = 0;
+      r.onLevel = (v) => {
+        setLevel(Math.min(1, v * 8));
+        const now = Date.now() - t0;
+        if (now < 400) { floor = Math.min(floor, v); return; }
+        if (v > Math.max(floor * 4, 0.015)) { if (!spoke) spoke = now; lastLoud = now; }
+        if (spoke && lastLoud - spoke > 300 && now - lastLoud > quiet) stopRec();
+      };
       await r.start(); rec.current = r; setPhase('rec'); setSecs(0);
-      const t0 = Date.now();
       timer.current = window.setInterval(() => { const s = (Date.now() - t0) / 1000; setSecs(s); if (s >= 30) stopRec(); }, 200);
     } catch (e: any) {
       setErr(e?.name === 'NotAllowedError' ? 'Trình duyệt chưa cho phép dùng micro. Bấm vào biểu tượng ổ khóa cạnh địa chỉ web và cho phép Micro.'
@@ -125,6 +134,7 @@ function PracticeCard({ item, model, onResult, compact }: { item: Item; model: M
         {audio && phase !== 'rec' && <button className="btn ghost" onClick={() => new Audio(audio.url).play()}>▶️ Nghe lại giọng em</button>}
       </div>
       {phase === 'rec' && <div className="meter" aria-hidden="true"><i style={{ width: `${level * 100}%` }} /></div>}
+      {phase === 'rec' && <p className="note">Đọc xong em cứ im lặng, máy sẽ tự dừng và chấm.</p>}
       {phase === 'scoring' && <p className="note">{model.state === 'ready' ? 'Đang chấm…' : `Đang chờ bộ chấm tải xong (${model.pct.toFixed(0)}%)…`}</p>}
       {err && <p className="err">{err}</p>}
       {!compact && <label className="filepick">Hoặc chọn file ghi âm có sẵn <input type="file" accept="audio/*" onChange={(e) => fromFile(e.target.files?.[0])} /></label>}
@@ -298,6 +308,10 @@ function LevelView({ level, profile, model, onFinish, onBack }: { level: Level; 
   const [i, setI] = useState(0);
   const [best, setBest] = useState<(Result | null)[]>(() => level.items.map(() => null));
   const [end, setEnd] = useState<number | null>(null);
+  const [auto, setAuto] = useState(false);
+  const autoT = useRef(0);
+  useEffect(() => () => clearTimeout(autoT.current), []);
+  useEffect(() => { clearTimeout(autoT.current); setAuto(false); }, [i]);
   const r = best[i];
   const finish = () => { const s = Math.round(best.reduce((a, b) => a + (b?.total ?? 0), 0) / level.items.length); setEnd(s); onFinish(s, best.filter(Boolean) as Result[]); };
   if (end !== null) {
@@ -324,8 +338,14 @@ function LevelView({ level, profile, model, onFinish, onBack }: { level: Level; 
       <Buddy text={level.tip} mood="think" />
       <ModelBar m={model} />
       <div className="dots">{level.items.map((_, k) => <button key={k} className={`dot ${k === i ? 'cur' : ''} ${best[k] ? (best[k]!.total >= 60 ? 'pass' : 'fail') : ''}`} onClick={() => setI(k)} aria-label={`Câu ${k + 1}`}>{k + 1}</button>)}</div>
-      <PracticeCard item={level.items[i]} model={model} onResult={(res) => setBest((b) => { const c = [...b]; if (!c[i] || res.total >= c[i]!.total) c[i] = res; return c; })} />
-      {r && <p className="note">Điểm cao nhất của câu này: {r.total}. Em có thể ghi âm lại không giới hạn.</p>}
+      <PracticeCard item={level.items[i]} model={model} onResult={(res) => {
+        setBest((b) => { const c = [...b]; if (!c[i] || res.total >= c[i]!.total) c[i] = res; return c; });
+        // Đạt thì tự chuyển sang câu chưa làm tiếp theo sau 2 giây
+        const next = level.items.findIndex((_, k) => k > i && !best[k]);
+        if (res.total >= 60 && next > 0) { setAuto(true); autoT.current = window.setTimeout(() => setI(next), 2000); }
+      }} />
+      {auto && <p className="note good">Đạt! Đang chuyển sang câu tiếp theo… <button className="btn ghost small" onClick={() => { clearTimeout(autoT.current); setAuto(false); }}>Ở lại câu này</button></p>}
+      {r && !auto && <p className="note">Điểm cao nhất của câu này: {r.total}. Em có thể ghi âm lại không giới hạn.</p>}
       <div className="row">
         {i > 0 && <button className="btn ghost" onClick={() => setI(i - 1)}>← Câu trước</button>}
         {i + 1 < level.items.length
@@ -403,6 +423,8 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>('welcome');
   const [level, setLevel] = useState<Level | null>(null);
   const model = useModel();
+  // Máy đã từng tải bộ chấm thì nạp sẵn ngay khi mở trang, để câu đầu tiên chấm được ngay
+  useEffect(() => { modelCached().then((c) => { if (c) model.start(); }); }, []);
   useEffect(() => { load().then((d) => { setDb(d); if (d.active && d.profiles.some((p) => p.id === d.active)) setScreen('map'); }); }, []);
   if (!db) return <p className="band">Đang mở…</p>;
   const profile = db.profiles.find((p) => p.id === db.active);

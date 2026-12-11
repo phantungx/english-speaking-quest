@@ -133,3 +133,4 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .ztab small{font-weight:400;color:var(--mute)}
 .ztab.on{border-color:var(--acc);background:var(--acc);color:#fff}.ztab.on small{color:rgba(255,255,255,.9)}
 .ztab:disabled{opacity:.55;cursor:not-allowed}
+.note.good{color:var(--good);font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
