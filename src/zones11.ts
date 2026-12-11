@@ -1,0 +1,268 @@
+// Khối 11 · Khu vực 2 và 3. Nội dung tự biên soạn theo chủ đề các Unit học kỳ 1
+// (A long and healthy life, The generation gap, Cities of the future, ASEAN and Viet Nam, Global warming)
+// và một số chủ đề học sinh yêu thích. Không sao chép văn bản sách giáo khoa.
+import type { Level } from './content';
+
+// Khu vực 2 · Word Explorer
+export const g11z2: Level[] = [
+  {
+    id: 'D2-01', title: 'Sống khỏe, sống lâu', titleEn: 'A long and healthy life', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'Chú ý /θ/ trong "healthy", "health"; /l/ cuối trong "lifestyle". Trọng âm: NU-tri-ent, life-EX-pec-tan-cy... đọc chậm từng âm tiết rồi tăng tốc.',
+    tip: 'Đọc thật khỏe khoắn như huấn luyện viên thể hình nhé!',
+    items: [
+      { text: 'healthy lifestyle', ipa: '/ˈhelθi ˈlaɪfstaɪl/', vi: 'lối sống lành mạnh', focus: ['/θ/', '/l/ cuối'] },
+      { text: 'balanced diet', ipa: '/ˈbælənst ˈdaɪət/', vi: 'chế độ ăn cân bằng', focus: ['-ed /t/', 'cụm phụ âm cuối'] },
+      { text: 'life expectancy', ipa: '/laɪf ɪkˈspektənsi/', vi: 'tuổi thọ trung bình', focus: ['trọng âm', 'cụm phụ âm'] },
+      { text: 'work out regularly', ipa: '/wɜːrk aʊt ˈreɡjələrli/', vi: 'tập thể dục đều đặn', focus: ['nối âm', 'trọng âm'] },
+      { text: 'Fresh vegetables are full of vitamins and fibre.', vi: 'Rau tươi chứa nhiều vitamin và chất xơ.', tune: 'fall', focus: ['/v/', 'cụm phụ âm'] },
+      { text: 'Getting enough sleep is good for your body and mind.', vi: 'Ngủ đủ giấc tốt cho cả cơ thể lẫn tinh thần.', tune: 'fall', focus: ['/iː/', 'nhịp điệu'] },
+    ],
+  },
+  {
+    id: 'D2-02', title: 'Khoảng cách thế hệ', titleEn: 'The generation gap', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'gen-er-A-tion, con-SER-va-tive, TRA-di-tion-al: đuôi -tion nhấn âm tiết ngay trước. /dʒ/ trong "generation" bật mạnh và rung.',
+    tip: 'Bố mẹ em có nghĩ khác em về tóc tai, quần áo không? Chủ đề này dành cho em đó!',
+    items: [
+      { text: 'generation gap', ipa: '/ˌdʒenəˈreɪʃən ɡæp/', vi: 'khoảng cách thế hệ', focus: ['/dʒ/', 'trọng âm'] },
+      { text: 'extended family', ipa: '/ɪkˈstendɪd ˈfæməli/', vi: 'gia đình nhiều thế hệ', focus: ['-ed /ɪd/', 'cụm phụ âm'] },
+      { text: 'conservative', ipa: '/kənˈsɜːrvətɪv/', vi: 'bảo thủ', focus: ['trọng âm', '/v/'] },
+      { text: 'respect each other', ipa: '/rɪˈspekt iːtʃ ˈʌðər/', vi: 'tôn trọng lẫn nhau', focus: ['nối âm', '/ð/'] },
+      { text: 'My grandparents have very different views from mine.', vi: 'Ông bà tôi có quan điểm rất khác tôi.', tune: 'fall', focus: ['/v/', '-s /z/'] },
+      { text: 'Teenagers often want more freedom to make their own choices.', vi: 'Thanh thiếu niên thường muốn tự do hơn để tự đưa ra lựa chọn.', tune: 'fall', focus: ['/dʒ/', 'cụm phụ âm'] },
+    ],
+  },
+  {
+    id: 'D2-03', title: 'Thành phố tương lai', titleEn: 'Cities of the future', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'SMART ci-ty, sus-TAIN-a-ble, IN-fra-struc-ture. Chú ý cụm /str/ trong "infrastructure" đọc liền, không chèn nguyên âm.',
+    tip: 'Thành phố trong mơ của em có xe bay không?',
+    items: [
+      { text: 'smart city', ipa: '/smɑːrt ˈsɪti/', vi: 'thành phố thông minh', focus: ['cụm phụ âm', '/t/ cuối'] },
+      { text: 'sustainable', ipa: '/səˈsteɪnəbəl/', vi: 'bền vững', focus: ['trọng âm', 'cụm phụ âm'] },
+      { text: 'infrastructure', ipa: '/ˈɪnfrəstrʌktʃər/', vi: 'cơ sở hạ tầng', focus: ['cụm phụ âm', 'trọng âm'] },
+      { text: 'public transport', ipa: '/ˈpʌblɪk ˈtrænspɔːrt/', vi: 'phương tiện công cộng', focus: ['cụm phụ âm', 'trọng âm'] },
+      { text: 'Future cities will have more green spaces.', vi: 'Các thành phố tương lai sẽ có nhiều không gian xanh hơn.', tune: 'fall', focus: ['cụm phụ âm', '-es /ɪz/'] },
+      { text: 'Sensors will control the traffic lights automatically.', vi: 'Cảm biến sẽ tự động điều khiển đèn giao thông.', tune: 'fall', focus: ['trọng âm', 'cụm phụ âm'] },
+    ],
+  },
+  {
+    id: 'D2-04', title: 'Các nước Đông Nam Á', titleEn: 'Southeast Asian countries', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'Tên nước và tính từ quốc tịch đổi trọng âm: THAI-land / THAI, MA-lay-sia / ma-LAY-sian. Đọc chậm rồi nhanh dần.',
+    tip: 'Em muốn đi du lịch nước nào trong khu vực? Đọc tên nước đó thật chuẩn nhé!',
+    items: [
+      { text: 'Southeast Asia', ipa: '/ˌsaʊθˈiːst ˈeɪʒə/', vi: 'Đông Nam Á', focus: ['/θ/', '/ʒ/'] },
+      { text: 'member countries', ipa: '/ˈmembər ˈkʌntriz/', vi: 'các nước thành viên', focus: ['cụm phụ âm', '-s /z/'] },
+      { text: 'cultural exchange', ipa: '/ˈkʌltʃərəl ɪksˈtʃeɪndʒ/', vi: 'giao lưu văn hóa', focus: ['/tʃ/', '/dʒ/'] },
+      { text: 'Thailand and Malaysia', ipa: '/ˈtaɪlænd ənd məˈleɪʒə/', vi: 'Thái Lan và Malaysia', focus: ['trọng âm', '/ʒ/'] },
+      { text: 'Students from ten countries joined the youth programme.', vi: 'Học sinh từ mười quốc gia đã tham gia chương trình thanh niên.', tune: 'fall', focus: ['/θ/', '-ed /d/'] },
+      { text: 'Have you ever visited a neighbouring country?', vi: 'Bạn đã từng đến một nước láng giềng chưa?', tune: 'rise', focus: ['ngữ điệu', '-ed /ɪd/'] },
+    ],
+  },
+  {
+    id: 'D2-05', title: 'Trái Đất nóng lên', titleEn: 'Global warming', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'GLO-bal WARM-ing, green-house GAS, cli-mate CHANGE. Âm /l/ cuối trong "global" và /dʒ/ cuối trong "change" phải đọc rõ.',
+    tip: 'Đọc như phóng viên bản tin thời sự về biến đổi khí hậu!',
+    items: [
+      { text: 'global warming', ipa: '/ˈɡloʊbəl ˈwɔːrmɪŋ/', vi: 'sự nóng lên toàn cầu', focus: ['/l/ cuối', '/ŋ/'] },
+      { text: 'greenhouse gases', ipa: '/ˈɡriːnhaʊs ˈɡæsɪz/', vi: 'khí nhà kính', focus: ['-es /ɪz/', 'cụm phụ âm'] },
+      { text: 'climate change', ipa: '/ˈklaɪmət tʃeɪndʒ/', vi: 'biến đổi khí hậu', focus: ['/tʃ/', '/dʒ/'] },
+      { text: 'fossil fuels', ipa: '/ˈfɑːsəl ˈfjuːəlz/', vi: 'nhiên liệu hóa thạch', focus: ['/l/ cuối', '-s /z/'] },
+      { text: 'Burning fossil fuels releases carbon dioxide.', vi: 'Đốt nhiên liệu hóa thạch thải ra khí CO2.', tune: 'fall', focus: ['-es /ɪz/', 'trọng âm'] },
+      { text: 'Sea levels are rising because the ice is melting.', vi: 'Mực nước biển đang dâng vì băng đang tan.', tune: 'fall', focus: ['/ŋ/', '/l/ cuối'] },
+    ],
+  },
+  {
+    id: 'D2-06', title: 'Mạng xã hội', titleEn: 'Social media', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'SO-cial ME-di-a, on-LINE VI-de-o, no-ti-fi-CA-tion. Âm /ʃ/ trong "social" và "notification" giống "s" chu môi.',
+    tip: 'Em dành bao nhiêu giờ mỗi ngày cho mạng xã hội? Thật lòng nhé!',
+    items: [
+      { text: 'social media', ipa: '/ˈsoʊʃəl ˈmiːdiə/', vi: 'mạng xã hội', focus: ['/ʃ/', 'trọng âm'] },
+      { text: 'online video', ipa: '/ˌɑːnˈlaɪn ˈvɪdioʊ/', vi: 'video trên mạng', focus: ['trọng âm', '/v/'] },
+      { text: 'notification', ipa: '/ˌnoʊtɪfɪˈkeɪʃən/', vi: 'thông báo', focus: ['trọng âm', '/ʃ/'] },
+      { text: 'share a photo', ipa: '/ʃer ə ˈfoʊtoʊ/', vi: 'chia sẻ một bức ảnh', focus: ['/ʃ/', 'nối âm'] },
+      { text: 'Don’t believe everything you read online.', vi: 'Đừng tin mọi thứ bạn đọc trên mạng.', tune: 'fall', focus: ['/v/', '/θ/'] },
+      { text: 'How many hours a day do you spend on social media?', vi: 'Mỗi ngày bạn dành bao nhiêu giờ cho mạng xã hội?', tune: 'fall', focus: ['ngữ điệu', '/ʃ/'] },
+    ],
+  },
+  {
+    id: 'D2-07', title: 'Du lịch bụi', titleEn: 'Backpacking trips', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'BACK-pack, des-ti-NA-tion, AC-com-mo-da-tion... Từ dài thì tìm âm tiết nhấn trước, các âm còn lại đọc lướt.',
+    tip: 'Xách ba lô lên và đi! Em muốn đi đâu đầu tiên?',
+    items: [
+      { text: 'backpack', ipa: '/ˈbækpæk/', vi: 'ba lô', focus: ['/æ/', 'cụm phụ âm'] },
+      { text: 'destination', ipa: '/ˌdestɪˈneɪʃən/', vi: 'điểm đến', focus: ['trọng âm', '/ʃ/'] },
+      { text: 'accommodation', ipa: '/əˌkɑːməˈdeɪʃən/', vi: 'chỗ ở', focus: ['trọng âm'] },
+      { text: 'local specialities', ipa: '/ˈloʊkəl ˌspeʃiˈælətiz/', vi: 'đặc sản địa phương', focus: ['/l/ cuối', 'trọng âm'] },
+      { text: 'We booked a cheap hostel near the old town.', vi: 'Chúng tôi đã đặt một nhà nghỉ rẻ gần phố cổ.', tune: 'fall', focus: ['-ed /t/', '/l/ cuối'] },
+      { text: 'Travelling helps young people become more independent.', vi: 'Đi du lịch giúp người trẻ tự lập hơn.', tune: 'fall', focus: ['trọng âm', '/v/'] },
+    ],
+  },
+  {
+    id: 'D2-08', title: 'Robot và trí tuệ nhân tạo', titleEn: 'Robots and AI', skill: 'Trọng âm từ (Word stress)',
+    guide: 'ar-ti-FI-cial in-TEL-li-gence, AU-to-ma-ted, RO-bot. Nhiều từ dài 4-5 âm tiết, nhấn đúng một âm tiết chính.',
+    tip: 'Robot có thay thế giáo viên được không? Đọc xong em thử trả lời nhé!',
+    items: [
+      { text: 'artificial intelligence', ipa: '/ˌɑːrtɪˈfɪʃəl ɪnˈtelɪdʒəns/', vi: 'trí tuệ nhân tạo', focus: ['trọng âm', '/ʃ/'] },
+      { text: 'automatic', ipa: '/ˌɔːtəˈmætɪk/', vi: 'tự động', focus: ['trọng âm', '/æ/'] },
+      { text: 'voice assistant', ipa: '/vɔɪs əˈsɪstənt/', vi: 'trợ lý giọng nói', focus: ['/v/', 'cụm phụ âm cuối'] },
+      { text: 'programmer', ipa: '/ˈproʊɡræmər/', vi: 'lập trình viên', focus: ['cụm phụ âm', 'trọng âm'] },
+      { text: 'Robots can do dangerous jobs for humans.', vi: 'Robot có thể làm những công việc nguy hiểm thay con người.', tune: 'fall', focus: ['/dʒ/', '-s /z/'] },
+      { text: 'Will artificial intelligence replace teachers one day?', vi: 'Liệu một ngày trí tuệ nhân tạo có thay thế giáo viên?', tune: 'rise', focus: ['ngữ điệu', 'trọng âm'] },
+    ],
+  },
+  {
+    id: 'D2-09', title: 'Âm nhạc và lễ hội quốc tế', titleEn: 'Festivals around the world', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'FES-ti-val, cel-e-BRA-tion, fire-WORKS (hoặc FIRE-works). Chú ý cụm cuối /lz/ trong "festivals".',
+    tip: 'Pháo hoa, âm nhạc, đèn lồng... Đọc với giọng thật vui nhé!',
+    items: [
+      { text: 'festival', ipa: '/ˈfestɪvəl/', vi: 'lễ hội', focus: ['trọng âm', '/l/ cuối'] },
+      { text: 'celebration', ipa: '/ˌselɪˈbreɪʃən/', vi: 'lễ kỷ niệm', focus: ['trọng âm', 'cụm phụ âm'] },
+      { text: 'fireworks display', ipa: '/ˈfaɪərwɜːrks dɪˈspleɪ/', vi: 'màn bắn pháo hoa', focus: ['cụm phụ âm cuối', 'trọng âm'] },
+      { text: 'paper lanterns', ipa: '/ˈpeɪpər ˈlæntərnz/', vi: 'đèn lồng giấy', focus: ['-s /z/', '/æ/'] },
+      { text: 'Thousands of people watched the fireworks at midnight.', vi: 'Hàng nghìn người đã xem pháo hoa lúc nửa đêm.', tune: 'fall', focus: ['/θ/', '-ed /t/'] },
+      { text: 'Which festival would you most like to attend?', vi: 'Bạn muốn tham dự lễ hội nào nhất?', tune: 'fall', focus: ['ngữ điệu', 'trọng âm'] },
+    ],
+  },
+  {
+    id: 'D2-10', boss: true, title: 'Thử thách Boss: Rồng Thời Gian', titleEn: 'Boss Challenge', skill: 'Tổng hợp (Review)',
+    guide: 'Ôn tập Khu vực 2: từ nhiều âm tiết, cụm phụ âm, trọng âm và câu theo chủ đề học kỳ 1.',
+    tip: 'Rồng Thời Gian chỉ chịu thua khi em đọc trôi chảy, không ngập ngừng!',
+    items: [
+      { text: 'A balanced diet and regular exercise increase life expectancy.', vi: 'Chế độ ăn cân bằng và tập luyện đều đặn làm tăng tuổi thọ.', tune: 'fall', focus: ['trọng âm', 'cụm phụ âm'] },
+      { text: 'The generation gap can lead to conflicts in extended families.', vi: 'Khoảng cách thế hệ có thể gây mâu thuẫn trong gia đình nhiều thế hệ.', tune: 'fall', focus: ['/dʒ/', 'cụm phụ âm cuối'] },
+      { text: 'Smart cities need sustainable infrastructure and public transport.', vi: 'Thành phố thông minh cần cơ sở hạ tầng bền vững và giao thông công cộng.', tune: 'fall', focus: ['cụm phụ âm', 'trọng âm'] },
+      { text: 'Greenhouse gases are the main cause of global warming.', vi: 'Khí nhà kính là nguyên nhân chính gây ra sự nóng lên toàn cầu.', tune: 'fall', focus: ['-es /ɪz/', '/l/ cuối'] },
+      { text: 'Is artificial intelligence a friend or an enemy?', vi: 'Trí tuệ nhân tạo là bạn hay thù?', tune: 'fall', focus: ['ngữ điệu', 'trọng âm'] },
+      { text: 'Cultural exchanges help young people in the region understand each other.', vi: 'Giao lưu văn hóa giúp người trẻ trong khu vực hiểu nhau hơn.', tune: 'fall', focus: ['/tʃ/', 'nối âm'] },
+    ],
+  },
+];
+
+// Khu vực 3 · Sentence Master
+export const g11z3: Level[] = [
+  {
+    id: 'D3-01', title: 'Lời khuyên sức khỏe', titleEn: 'Health advice', skill: 'Đưa ra lời khuyên (Giving advice)',
+    guide: 'Câu khuyên với "should", "had better", "It’s a good idea to...". Nhấn động từ chính, đọc nhẹ "to", "a".',
+    tip: 'Em là bác sĩ học đường hôm nay. Khuyên các bạn thật thuyết phục nhé!',
+    items: [
+      { text: 'You should drink more water and eat less fast food.', vi: 'Bạn nên uống nhiều nước hơn và ăn ít đồ ăn nhanh hơn.', tune: 'fall', focus: ['cụm phụ âm', 'nhịp điệu'] },
+      { text: 'It’s a good idea to go to bed before eleven o’clock.', vi: 'Đi ngủ trước mười một giờ là một ý hay.', tune: 'fall', focus: ['nối âm', 'trọng âm'] },
+      { text: 'You’d better stop playing games late at night.', vi: 'Bạn nên dừng chơi game vào đêm khuya.', tune: 'fall', focus: ['cụm phụ âm', '/ŋ/'] },
+      { text: 'How often do you do exercise every week?', vi: 'Bạn tập thể dục bao nhiêu lần mỗi tuần?', tune: 'fall', focus: ['ngữ điệu', '/v/'] },
+      { text: 'Laughing with friends is one of the best ways to reduce stress.', vi: 'Cười đùa với bạn bè là một trong những cách giảm căng thẳng tốt nhất.', tune: 'fall', focus: ['cụm phụ âm cuối', '/z/ cuối'] },
+      { text: 'People who live longer usually have strong relationships.', vi: 'Những người sống lâu thường có các mối quan hệ bền chặt.', tune: 'fall', focus: ['/ʒ/', 'cụm phụ âm'] },
+    ],
+  },
+  {
+    id: 'D3-02', title: 'Tranh luận với bố mẹ', titleEn: 'Agreeing and disagreeing', skill: 'Đồng ý và phản đối (Agreeing & disagreeing)',
+    guide: 'Phản đối lịch sự: "I see your point, but...", "I’m afraid I disagree." Ngắt nhẹ ở dấu phẩy trước "but".',
+    tip: 'Phản đối bố mẹ cũng phải lễ phép nhé! Ngữ điệu nhẹ nhàng, không gắt.',
+    items: [
+      { text: 'I see your point, but I think I’m old enough to choose my own clothes.', vi: 'Con hiểu ý bố mẹ, nhưng con nghĩ con đủ lớn để tự chọn quần áo.', tune: 'fall', focus: ['ngắt nghỉ', '/ð/'] },
+      { text: 'I’m afraid I disagree. Online friends can be real friends too.', vi: 'Con e là con không đồng ý. Bạn trên mạng cũng có thể là bạn thật.', tune: 'fall', focus: ['ngắt nghỉ', 'cụm phụ âm'] },
+      { text: 'You’re right. I should spend more time with my grandparents.', vi: 'Bố mẹ nói đúng. Con nên dành nhiều thời gian hơn cho ông bà.', tune: 'fall', focus: ['trọng âm', 'cụm phụ âm'] },
+      { text: 'Why can’t I stay out later at the weekend?', vi: 'Sao con không được ra ngoài muộn hơn vào cuối tuần?', tune: 'fall', focus: ['ngữ điệu', 'nối âm'] },
+      { text: 'When my parents were young, life was very different.', vi: 'Khi bố mẹ tôi còn trẻ, cuộc sống rất khác.', tune: 'fall', focus: ['/v/', 'trọng âm'] },
+      { text: 'Talking openly is the best way to bridge the generation gap.', vi: 'Nói chuyện cởi mở là cách tốt nhất để thu hẹp khoảng cách thế hệ.', tune: 'fall', focus: ['/dʒ/', 'cụm phụ âm'] },
+    ],
+  },
+  {
+    id: 'D3-03', title: 'Dự đoán tương lai', titleEn: 'Predicting the future', skill: 'Dự đoán (Making predictions)',
+    guide: 'Câu dự đoán với "will", "might", "I believe that...". Nhấn từ mang ý mới: People will LIVE in FLOATING cities.',
+    tip: 'Ba mươi năm nữa sẽ như thế nào? Hãy đọc như một nhà tiên tri công nghệ!',
+    items: [
+      { text: 'I believe that people will live in floating cities in the future.', vi: 'Tôi tin rằng con người sẽ sống trong các thành phố nổi trong tương lai.', tune: 'fall', focus: ['cụm phụ âm', '/v/'] },
+      { text: 'Driverless cars might reduce traffic jams and accidents.', vi: 'Xe không người lái có thể giảm ùn tắc và tai nạn giao thông.', tune: 'fall', focus: ['cụm phụ âm cuối', '/dʒ/'] },
+      { text: 'Do you think there will be enough water for everyone?', vi: 'Bạn có nghĩ sẽ có đủ nước cho mọi người không?', tune: 'rise', focus: ['ngữ điệu', '/θ/'] },
+      { text: 'In thirty years, more than two thirds of the world’s people will live in cities.', vi: 'Ba mươi năm nữa, hơn hai phần ba dân số thế giới sẽ sống ở các thành phố.', tune: 'fall', focus: ['/θ/', 'cụm phụ âm cuối'] },
+      { text: 'Tall buildings will have gardens on every floor.', vi: 'Các tòa nhà cao tầng sẽ có vườn ở mỗi tầng.', tune: 'fall', focus: ['/l/ cuối', '-s /z/'] },
+      { text: 'City life will be more convenient, but it may also be more stressful.', vi: 'Cuộc sống thành phố sẽ tiện nghi hơn nhưng có thể cũng căng thẳng hơn.', tune: 'fall', focus: ['ngắt nghỉ', 'trọng âm'] },
+    ],
+  },
+  {
+    id: 'D3-04', title: 'Giới thiệu đất nước', titleEn: 'Introducing my country', skill: 'Thuyết trình ngắn (Mini presentation)',
+    guide: 'Giới thiệu với bạn bè quốc tế: nói rõ, chậm, nhấn danh từ quan trọng. Câu hỏi mời gọi kết thúc bằng giọng lên.',
+    tip: 'Em là hướng dẫn viên du lịch nhỏ tuổi. Khoe quê hương thật tự hào nhé!',
+    items: [
+      { text: 'My country has beautiful beaches, high mountains and friendly people.', vi: 'Đất nước tôi có những bãi biển đẹp, núi cao và con người thân thiện.', tune: 'fall', focus: ['-es /ɪz/', 'nhịp điệu'] },
+      { text: 'Visitors can enjoy delicious food at very low prices.', vi: 'Du khách có thể thưởng thức đồ ăn ngon với giá rất rẻ.', tune: 'fall', focus: ['/v/', '-es /ɪz/'] },
+      { text: 'Our country joined the regional group of Southeast Asian nations many years ago.', vi: 'Nước ta đã gia nhập nhóm các quốc gia Đông Nam Á từ nhiều năm trước.', tune: 'fall', focus: ['/ʒ/', '-ed /d/'] },
+      { text: 'Would you like to try our famous noodle soup?', vi: 'Bạn có muốn thử món phở nổi tiếng của chúng tôi không?', tune: 'rise', focus: ['ngữ điệu', 'nối âm'] },
+      { text: 'Working together, countries in the region can solve many problems.', vi: 'Hợp tác cùng nhau, các nước trong khu vực có thể giải quyết nhiều vấn đề.', tune: 'fall', focus: ['ngắt nghỉ', 'cụm phụ âm'] },
+      { text: 'Student exchange trips help us make friends from other countries.', vi: 'Các chương trình trao đổi học sinh giúp chúng ta kết bạn với nước khác.', tune: 'fall', focus: ['/tʃ/', 'cụm phụ âm'] },
+    ],
+  },
+  {
+    id: 'D3-05', title: 'Hành động vì khí hậu', titleEn: 'Climate action', skill: 'Nguyên nhân và kết quả (Cause and effect)',
+    guide: 'Câu nguyên nhân, kết quả với "because", "so", "as a result". Ngắt nhẹ trước từ nối, nhấn vào kết quả.',
+    tip: 'Hãy đọc như một nhà hoạt động trẻ đang phát biểu ở hội nghị khí hậu!',
+    items: [
+      { text: 'Because of global warming, summers are getting hotter every year.', vi: 'Vì sự nóng lên toàn cầu, mùa hè ngày càng nóng hơn mỗi năm.', tune: 'fall', focus: ['/l/ cuối', 'ngắt nghỉ'] },
+      { text: 'Forests absorb carbon dioxide, so we must stop cutting them down.', vi: 'Rừng hấp thụ khí CO2, vì vậy chúng ta phải ngừng chặt phá.', tune: 'fall', focus: ['cụm phụ âm', 'ngắt nghỉ'] },
+      { text: 'As a result, many animals are losing their homes.', vi: 'Kết quả là nhiều loài động vật đang mất nơi sống.', tune: 'fall', focus: ['nối âm', '-s /z/'] },
+      { text: 'What can teenagers do to fight climate change?', vi: 'Thanh thiếu niên có thể làm gì để chống biến đổi khí hậu?', tune: 'fall', focus: ['ngữ điệu', '/dʒ/'] },
+      { text: 'We can switch to solar energy and plant more trees.', vi: 'Chúng ta có thể chuyển sang năng lượng mặt trời và trồng thêm cây.', tune: 'fall', focus: ['cụm phụ âm', '/dʒ/'] },
+      { text: 'If we act now, we can still protect our planet for future generations.', vi: 'Nếu hành động ngay, chúng ta vẫn có thể bảo vệ hành tinh cho các thế hệ sau.', tune: 'fall', focus: ['ngắt nghỉ', 'cụm phụ âm cuối'] },
+    ],
+  },
+  {
+    id: 'D3-06', title: 'Phỏng vấn thần tượng', titleEn: 'Interviewing a star', skill: 'Đặt câu hỏi (Asking questions)',
+    guide: 'Câu hỏi Wh- xuống giọng cuối câu, câu hỏi Yes/No lên giọng. Nhấn từ để hỏi: WHAT, WHEN, HOW.',
+    tip: 'Em là phóng viên được gặp ca sĩ thần tượng. Hỏi gì đây nhỉ?',
+    items: [
+      { text: 'When did you first become interested in music?', vi: 'Lần đầu tiên anh/chị thích âm nhạc là khi nào?', tune: 'fall', focus: ['ngữ điệu', 'trọng âm'] },
+      { text: 'Who has influenced you the most?', vi: 'Ai đã ảnh hưởng đến anh/chị nhiều nhất?', tune: 'fall', focus: ['ngữ điệu', '-ed /t/'] },
+      { text: 'Are you nervous before you go on stage?', vi: 'Anh/chị có hồi hộp trước khi lên sân khấu không?', tune: 'rise', focus: ['ngữ điệu', '/v/'] },
+      { text: 'What advice would you give to young people who want to be singers?', vi: 'Anh/chị khuyên gì cho người trẻ muốn trở thành ca sĩ?', tune: 'fall', focus: ['ngữ điệu', '/v/'] },
+      { text: 'Have you ever performed in another country?', vi: 'Anh/chị đã từng biểu diễn ở nước khác chưa?', tune: 'rise', focus: ['ngữ điệu', '-ed /d/'] },
+      { text: 'Thank you so much for your time. We all love your songs!', vi: 'Cảm ơn anh/chị rất nhiều. Chúng tôi đều yêu các bài hát của anh/chị!', tune: 'fall', focus: ['/θ/', '-s /z/'] },
+    ],
+  },
+  {
+    id: 'D3-07', title: 'Kế hoạch tự lập', titleEn: 'Becoming independent', skill: 'Kể kế hoạch (Talking about plans)',
+    guide: '"be going to" cho kế hoạch: nói nhanh thành "gonna" khi tự nhiên, nhưng ở đây đọc rõ "going to". Nhấn động từ chính.',
+    tip: 'Tự đi chợ, tự nấu ăn, tự quản lý tiền tiêu vặt. Em làm được bao nhiêu việc rồi?',
+    items: [
+      { text: 'This summer, I’m going to learn how to cook simple meals.', vi: 'Hè này, tôi sẽ học nấu những món ăn đơn giản.', tune: 'fall', focus: ['/ŋ/', 'cụm phụ âm'] },
+      { text: 'I’m saving money to buy a new bike by myself.', vi: 'Tôi đang tiết kiệm tiền để tự mua một chiếc xe đạp mới.', tune: 'fall', focus: ['/v/', '/aɪ/'] },
+      { text: 'Being independent means making decisions and taking responsibility.', vi: 'Tự lập nghĩa là tự quyết định và chịu trách nhiệm.', tune: 'fall', focus: ['trọng âm', 'cụm phụ âm'] },
+      { text: 'Can you manage your time without your parents’ help?', vi: 'Bạn có thể tự quản lý thời gian mà không cần bố mẹ giúp không?', tune: 'rise', focus: ['ngữ điệu', 'cụm phụ âm cuối'] },
+      { text: 'I set an alarm and get up at six every morning.', vi: 'Tôi đặt báo thức và dậy lúc sáu giờ mỗi sáng.', tune: 'fall', focus: ['nối âm', 'nhịp điệu'] },
+      { text: 'Making mistakes is part of growing up.', vi: 'Mắc lỗi là một phần của sự trưởng thành.', tune: 'fall', focus: ['cụm phụ âm', 'nối âm'] },
+    ],
+  },
+  {
+    id: 'D3-08', title: 'Bí ẩn và khám phá', titleEn: 'Mysteries and discoveries', skill: 'Đọc diễn cảm (Expressive reading)',
+    guide: 'Đọc chuyện bí ẩn: hạ giọng, chậm lại ở chi tiết hồi hộp, ngắt nghỉ trước điều bất ngờ.',
+    tip: 'Tắt đèn, bật đèn pin... và đọc thật hồi hộp nhé!',
+    items: [
+      { text: 'Deep in the jungle, explorers found the ruins of an ancient city.', vi: 'Sâu trong rừng rậm, các nhà thám hiểm tìm thấy tàn tích của một thành phố cổ.', tune: 'fall', focus: ['/dʒ/', 'cụm phụ âm cuối'] },
+      { text: 'Nobody knows exactly who built these huge stone statues.', vi: 'Không ai biết chính xác ai đã xây những bức tượng đá khổng lồ này.', tune: 'fall', focus: ['cụm phụ âm', '/ð/'] },
+      { text: 'Scientists discovered a new kind of fish at the bottom of the ocean.', vi: 'Các nhà khoa học phát hiện một loài cá mới ở đáy đại dương.', tune: 'fall', focus: ['-ed /d/', '/ʃ/'] },
+      { text: 'Do you believe that there is life on other planets?', vi: 'Bạn có tin rằng có sự sống trên các hành tinh khác không?', tune: 'rise', focus: ['ngữ điệu', '/ð/'] },
+      { text: 'Suddenly, the lights went out and everyone screamed.', vi: 'Đột nhiên, đèn tắt và mọi người hét lên.', tune: 'fall', focus: ['ngắt nghỉ', 'cụm phụ âm'] },
+      { text: 'Every great discovery begins with a simple question.', vi: 'Mọi khám phá vĩ đại đều bắt đầu từ một câu hỏi đơn giản.', tune: 'fall', focus: ['trọng âm', '/v/'] },
+    ],
+  },
+  {
+    id: 'D3-09', title: 'Đoạn văn cuối học kỳ', titleEn: 'End-of-term reading', skill: 'Đọc đoạn văn (Paragraph reading)',
+    guide: 'Đọc trọn đoạn: ngắt ở dấu phẩy, nghỉ ở dấu chấm, nhấn từ khóa của chủ đề. Giữ hơi để đọc hết câu dài.',
+    tip: 'Đây là bài luyện mức cuối học kỳ 1 lớp 11. Đọc thầm một lượt trước khi ghi âm nhé!',
+    items: [
+      { text: 'Living a long and healthy life is not only about food. We also need enough sleep, regular exercise and good friends.', vi: 'Sống lâu và khỏe không chỉ là chuyện ăn uống. Chúng ta còn cần ngủ đủ, tập luyện đều và có bạn tốt.', tune: 'fall', focus: ['ngắt nghỉ', '/θ/'] },
+      { text: 'In many families, three generations live under one roof. Sharing a home can be difficult, but it also brings love and support.', vi: 'Ở nhiều gia đình, ba thế hệ sống chung một mái nhà. Sống chung có thể khó khăn nhưng cũng mang lại tình thương và sự hỗ trợ.', tune: 'fall', focus: ['ngắt nghỉ', '/dʒ/'] },
+      { text: 'Global warming is a serious problem. If countries work together, we can reduce pollution and protect the earth for our children.', vi: 'Nóng lên toàn cầu là vấn đề nghiêm trọng. Nếu các nước hợp tác, chúng ta có thể giảm ô nhiễm và bảo vệ Trái Đất cho con cháu.', tune: 'fall', focus: ['ngắt nghỉ', 'trọng âm'] },
+    ],
+  },
+  {
+    id: 'D3-10', boss: true, title: 'Thử thách Boss: Chúa Tể Rừng Xanh', titleEn: 'Final Boss', skill: 'Tổng hợp cuối học kỳ (Term review)',
+    guide: 'Boss cuối học kỳ 1: câu nguyên nhân kết quả, câu hỏi, dự đoán và đoạn văn. Cần trôi chảy, đúng ngữ điệu.',
+    tip: 'Trận cuối của Discovery World! Thắng Chúa Tể Rừng Xanh là em đã sẵn sàng cho học kỳ 2.',
+    items: [
+      { text: 'Why do older people sometimes find it hard to understand teenagers?', vi: 'Vì sao người lớn tuổi đôi khi khó hiểu thanh thiếu niên?', tune: 'fall', focus: ['ngữ điệu', '/dʒ/'] },
+      { text: 'In the future, robots might deliver our food and clean our streets.', vi: 'Trong tương lai, robot có thể giao đồ ăn và dọn dẹp đường phố.', tune: 'fall', focus: ['cụm phụ âm', '/v/'] },
+      { text: 'Rising temperatures cause floods, droughts and stronger storms.', vi: 'Nhiệt độ tăng gây ra lũ lụt, hạn hán và bão mạnh hơn.', tune: 'fall', focus: ['cụm phụ âm cuối', '-s /z/'] },
+      { text: 'You can’t stay healthy without exercise, can you?', vi: 'Bạn không thể khỏe mạnh nếu không tập thể dục, phải không?', tune: 'fall', focus: ['ngữ điệu', '/θ/'] },
+      { text: 'Southeast Asia is home to many cultures and languages. By learning about our neighbours, we can build a peaceful and friendly region.', vi: 'Đông Nam Á là nơi có nhiều nền văn hóa và ngôn ngữ. Bằng việc tìm hiểu các nước láng giềng, chúng ta có thể xây dựng một khu vực hòa bình và thân thiện.', tune: 'fall', focus: ['ngắt nghỉ', '/ʒ/'] },
+    ],
+  },
+];

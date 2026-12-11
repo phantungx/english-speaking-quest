@@ -1,0 +1,268 @@
+// Khối 12 · Khu vực 2 và 3. Nội dung tự biên soạn theo chủ đề các Unit học kỳ 1
+// (Life stories we admire, A multicultural world, Green living, Urbanization, The world of work)
+// và một số chủ đề học sinh yêu thích. Không sao chép văn bản sách giáo khoa.
+import type { Level } from './content';
+
+// Khu vực 2 · Word Explorer
+export const g12z2: Level[] = [
+  {
+    id: 'M2-01', title: 'Những cuộc đời đáng ngưỡng mộ', titleEn: 'Life stories we admire', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'ad-MIRE, a-CHIEVE-ment, in-SPI-ring, de-TER-mi-na-tion. Từ dài nhấn đúng một âm tiết, các âm còn lại đọc thành /ə/ nhẹ.',
+    tip: 'Người em ngưỡng mộ nhất là ai? Nghĩ về người đó khi đọc nhé!',
+    items: [
+      { text: 'achievement', ipa: '/əˈtʃiːvmənt/', vi: 'thành tựu', focus: ['/tʃ/', 'trọng âm'] },
+      { text: 'inspiring', ipa: '/ɪnˈspaɪərɪŋ/', vi: 'truyền cảm hứng', focus: ['cụm phụ âm', '/ŋ/'] },
+      { text: 'determination', ipa: '/dɪˌtɜːrmɪˈneɪʃən/', vi: 'sự quyết tâm', focus: ['trọng âm', '/ʃ/'] },
+      { text: 'overcome difficulties', ipa: '/ˌoʊvərˈkʌm ˈdɪfɪkəltiz/', vi: 'vượt qua khó khăn', focus: ['trọng âm', '/v/'] },
+      { text: 'She devoted her whole life to helping the poor.', vi: 'Bà đã cống hiến cả đời để giúp người nghèo.', tune: 'fall', focus: ['-ed /ɪd/', '/l/ cuối'] },
+      { text: 'His story shows that nothing is impossible.', vi: 'Câu chuyện của ông cho thấy không gì là không thể.', tune: 'fall', focus: ['/θ/', 'trọng âm'] },
+    ],
+  },
+  {
+    id: 'M2-02', title: 'Thế giới đa văn hóa', titleEn: 'A multicultural world', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'mul-ti-CUL-tur-al, i-DEN-ti-ty, glo-ba-li-ZA-tion, cus-TOMS. Đuôi -ity nhấn âm tiết ngay trước "i".',
+    tip: 'Pizza Ý, sushi Nhật, phở Việt... Thế giới thật đa dạng!',
+    items: [
+      { text: 'multicultural', ipa: '/ˌmʌltiˈkʌltʃərəl/', vi: 'đa văn hóa', focus: ['trọng âm', '/tʃ/'] },
+      { text: 'cultural identity', ipa: '/ˈkʌltʃərəl aɪˈdentəti/', vi: 'bản sắc văn hóa', focus: ['trọng âm', '/l/ cuối'] },
+      { text: 'globalization', ipa: '/ˌɡloʊbələˈzeɪʃən/', vi: 'toàn cầu hóa', focus: ['trọng âm', 'cụm phụ âm'] },
+      { text: 'customs and traditions', ipa: '/ˈkʌstəmz ən trəˈdɪʃənz/', vi: 'phong tục và truyền thống', focus: ['-s /z/', 'cụm phụ âm'] },
+      { text: 'Globalization has brought foreign food and fashion to our country.', vi: 'Toàn cầu hóa đã đưa đồ ăn và thời trang nước ngoài vào nước ta.', tune: 'fall', focus: ['cụm phụ âm', '/ʃ/'] },
+      { text: 'We should keep our traditions while learning from other cultures.', vi: 'Chúng ta nên giữ truyền thống trong khi học hỏi các nền văn hóa khác.', tune: 'fall', focus: ['ngắt nghỉ', '/tʃ/'] },
+    ],
+  },
+  {
+    id: 'M2-03', title: 'Sống xanh', titleEn: 'Green living', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'en-vi-ron-MEN-tal-ly FRIEND-ly, bi-o-de-GRAD-a-ble, re-NEW-a-ble, PLAS-tic. Cụm phụ âm /nd/, /st/ cuối phải nghe rõ.',
+    tip: 'Em đã thử sống "zero waste" một ngày chưa? Đọc và thử thách bản thân nhé!',
+    items: [
+      { text: 'environmentally friendly', ipa: '/ɪnˌvaɪrənˈmentəli ˈfrendli/', vi: 'thân thiện với môi trường', focus: ['cụm phụ âm', 'trọng âm'] },
+      { text: 'biodegradable', ipa: '/ˌbaɪoʊdɪˈɡreɪdəbəl/', vi: 'có thể phân hủy sinh học', focus: ['trọng âm', 'cụm phụ âm'] },
+      { text: 'renewable energy', ipa: '/rɪˈnuːəbəl ˈenərdʒi/', vi: 'năng lượng tái tạo', focus: ['trọng âm', '/dʒ/'] },
+      { text: 'single use plastic', ipa: '/ˈsɪŋɡəl juːs ˈplæstɪk/', vi: 'nhựa dùng một lần', focus: ['cụm phụ âm', '/l/ cuối'] },
+      { text: 'We turn our kitchen waste into compost for the garden.', vi: 'Chúng tôi biến rác nhà bếp thành phân bón cho vườn.', tune: 'fall', focus: ['cụm phụ âm cuối', '/tʃ/'] },
+      { text: 'Buying second-hand clothes is a simple way to live green.', vi: 'Mua quần áo cũ là một cách đơn giản để sống xanh.', tune: 'fall', focus: ['cụm phụ âm cuối', '/ð/'] },
+    ],
+  },
+  {
+    id: 'M2-04', title: 'Đô thị hóa', titleEn: 'Urbanization', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'ur-ban-i-ZA-tion, o-ver-CROWD-ed, mi-GRA-tion, res-i-DEN-tial. Âm /ɜːr/ trong "urban" kéo dài và uốn lưỡi.',
+    tip: 'Quê em đã thay đổi thế nào trong mười năm qua?',
+    items: [
+      { text: 'urbanization', ipa: '/ˌɜːrbənəˈzeɪʃən/', vi: 'đô thị hóa', focus: ['trọng âm', '/ʃ/'] },
+      { text: 'overcrowded', ipa: '/ˌoʊvərˈkraʊdɪd/', vi: 'quá đông đúc', focus: ['-ed /ɪd/', '/aʊ/'] },
+      { text: 'rural areas', ipa: '/ˈrʊrəl ˈeriəz/', vi: 'vùng nông thôn', focus: ['/l/ cuối', 'nối âm'] },
+      { text: 'job opportunities', ipa: '/dʒɑːb ˌɑːpərˈtuːnətiz/', vi: 'cơ hội việc làm', focus: ['/dʒ/', 'trọng âm'] },
+      { text: 'Many young people move to cities to find better jobs.', vi: 'Nhiều người trẻ chuyển lên thành phố để tìm việc tốt hơn.', tune: 'fall', focus: ['/v/', '-s /z/'] },
+      { text: 'Overcrowded cities often suffer from traffic jams and air pollution.', vi: 'Các thành phố quá đông thường chịu ùn tắc và ô nhiễm không khí.', tune: 'fall', focus: ['-ed /ɪd/', '/dʒ/'] },
+    ],
+  },
+  {
+    id: 'M2-05', title: 'Thế giới việc làm', titleEn: 'The world of work', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'ap-pli-CA-tion, IN-ter-view, ex-PE-ri-ence, qual-i-fi-CA-tion. Âm /ɜːr/ trong "work" khác /ɔːr/ trong "walk": uốn lưỡi, môi không tròn.',
+    tip: 'Chuẩn bị đi phỏng vấn xin việc đầu tiên! Đọc tự tin như ứng viên giỏi nhất nhé.',
+    items: [
+      { text: 'job interview', ipa: '/dʒɑːb ˈɪntərvjuː/', vi: 'buổi phỏng vấn xin việc', focus: ['/dʒ/', 'trọng âm'] },
+      { text: 'work experience', ipa: '/wɜːrk ɪkˈspɪriəns/', vi: 'kinh nghiệm làm việc', focus: ['trọng âm', 'cụm phụ âm'] },
+      { text: 'qualifications', ipa: '/ˌkwɑːlɪfɪˈkeɪʃənz/', vi: 'bằng cấp, trình độ', focus: ['trọng âm', '-s /z/'] },
+      { text: 'apply for a job', ipa: '/əˈplaɪ fər ə dʒɑːb/', vi: 'nộp đơn xin việc', focus: ['cụm phụ âm', 'nối âm'] },
+      { text: 'Employers want workers with good communication skills.', vi: 'Nhà tuyển dụng muốn người lao động có kỹ năng giao tiếp tốt.', tune: 'fall', focus: ['trọng âm', 'cụm phụ âm cuối'] },
+      { text: 'What qualifications do you need for this job?', vi: 'Bạn cần bằng cấp gì cho công việc này?', tune: 'fall', focus: ['ngữ điệu', '/dʒ/'] },
+    ],
+  },
+  {
+    id: 'M2-06', title: 'Khởi nghiệp và đam mê', titleEn: 'Start-ups and passions', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'en-tre-pre-NEUR, cre-A-tive, BUS-i-ness, in-VEST. Đọc chậm "entrepreneur" theo từng âm tiết rồi nối lại.',
+    tip: 'Nếu mở một doanh nghiệp nhỏ, em sẽ bán gì?',
+    items: [
+      { text: 'entrepreneur', ipa: '/ˌɑːntrəprəˈnɜːr/', vi: 'doanh nhân khởi nghiệp', focus: ['trọng âm', 'cụm phụ âm'] },
+      { text: 'creative', ipa: '/kriˈeɪtɪv/', vi: 'sáng tạo', focus: ['cụm phụ âm', '/v/'] },
+      { text: 'small business', ipa: '/smɔːl ˈbɪznəs/', vi: 'doanh nghiệp nhỏ', focus: ['/l/ cuối', 'cụm phụ âm'] },
+      { text: 'follow your passion', ipa: '/ˈfɑːloʊ jər ˈpæʃən/', vi: 'theo đuổi đam mê', focus: ['/ʃ/', '/æ/'] },
+      { text: 'She started her own business selling handmade bags.', vi: 'Cô ấy khởi nghiệp bằng việc bán túi thủ công.', tune: 'fall', focus: ['-ed /ɪd/', 'cụm phụ âm cuối'] },
+      { text: 'Successful people learn from their failures.', vi: 'Người thành công học hỏi từ thất bại của mình.', tune: 'fall', focus: ['trọng âm', '/l/ cuối'] },
+    ],
+  },
+  {
+    id: 'M2-07', title: 'Thể thao điện tử', titleEn: 'E-sports and gaming', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'TOUR-na-ment, pro-FES-sion-al, STRAT-e-gy, TEAM-work. Chú ý cụm /str/ trong "strategy" đọc liền một hơi.',
+    tip: 'Game thủ chuyên nghiệp cũng cần chiến thuật và luyện tập như vận động viên!',
+    items: [
+      { text: 'tournament', ipa: '/ˈtʊrnəmənt/', vi: 'giải đấu', focus: ['trọng âm', 'cụm phụ âm cuối'] },
+      { text: 'professional gamer', ipa: '/prəˈfeʃənəl ˈɡeɪmər/', vi: 'game thủ chuyên nghiệp', focus: ['trọng âm', '/ʃ/'] },
+      { text: 'strategy', ipa: '/ˈstrætədʒi/', vi: 'chiến thuật', focus: ['cụm phụ âm', '/dʒ/'] },
+      { text: 'teamwork', ipa: '/ˈtiːmwɜːrk/', vi: 'tinh thần đồng đội', focus: ['trọng âm', '/ɜːr/'] },
+      { text: 'Millions of fans watched the online tournament live.', vi: 'Hàng triệu người hâm mộ đã xem trực tiếp giải đấu trực tuyến.', tune: 'fall', focus: ['-ed /t/', 'cụm phụ âm'] },
+      { text: 'Should electronic sports be part of the school sports programme?', vi: 'Thể thao điện tử có nên là một phần của chương trình thể thao ở trường?', tune: 'rise', focus: ['ngữ điệu', 'cụm phụ âm'] },
+    ],
+  },
+  {
+    id: 'M2-08', title: 'Du học và học suốt đời', titleEn: 'Studying abroad', skill: 'Trọng âm từ (Word stress)',
+    guide: 'a-BROAD, SCHOL-ar-ship, u-ni-VER-si-ty, in-ter-NA-tion-al. Nhấn đúng và đọc lướt âm tiết yếu.',
+    tip: 'Giấc mơ du học của em là ở đâu?',
+    items: [
+      { text: 'scholarship', ipa: '/ˈskɑːlərʃɪp/', vi: 'học bổng', focus: ['trọng âm', 'cụm phụ âm'] },
+      { text: 'university', ipa: '/ˌjuːnɪˈvɜːrsəti/', vi: 'trường đại học', focus: ['trọng âm', '/v/'] },
+      { text: 'international students', ipa: '/ˌɪntərˈnæʃənəl ˈstuːdənts/', vi: 'sinh viên quốc tế', focus: ['trọng âm', 'cụm phụ âm cuối'] },
+      { text: 'lifelong learning', ipa: '/ˈlaɪflɔːŋ ˈlɜːrnɪŋ/', vi: 'học tập suốt đời', focus: ['/ŋ/', '/l/ cuối'] },
+      { text: 'I hope to win a scholarship to study abroad.', vi: 'Tôi hy vọng giành được học bổng du học.', tune: 'fall', focus: ['cụm phụ âm', 'trọng âm'] },
+      { text: 'Studying abroad teaches you to be independent and open minded.', vi: 'Du học dạy bạn tự lập và cởi mở.', tune: 'fall', focus: ['trọng âm', 'cụm phụ âm cuối'] },
+    ],
+  },
+  {
+    id: 'M2-09', title: 'Tình nguyện quốc tế', titleEn: 'Volunteering abroad', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'hu-man-I-tar-i-an, dis-AS-ter, com-MU-ni-ty, de-VEL-op-ing. Các từ dài 5 âm tiết: nhấn mạnh, rõ, các âm khác đọc nhẹ.',
+    tip: 'Giúp đỡ người khác ở bất cứ đâu trên thế giới là điều tuyệt vời!',
+    items: [
+      { text: 'humanitarian', ipa: '/hjuːˌmænɪˈteriən/', vi: 'nhân đạo', focus: ['trọng âm', '/æ/'] },
+      { text: 'natural disaster', ipa: '/ˈnætʃərəl dɪˈzæstər/', vi: 'thảm họa thiên nhiên', focus: ['/tʃ/', 'trọng âm'] },
+      { text: 'developing countries', ipa: '/dɪˈveləpɪŋ ˈkʌntriz/', vi: 'các nước đang phát triển', focus: ['/v/', '/ŋ/'] },
+      { text: 'make a difference', ipa: '/meɪk ə ˈdɪfrəns/', vi: 'tạo nên sự khác biệt', focus: ['nối âm', 'trọng âm'] },
+      { text: 'Volunteers built schools for children after the earthquake.', vi: 'Tình nguyện viên đã xây trường cho trẻ em sau trận động đất.', tune: 'fall', focus: ['/θ/', 'cụm phụ âm cuối'] },
+      { text: 'Have you ever thought about volunteering in another country?', vi: 'Bạn đã bao giờ nghĩ đến việc tình nguyện ở nước khác chưa?', tune: 'rise', focus: ['ngữ điệu', '/θ/'] },
+    ],
+  },
+  {
+    id: 'M2-10', boss: true, title: 'Thử thách Boss: Phượng Hoàng Lửa', titleEn: 'Boss Challenge', skill: 'Tổng hợp (Review)',
+    guide: 'Ôn tập Khu vực 2: từ học thuật dài, cụm từ, trọng âm và câu theo chủ đề học kỳ 1 lớp 12.',
+    tip: 'Phượng Hoàng Lửa chỉ chịu thua khi em đọc đúng mọi từ dài, rõ mọi âm cuối!',
+    items: [
+      { text: 'His determination to overcome difficulties is truly inspiring.', vi: 'Quyết tâm vượt qua khó khăn của anh ấy thật sự truyền cảm hứng.', tune: 'fall', focus: ['trọng âm', '/ŋ/'] },
+      { text: 'In a multicultural world, we must respect different customs and beliefs.', vi: 'Trong một thế giới đa văn hóa, chúng ta phải tôn trọng các phong tục và tín ngưỡng khác nhau.', tune: 'fall', focus: ['trọng âm', 'cụm phụ âm cuối'] },
+      { text: 'Renewable energy and biodegradable packaging help protect the environment.', vi: 'Năng lượng tái tạo và bao bì phân hủy sinh học giúp bảo vệ môi trường.', tune: 'fall', focus: ['trọng âm', '/dʒ/'] },
+      { text: 'Urbanization creates job opportunities but also many social problems.', vi: 'Đô thị hóa tạo ra cơ hội việc làm nhưng cũng nhiều vấn đề xã hội.', tune: 'fall', focus: ['trọng âm', '/ʃ/'] },
+      { text: 'What skills will employers need in the next ten years?', vi: 'Nhà tuyển dụng sẽ cần những kỹ năng gì trong mười năm tới?', tune: 'fall', focus: ['ngữ điệu', 'cụm phụ âm cuối'] },
+      { text: 'Entrepreneurs turn creative ideas into successful businesses.', vi: 'Doanh nhân khởi nghiệp biến ý tưởng sáng tạo thành doanh nghiệp thành công.', tune: 'fall', focus: ['trọng âm', '-es /ɪz/'] },
+    ],
+  },
+];
+
+// Khu vực 3 · Sentence Master
+export const g12z3: Level[] = [
+  {
+    id: 'M3-01', title: 'Kể về một tấm gương', titleEn: 'Telling a life story', skill: 'Kể chuyện (Storytelling)',
+    guide: 'Kể chuyện quá khứ: đọc rõ đuôi -ed, ngắt nghỉ theo mốc thời gian ("When she was ten,", "Later,"). Nhấn sự kiện quan trọng.',
+    tip: 'Hãy kể về người em ngưỡng mộ như đang kể cho cả lớp nghe!',
+    items: [
+      { text: 'When she was only ten, she lost her parents in an accident.', vi: 'Khi mới mười tuổi, cô ấy mất cha mẹ trong một tai nạn.', tune: 'fall', focus: ['ngắt nghỉ', 'cụm phụ âm cuối'] },
+      { text: 'Despite many difficulties, she never gave up her dream of becoming a doctor.', vi: 'Dù gặp nhiều khó khăn, cô ấy không bao giờ từ bỏ ước mơ trở thành bác sĩ.', tune: 'fall', focus: ['ngắt nghỉ', 'trọng âm'] },
+      { text: 'Later, she opened a free clinic for poor families in her hometown.', vi: 'Sau đó, cô ấy mở một phòng khám miễn phí cho các gia đình nghèo ở quê nhà.', tune: 'fall', focus: ['-ed /d/', 'cụm phụ âm'] },
+      { text: 'What did you learn from his life story?', vi: 'Bạn đã học được gì từ câu chuyện cuộc đời ông ấy?', tune: 'fall', focus: ['ngữ điệu', '/l/ cuối'] },
+      { text: 'He is remembered not for his wealth, but for his kindness.', vi: 'Ông được nhớ đến không phải vì giàu có mà vì lòng tốt.', tune: 'fall', focus: ['ngắt nghỉ', '/θ/'] },
+      { text: 'Her story has inspired thousands of young people around the world.', vi: 'Câu chuyện của bà đã truyền cảm hứng cho hàng nghìn người trẻ khắp thế giới.', tune: 'fall', focus: ['-ed /d/', '/θ/'] },
+    ],
+  },
+  {
+    id: 'M3-02', title: 'Hòa nhập văn hóa', titleEn: 'Cultural differences', skill: 'So sánh và đối chiếu (Comparing & contrasting)',
+    guide: 'Câu đối chiếu với "while", "whereas", "however". Ngắt ở dấu phẩy, nhấn hai ý đối lập để người nghe thấy rõ sự khác biệt.',
+    tip: 'Ở nước em, mọi người chào nhau thế nào? So sánh với một nước khác nhé!',
+    items: [
+      { text: 'In some countries, people bow when they meet, while in others they shake hands.', vi: 'Ở một số nước, người ta cúi chào khi gặp, trong khi ở nước khác họ bắt tay.', tune: 'fall', focus: ['ngắt nghỉ', '/aʊ/'] },
+      { text: 'Westerners often eat with a knife and fork, whereas we use chopsticks.', vi: 'Người phương Tây thường ăn bằng dao dĩa, còn chúng ta dùng đũa.', tune: 'fall', focus: ['ngắt nghỉ', 'cụm phụ âm cuối'] },
+      { text: 'Is it polite to ask someone’s age in your culture?', vi: 'Trong văn hóa của bạn, hỏi tuổi người khác có lịch sự không?', tune: 'rise', focus: ['ngữ điệu', '/dʒ/'] },
+      { text: 'Living in a foreign country can cause culture shock at first.', vi: 'Sống ở nước ngoài lúc đầu có thể gây sốc văn hóa.', tune: 'fall', focus: ['/ʃ/', '/tʃ/'] },
+      { text: 'However, it also helps you become more tolerant and open minded.', vi: 'Tuy nhiên, điều đó cũng giúp bạn khoan dung và cởi mở hơn.', tune: 'fall', focus: ['ngắt nghỉ', 'cụm phụ âm cuối'] },
+      { text: 'Learning a foreign language is the key to understanding another culture.', vi: 'Học ngoại ngữ là chìa khóa để hiểu một nền văn hóa khác.', tune: 'fall', focus: ['/dʒ/', 'trọng âm'] },
+    ],
+  },
+  {
+    id: 'M3-03', title: 'Tranh biện về sống xanh', titleEn: 'Debate: green living', skill: 'Lập luận (Persuading)',
+    guide: 'Lập luận thuyết phục: "Firstly,", "Moreover,", "Therefore,". Ngắt sau từ nối, nhấn mạnh ý chính, kết câu dứt khoát.',
+    tip: 'Em là đội trưởng đội tranh biện. Thuyết phục ban giám khảo bằng giọng đọc tự tin!',
+    items: [
+      { text: 'Firstly, single use plastic takes hundreds of years to break down.', vi: 'Thứ nhất, nhựa dùng một lần mất hàng trăm năm để phân hủy.', tune: 'fall', focus: ['ngắt nghỉ', 'cụm phụ âm'] },
+      { text: 'Moreover, cycling to school is healthy and good for the environment.', vi: 'Hơn nữa, đạp xe đến trường vừa tốt cho sức khỏe vừa tốt cho môi trường.', tune: 'fall', focus: ['ngắt nghỉ', '/θ/'] },
+      { text: 'Therefore, every school should ban plastic bottles.', vi: 'Vì vậy, mọi trường học nên cấm chai nhựa.', tune: 'fall', focus: ['/ð/', 'cụm phụ âm'] },
+      { text: 'Some people say that green products are too expensive. Do you agree?', vi: 'Một số người nói sản phẩm xanh quá đắt. Bạn có đồng ý không?', tune: 'rise', focus: ['ngữ điệu', 'cụm phụ âm'] },
+      { text: 'If we don’t change our habits now, our children will pay the price.', vi: 'Nếu không thay đổi thói quen ngay bây giờ, con cháu chúng ta sẽ phải trả giá.', tune: 'fall', focus: ['ngắt nghỉ', '/tʃ/'] },
+      { text: 'Living green is not a trend; it is a responsibility.', vi: 'Sống xanh không phải là trào lưu; đó là trách nhiệm.', tune: 'fall', focus: ['ngắt nghỉ', 'trọng âm'] },
+    ],
+  },
+  {
+    id: 'M3-04', title: 'Thành phố hay nông thôn?', titleEn: 'City or countryside?', skill: 'Bày tỏ ý kiến (Giving opinions)',
+    guide: 'Nêu ưu nhược điểm: "On the one hand,", "On the other hand,". Lên giọng nhẹ trước dấu phẩy, xuống giọng cuối câu.',
+    tip: 'Sau khi tốt nghiệp, em muốn sống ở thành phố hay về quê?',
+    items: [
+      { text: 'On the one hand, cities offer better schools and hospitals.', vi: 'Một mặt, thành phố có trường học và bệnh viện tốt hơn.', tune: 'fall', focus: ['ngắt nghỉ', '-s /z/'] },
+      { text: 'On the other hand, the cost of living is much higher.', vi: 'Mặt khác, chi phí sinh hoạt cao hơn nhiều.', tune: 'fall', focus: ['ngắt nghỉ', '/ð/'] },
+      { text: 'Life in the countryside is peaceful, but there are fewer jobs.', vi: 'Cuộc sống ở nông thôn yên bình nhưng ít việc làm hơn.', tune: 'fall', focus: ['/dʒ/', 'trọng âm'] },
+      { text: 'Would you rather live in a big city or a small town?', vi: 'Bạn thích sống ở thành phố lớn hay thị trấn nhỏ hơn?', tune: 'fall', focus: ['ngữ điệu', '/aʊ/'] },
+      { text: 'The government should invest more in rural areas to reduce migration.', vi: 'Chính phủ nên đầu tư nhiều hơn vào nông thôn để giảm di cư.', tune: 'fall', focus: ['trọng âm', '/l/ cuối'] },
+      { text: 'Personally, I would like to work in the city and retire in the countryside.', vi: 'Cá nhân tôi muốn làm việc ở thành phố và về hưu ở nông thôn.', tune: 'fall', focus: ['ngắt nghỉ', '/ɜːr/'] },
+    ],
+  },
+  {
+    id: 'M3-05', title: 'Phỏng vấn xin việc', titleEn: 'A job interview', skill: 'Hội thoại (Role-play)',
+    guide: 'Phỏng vấn: giọng lịch sự, tự tin, tốc độ vừa phải. Câu hỏi Wh- xuống giọng; trả lời rõ ràng, nhấn kỹ năng của mình.',
+    tip: 'Ngồi thẳng, mỉm cười và đọc thật tự tin như đang gặp nhà tuyển dụng!',
+    items: [
+      { text: 'Could you tell me a little about yourself?', vi: 'Bạn có thể giới thiệu đôi chút về bản thân không?', tune: 'fall', focus: ['ngữ điệu', 'nối âm'] },
+      { text: 'I’m hard-working, and I enjoy working in a team.', vi: 'Tôi chăm chỉ và thích làm việc nhóm.', tune: 'fall', focus: ['/ɜːr/', 'ngắt nghỉ'] },
+      { text: 'Why do you want to work for our company?', vi: 'Vì sao bạn muốn làm việc cho công ty chúng tôi?', tune: 'fall', focus: ['ngữ điệu', '/ɜːr/'] },
+      { text: 'Last summer, I worked part-time in a coffee shop to gain experience.', vi: 'Hè năm ngoái, tôi làm thêm ở một quán cà phê để lấy kinh nghiệm.', tune: 'fall', focus: ['-ed /t/', 'trọng âm'] },
+      { text: 'What are your strengths and weaknesses?', vi: 'Điểm mạnh và điểm yếu của bạn là gì?', tune: 'fall', focus: ['ngữ điệu', 'cụm phụ âm cuối'] },
+      { text: 'Thank you for this opportunity. I look forward to hearing from you.', vi: 'Cảm ơn cơ hội này. Tôi mong nhận được phản hồi từ quý công ty.', tune: 'fall', focus: ['/θ/', 'trọng âm'] },
+    ],
+  },
+  {
+    id: 'M3-06', title: 'Chọn nghề tương lai', titleEn: 'Choosing a career', skill: 'Nói về dự định (Future plans)',
+    guide: 'Dùng "I’d like to", "I’m planning to", "I hope to". Nhấn tên nghề và lý do. Ngắt nghỉ trước "because".',
+    tip: 'Sắp thi tốt nghiệp rồi! Em đã chọn ngành chưa?',
+    items: [
+      { text: 'I’d like to become a software engineer because I love technology.', vi: 'Tôi muốn trở thành kỹ sư phần mềm vì tôi yêu công nghệ.', tune: 'fall', focus: ['ngắt nghỉ', '/dʒ/'] },
+      { text: 'My parents want me to be a teacher, but I dream of being a designer.', vi: 'Bố mẹ muốn tôi làm giáo viên, nhưng tôi mơ trở thành nhà thiết kế.', tune: 'fall', focus: ['ngắt nghỉ', '/tʃ/'] },
+      { text: 'What job do you think suits your personality?', vi: 'Bạn nghĩ công việc nào hợp với tính cách của bạn?', tune: 'fall', focus: ['ngữ điệu', '/θ/'] },
+      { text: 'Nurses and doctors work long hours, but their jobs are very meaningful.', vi: 'Y tá và bác sĩ làm việc nhiều giờ nhưng công việc của họ rất ý nghĩa.', tune: 'fall', focus: ['-s /z/', 'ngắt nghỉ'] },
+      { text: 'Before choosing a career, you should think about your interests and abilities.', vi: 'Trước khi chọn nghề, bạn nên suy nghĩ về sở thích và năng lực của mình.', tune: 'fall', focus: ['ngắt nghỉ', 'trọng âm'] },
+      { text: 'In the future, many jobs that we know today will disappear.', vi: 'Trong tương lai, nhiều nghề chúng ta biết hôm nay sẽ biến mất.', tune: 'fall', focus: ['/dʒ/', 'nhịp điệu'] },
+    ],
+  },
+  {
+    id: 'M3-07', title: 'Bản tin công nghệ', titleEn: 'Tech news', skill: 'Đọc bản tin (News reading)',
+    guide: 'Đọc bản tin: tốc độ đều, rõ ràng, nhấn số liệu và tên sự vật. Xuống giọng dứt khoát cuối mỗi câu.',
+    tip: 'Hôm nay em là biên tập viên bản tin công nghệ. Lên sóng nào!',
+    items: [
+      { text: 'Good evening, and welcome to tonight’s technology news.', vi: 'Chào buổi tối và chào mừng quý vị đến với bản tin công nghệ tối nay.', tune: 'fall', focus: ['ngắt nghỉ', '/dʒ/'] },
+      { text: 'A new app can translate speech into twenty languages in real time.', vi: 'Một ứng dụng mới có thể dịch lời nói sang hai mươi ngôn ngữ theo thời gian thực.', tune: 'fall', focus: ['cụm phụ âm', '/dʒ/'] },
+      { text: 'Scientists have designed a robot that can help elderly people at home.', vi: 'Các nhà khoa học đã thiết kế một robot có thể giúp người già tại nhà.', tune: 'fall', focus: ['-ed /d/', 'trọng âm'] },
+      { text: 'Experts warn that we should protect our personal data online.', vi: 'Các chuyên gia cảnh báo rằng chúng ta nên bảo vệ dữ liệu cá nhân trên mạng.', tune: 'fall', focus: ['cụm phụ âm cuối', 'trọng âm'] },
+      { text: 'Will artificial intelligence create more jobs than it destroys?', vi: 'Liệu trí tuệ nhân tạo sẽ tạo ra nhiều việc làm hơn số việc nó xóa bỏ?', tune: 'rise', focus: ['ngữ điệu', 'trọng âm'] },
+      { text: 'That’s all for tonight. Thank you for watching, and see you tomorrow.', vi: 'Bản tin tối nay đến đây là hết. Cảm ơn quý vị đã theo dõi, hẹn gặp lại ngày mai.', tune: 'fall', focus: ['ngắt nghỉ', '/θ/'] },
+    ],
+  },
+  {
+    id: 'M3-08', title: 'Lời chia tay tuổi học trò', titleEn: 'Farewell speech', skill: 'Phát biểu (Speech)',
+    guide: 'Phát biểu xúc động: chậm lại ở câu cảm ơn, ngắt nghỉ dài hơn bình thường, nhấn từ chỉ cảm xúc.',
+    tip: 'Năm cuối cấp rồi! Đọc như đang phát biểu trong lễ tri ân và trưởng thành nhé.',
+    items: [
+      { text: 'Dear teachers and friends, today is a day we will never forget.', vi: 'Kính thưa thầy cô và các bạn, hôm nay là một ngày chúng ta sẽ không bao giờ quên.', tune: 'fall', focus: ['ngắt nghỉ', '/v/'] },
+      { text: 'For three years, this school has been our second home.', vi: 'Suốt ba năm, ngôi trường này đã là ngôi nhà thứ hai của chúng ta.', tune: 'fall', focus: ['/θ/', '/ð/'] },
+      { text: 'We would like to thank our teachers for their patience and support.', vi: 'Chúng em xin cảm ơn thầy cô vì sự kiên nhẫn và hỗ trợ.', tune: 'fall', focus: ['/θ/', '/ʃ/'] },
+      { text: 'Do you remember our first day in grade ten?', vi: 'Các bạn còn nhớ ngày đầu tiên của chúng ta ở lớp mười không?', tune: 'rise', focus: ['ngữ điệu', 'cụm phụ âm cuối'] },
+      { text: 'Wherever we go, we will always carry these memories with us.', vi: 'Dù đi đâu, chúng ta sẽ luôn mang theo những kỷ niệm này.', tune: 'fall', focus: ['ngắt nghỉ', '/ð/'] },
+      { text: 'Good luck, everyone, and let’s follow our dreams!', vi: 'Chúc mọi người may mắn, và hãy theo đuổi ước mơ của mình!', tune: 'fall', focus: ['nối âm', 'cụm phụ âm cuối'] },
+    ],
+  },
+  {
+    id: 'M3-09', title: 'Đoạn văn cuối học kỳ', titleEn: 'End-of-term reading', skill: 'Đọc đoạn văn (Paragraph reading)',
+    guide: 'Đoạn văn mức cuối học kỳ 1 lớp 12: câu phức, từ học thuật. Ngắt theo cụm ý, giữ nhịp đều, xuống giọng cuối câu kể.',
+    tip: 'Đọc thầm, gạch chỗ ngắt nghỉ, rồi ghi âm một mạch nhé!',
+    items: [
+      { text: 'People we admire are not always famous. Sometimes they are our parents or teachers, who quietly work hard to give us a better future.', vi: 'Những người ta ngưỡng mộ không phải lúc nào cũng nổi tiếng. Đôi khi đó là bố mẹ hay thầy cô, những người lặng lẽ làm việc chăm chỉ để cho ta một tương lai tốt hơn.', tune: 'fall', focus: ['ngắt nghỉ', 'nhịp điệu'] },
+      { text: 'As cities grow, more green spaces disappear. Planners must find ways to build homes without destroying nature.', vi: 'Khi các thành phố phát triển, nhiều không gian xanh biến mất. Các nhà quy hoạch phải tìm cách xây nhà mà không phá hủy thiên nhiên.', tune: 'fall', focus: ['ngắt nghỉ', 'cụm phụ âm'] },
+      { text: 'The world of work is changing quickly. To succeed, young people need not only knowledge but also creativity, teamwork and the ability to keep learning.', vi: 'Thế giới việc làm đang thay đổi nhanh chóng. Để thành công, người trẻ không chỉ cần kiến thức mà còn cần sáng tạo, làm việc nhóm và khả năng học hỏi không ngừng.', tune: 'fall', focus: ['ngắt nghỉ', 'trọng âm'] },
+    ],
+  },
+  {
+    id: 'M3-10', boss: true, title: 'Thử thách Boss: Vua Núi Lửa', titleEn: 'Final Boss', skill: 'Tổng hợp cuối học kỳ (Term review)',
+    guide: 'Boss cuối học kỳ 1 lớp 12: lập luận, câu hỏi đuôi, kể chuyện và đoạn văn dài. Cần trôi chảy, diễn cảm và rõ âm cuối.',
+    tip: 'Trận cuối của Master World! Vượt qua Vua Núi Lửa, em sẵn sàng cho kỳ thi tốt nghiệp.',
+    items: [
+      { text: 'Globalization brings many benefits, but it also threatens local cultures, doesn’t it?', vi: 'Toàn cầu hóa mang lại nhiều lợi ích nhưng cũng đe dọa văn hóa địa phương, phải không?', tune: 'fall', focus: ['ngữ điệu', '/θ/'] },
+      { text: 'If more people used public transport, our cities would be cleaner and quieter.', vi: 'Nếu nhiều người dùng phương tiện công cộng hơn, thành phố của chúng ta sẽ sạch và yên tĩnh hơn.', tune: 'fall', focus: ['ngắt nghỉ', 'cụm phụ âm'] },
+      { text: 'What would you do if you could change one thing about the world?', vi: 'Bạn sẽ làm gì nếu có thể thay đổi một điều về thế giới?', tune: 'fall', focus: ['ngữ điệu', '/tʃ/'] },
+      { text: 'Having overcome poverty and illness, he became one of the most successful businessmen in the country.', vi: 'Sau khi vượt qua nghèo đói và bệnh tật, ông trở thành một trong những doanh nhân thành công nhất cả nước.', tune: 'fall', focus: ['ngắt nghỉ', 'trọng âm'] },
+      { text: 'Choosing a career is one of the biggest decisions in our lives. We should listen to our parents and teachers, but in the end, we must follow our own hearts.', vi: 'Chọn nghề là một trong những quyết định lớn nhất đời. Chúng ta nên lắng nghe bố mẹ và thầy cô, nhưng cuối cùng, phải nghe theo trái tim mình.', tune: 'fall', focus: ['ngắt nghỉ', 'nhịp điệu'] },
+    ],
+  },
+];

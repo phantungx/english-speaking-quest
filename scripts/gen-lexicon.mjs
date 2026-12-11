@@ -12,7 +12,7 @@ const OVERRIDES = {
 };
 
 const items = [];
-for (const w of Object.values(WORLDS)) for (const l of w.levels) items.push(...l.items);
+for (const w of Object.values(WORLDS)) for (const z of w.zones) for (const l of z) items.push(...l.items);
 for (const p of PLACEMENT) items.push(...p.items);
 const lex = {}; const missing = new Set();
 for (const it of items) for (const { word: w } of tokenize(it.text)) {

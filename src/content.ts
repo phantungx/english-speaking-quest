@@ -1,6 +1,9 @@
 // Nội dung luyện tập do nhóm phát triển tự biên soạn theo các chủ đề chung của
 // Chương trình GDPT 2018 môn Tiếng Anh (Our lives, Our society, Our environment, Our future).
 // Không sao chép văn bản sách giáo khoa. IPA theo giọng Mỹ (en-US) để khớp giọng đọc mẫu và bộ chấm.
+import { g10z2, g10z3 } from './zones10.ts';
+import { g11z2, g11z3 } from './zones11.ts';
+import { g12z2, g12z3 } from './zones12.ts';
 
 export type Tune = 'rise' | 'fall';
 export interface Item {
@@ -25,7 +28,8 @@ export interface World {
   name: string; nameVi: string; goal: string;
   theme: { sea: string; land: string; accent: string; deep: string };
   topics: string[];
-  levels: Level[];       // MVP: 10 Level đầu (Khu vực 1)
+  levels: Level[];       // Khu vực 1
+  zones: Level[][];      // zones[0] = levels; Khu vực 2, 3...
 }
 
 export const ZONES = [
@@ -430,18 +434,21 @@ export const WORLDS: Record<10 | 11 | 12, World> = {
     theme: { sea: '#1f8fb5', land: '#f1d79a', accent: '#ff7a3d', deep: '#0b3a52' },
     topics: ['Family life', 'Music', 'Community', 'Inventions', 'Gender equality', 'Environment'],
     levels: g10,
+    zones: [g10, g10z2, g10z3],
   },
   11: {
     grade: 11, name: 'Discovery World', nameVi: 'Thế giới Khám phá', goal: 'Nâng cao phát âm, đọc và giao tiếp',
     theme: { sea: '#0f6e6a', land: '#9fcf7a', accent: '#ffb020', deep: '#08302e' },
     topics: ['Healthy life', 'Generation gap', 'Cities of the future', 'Global warming', 'Education options', 'Independence'],
     levels: g11,
+    zones: [g11, g11z2, g11z3],
   },
   12: {
     grade: 12, name: 'Master World', nameVi: 'Thế giới Bậc thầy', goal: 'Nói tự nhiên, diễn cảm và thuyết phục',
     theme: { sea: '#7a2f2a', land: '#e9b872', accent: '#ffd23f', deep: '#2c0f0d' },
     topics: ['Life stories', 'Multicultural world', 'Green living', 'Urbanisation', 'Artificial intelligence', 'Lifelong learning'],
     levels: g12,
+    zones: [g12, g12z2, g12z3],
   },
 };
 

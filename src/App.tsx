@@ -90,7 +90,9 @@ function PracticeCard({ item, model, onResult, compact }: { item: Item; model: M
       const t0 = Date.now();
       timer.current = window.setInterval(() => { const s = (Date.now() - t0) / 1000; setSecs(s); if (s >= 30) stopRec(); }, 200);
     } catch (e: any) {
-      setErr(e?.name === 'NotAllowedError' ? 'Trình duyệt chưa cho phép dùng micro. Bấm vào biểu tượng ổ khóa cạnh địa chỉ web và cho phép Micro.' : 'Không mở được micro: ' + (e?.message ?? e));
+      setErr(e?.name === 'NotAllowedError' ? 'Trình duyệt chưa cho phép dùng micro. Bấm vào biểu tượng ổ khóa cạnh địa chỉ web và cho phép Micro.'
+        : e?.name === 'NotFoundError' ? 'Máy chưa có micro hoặc micro chưa được cắm. Em có thể chọn file ghi âm có sẵn bên dưới.'
+        : 'Không mở được micro. Em hãy kiểm tra lại micro rồi thử lại.');
     }
   }
   async function stopRec() {
@@ -235,19 +237,34 @@ function Placement({ profile, model, onDone, onSkip }: { profile: Profile; model
 /* ---------- bản đồ thế giới ---------- */
 function MapView({ profile, onLevel, model }: { profile: Profile; onLevel: (l: Level) => void; model: ModelState }) {
   const w = WORLDS[profile.grade];
-  const unlocked = (i: number) => i === 0 || (profile.placement && i < profile.placement.startLevel) || (profile.levels[w.levels[i - 1].id]?.best ?? 0) >= 60;
-  const pts = w.levels.map((_, i) => { const row = Math.floor(i / 5), col = row % 2 === 0 ? i % 5 : 4 - (i % 5); return { x: 70 + col * 140, y: 80 + row * 150 + (col % 2) * 30 }; });
+  const passed = (id: string) => (profile.levels[id]?.best ?? 0) >= 60;
+  // Khu vực z mở khi đã qua Boss (Level cuối) của khu vực trước.
+  const zoneOpen = (z: number) => z === 0 || (z < w.zones.length && passed(w.zones[z - 1][w.zones[z - 1].length - 1].id));
+  const lastOpen = w.zones.reduce((a, _, z) => (zoneOpen(z) ? z : a), 0);
+  const [zone, setZone] = useState(lastOpen);
+  const levels = w.zones[zone] ?? w.levels;
+  const unlocked = (i: number) => i === 0 || (zone === 0 && profile.placement && i < profile.placement.startLevel) || passed(levels[i - 1].id);
+  const pts = levels.map((_, i) => { const row = Math.floor(i / 5), col = row % 2 === 0 ? i % 5 : 4 - (i % 5); return { x: 70 + col * 140, y: 80 + row * 150 + (col % 2) * 30 }; });
   const path = pts.map((p, i) => (i === 0 ? `M${p.x} ${p.y}` : `Q${(pts[i - 1].x + p.x) / 2} ${Math.min(pts[i - 1].y, p.y) - 40} ${p.x} ${p.y}`)).join(' ');
-  const totalStars = w.levels.reduce((s, l) => s + (profile.levels[l.id]?.stars ?? 0), 0);
+  const totalStars = levels.reduce((s, l) => s + (profile.levels[l.id]?.stars ?? 0), 0);
+  const hint = zone > 0 && !profile.levels[levels[0].id]
+    ? `Chào mừng em đến Khu vực ${zone + 1}: ${ZONES[zone]}! Bài khó hơn, bám sát nội dung học kỳ 1. Cố lên!`
+    : zone === 0 && profile.placement ? `Theo bài kiểm tra đầu vào, em nên bắt đầu từ Level ${profile.placement.startLevel}. Cố lên!`
+    : 'Chạm vào Level đang sáng để bắt đầu. Đạt từ 60 điểm sẽ mở khóa Level tiếp theo.';
   return (
     <main style={{ ['--sea' as any]: w.theme.sea, ['--land' as any]: w.theme.land, ['--acc' as any]: w.theme.accent, ['--deep' as any]: w.theme.deep }}>
       <section className="worldhead">
-        <div><p className="crumb">Khối {w.grade} · {w.nameVi}</p><h1>{w.name}</h1><p>Khu vực 1: <b>{ZONES[0]}</b> · {totalStars}/30 sao</p></div>
-        <Buddy text={profile.placement ? `Theo bài kiểm tra đầu vào, em nên bắt đầu từ Level ${profile.placement.startLevel}. Cố lên!` : 'Chạm vào Level đang sáng để bắt đầu. Đạt từ 60 điểm sẽ mở khóa Level tiếp theo.'} />
+        <div><p className="crumb">Khối {w.grade} · {w.nameVi}</p><h1>{w.name}</h1><p>Khu vực {zone + 1}: <b>{ZONES[zone]}</b> · {totalStars}/{levels.length * 3} sao</p></div>
+        <Buddy text={hint} />
       </section>
       <div className="padx"><ModelBar m={model} /></div>
+      <div className="padx zonetabs" role="tablist" aria-label="Chọn khu vực">
+        {w.zones.map((_, z) => { const ok = zoneOpen(z); return (
+          <button key={z} role="tab" aria-selected={z === zone} className={`ztab ${z === zone ? 'on' : ''}`} disabled={!ok} onClick={() => setZone(z)}>
+            {ok ? '' : '🔒 '}Khu vực {z + 1}<small>{ZONES[z]}</small></button>); })}
+      </div>
       <section className="mapwrap">
-        <svg className="map" viewBox="0 0 700 400" role="img" aria-label="Bản đồ 10 Level">
+        <svg className="map" viewBox="0 0 700 400" role="img" aria-label={`Bản đồ ${levels.length} Level`}>
           <defs><pattern id="waves" width="40" height="16" patternUnits="userSpaceOnUse"><path d="M0 8q10-8 20 0t20 0" stroke="rgba(255,255,255,.18)" fill="none" strokeWidth="2" /></pattern></defs>
           <rect width="700" height="400" fill="var(--sea)" /><rect width="700" height="400" fill="url(#waves)" />
           <path d="M20 120q60-100 220-70q120 20 200-20q160-40 240 50v120q-20 120-200 150q-140 20-260-10q-170-20-200-100z" fill="var(--land)" />
@@ -255,7 +272,7 @@ function MapView({ profile, onLevel, model }: { profile: Profile; onLevel: (l: L
           <path d={path} fill="none" stroke="var(--deep)" strokeWidth="5" strokeDasharray="2 12" strokeLinecap="round" opacity=".55" />
         </svg>
         <div className="nodes">
-          {w.levels.map((l, i) => { const ok = unlocked(i), pr = profile.levels[l.id]; return (
+          {levels.map((l, i) => { const ok = unlocked(i), pr = profile.levels[l.id]; return (
             <button key={l.id} className={`node ${ok ? '' : 'locked'} ${l.boss ? 'boss' : ''} ${pr && pr.best >= 60 ? 'cleared' : ''}`} style={{ left: `${(pts[i].x / 700) * 100}%`, top: `${(pts[i].y / 400) * 100}%` }}
               disabled={!ok} onClick={() => onLevel(l)} aria-label={`Level ${i + 1}: ${l.title}${ok ? '' : ' (đang khóa)'}`}>
               <b>{ok ? (l.boss ? '★' : i + 1) : '🔒'}</b>{pr && <Stars n={pr.stars} size={13} />}
@@ -263,12 +280,14 @@ function MapView({ profile, onLevel, model }: { profile: Profile; onLevel: (l: L
         </div>
       </section>
       <section className="band levels">
-        {w.levels.map((l, i) => { const ok = unlocked(i), pr = profile.levels[l.id]; return (
+        {levels.map((l, i) => { const ok = unlocked(i), pr = profile.levels[l.id]; return (
           <button key={l.id} className="card lrow" disabled={!ok} onClick={() => onLevel(l)}>
             <span className="code">{l.id}</span><span className="lt"><b>{l.title}</b><small>{l.titleEn} · {l.skill}</small></span>
             <span className="lr">{ok ? (pr ? <><Stars n={pr.stars} size={16} /><small>{pr.best} điểm</small></> : <small>Chưa luyện</small>) : <small>🔒 Cần ≥ 60 điểm ở Level trước</small>}</span>
           </button>); })}
-        <div className="zones">{ZONES.slice(1).map((z, i) => <div key={z} className="zone"><b>Khu vực {i + 2}</b><span>{z}</span><small>Sắp mở</small></div>)}</div>
+        <div className="zones">{ZONES.map((z, i) => i < w.zones.length ? (
+          <div key={z} className="zone"><b>Khu vực {i + 1}</b><span>{z}</span><small>{zoneOpen(i) ? 'Đã mở' : `🔒 Qua Boss Khu vực ${i} để mở`}</small></div>
+        ) : <div key={z} className="zone"><b>Khu vực {i + 1}</b><span>{z}</span><small>Sắp mở</small></div>)}</div>
       </section>
     </main>
   );
@@ -424,7 +443,7 @@ export default function App() {
           <span className="xp">{profile.xp} XP · 🔥{profile.streak.count}</span>
         </nav>}
       </header>
-      {(!profile || screen === 'welcome') && <Welcome db={db} onPick={(id) => { commit((d) => { d.active = id; }); go('map'); }}
+      {((!profile && screen !== 'about') || screen === 'welcome') && <Welcome db={db} onPick={(id) => { commit((d) => { d.active = id; }); go('map'); }}
         onCreate={(n, c, g) => { const p = newProfile(n, c, g); commit((d) => { d.profiles.push(p); d.active = p.id; }); go('placement'); }} />}
       {profile && screen === 'placement' && <PlacementWrap profile={profile} model={model} onDone={(all) => { onPlacement(all); go('profile'); }} onSkip={() => go('map')} />}
       {profile && screen === 'map' && <MapView profile={profile} model={model} onLevel={(l) => { setLevel(l); go('level'); }} />}

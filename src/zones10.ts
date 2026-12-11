@@ -1,0 +1,268 @@
+// Khối 10 · Khu vực 2 và 3. Nội dung tự biên soạn theo chủ đề các Unit học kỳ 1
+// (Family life, Humans and the environment, Music, For a better community, Inventions)
+// và một số chủ đề học sinh yêu thích. Không sao chép văn bản sách giáo khoa.
+import type { Level } from './content';
+
+// Khu vực 2 · Word Explorer: từ vựng nhiều âm tiết, cụm từ, trọng âm, câu ngắn theo chủ đề.
+export const g10z2: Level[] = [
+  {
+    id: 'F2-01', title: 'Gia đình và việc nhà', titleEn: 'Family life', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'Chú ý trọng âm: HOUSE-work, re-SPON-si-ble, BREAD-win-ner. Đọc rõ âm cuối /z/ trong "chores", /d/ trong "laundry".',
+    tip: 'Nhà em ai là "breadwinner", ai là "homemaker"? Vừa đọc vừa nghĩ về gia đình mình nhé!',
+    items: [
+      { text: 'housework', ipa: '/ˈhaʊswɜːrk/', vi: 'việc nhà', focus: ['/aʊ/', 'trọng âm'] },
+      { text: 'breadwinner', ipa: '/ˈbredwɪnər/', vi: 'trụ cột kiếm tiền', focus: ['cụm phụ âm', 'trọng âm'] },
+      { text: 'responsible', ipa: '/rɪˈspɑːnsəbəl/', vi: 'có trách nhiệm', focus: ['trọng âm', 'cụm phụ âm'] },
+      { text: 'do the laundry', ipa: '/duː ðə ˈlɔːndri/', vi: 'giặt giũ', focus: ['/ð/', 'trọng âm'] },
+      { text: 'Everyone in my family shares the housework.', vi: 'Mọi người trong gia đình tôi đều chia sẻ việc nhà.', tune: 'fall', focus: ['/ʃ/', '-s /z/'] },
+      { text: 'My father takes out the rubbish every evening.', vi: 'Bố tôi đổ rác mỗi buổi tối.', tune: 'fall', focus: ['/ð/', 'nối âm', '-s /s/'] },
+    ],
+  },
+  {
+    id: 'F2-02', title: 'Con người và môi trường', titleEn: 'Humans and the environment', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'Từ dài cần nhấn đúng một âm tiết chính: en-VI-ron-ment, e-co-FRIEND-ly, re-SOUR-ces. Các âm tiết còn lại đọc nhẹ, nhanh.',
+    tip: 'Vỗ tay theo âm tiết của "environment": en-VI-ron-ment, chỉ vỗ mạnh một lần thôi!',
+    items: [
+      { text: 'environment', ipa: '/ɪnˈvaɪrənmənt/', vi: 'môi trường', focus: ['trọng âm', '/v/'] },
+      { text: 'pollution', ipa: '/pəˈluːʃən/', vi: 'sự ô nhiễm', focus: ['trọng âm', '/ʃ/'] },
+      { text: 'natural resources', ipa: '/ˈnætʃərəl ˈriːsɔːrsɪz/', vi: 'tài nguyên thiên nhiên', focus: ['/tʃ/', '-es /ɪz/'] },
+      { text: 'carbon footprint', ipa: '/ˈkɑːrbən ˈfʊtprɪnt/', vi: 'lượng khí thải các-bon', focus: ['cụm phụ âm', 'trọng âm'] },
+      { text: 'We should reduce our carbon footprint.', vi: 'Chúng ta nên giảm lượng khí thải các-bon.', tune: 'fall', focus: ['trọng âm', 'cụm phụ âm'] },
+      { text: 'Plants and animals need clean water and fresh air.', vi: 'Cây cối và động vật cần nước sạch và không khí trong lành.', tune: 'fall', focus: ['cụm phụ âm', 'nối âm'] },
+    ],
+  },
+  {
+    id: 'F2-03', title: 'Âm nhạc quanh ta', titleEn: 'Music', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'Chú ý: AU-di-ence, per-FORM-ance, MU-si-cal, TAL-ent. Âm cuối /s/ trong "audience" phải nghe rõ.',
+    tip: 'Tưởng tượng em là MC giới thiệu ca sĩ yêu thích lên sân khấu nhé!',
+    items: [
+      { text: 'audience', ipa: '/ˈɔːdiəns/', vi: 'khán giả', focus: ['trọng âm', '/s/ cuối'] },
+      { text: 'performance', ipa: '/pərˈfɔːrməns/', vi: 'màn biểu diễn', focus: ['trọng âm'] },
+      { text: 'musical instrument', ipa: '/ˈmjuːzɪkəl ˈɪnstrəmənt/', vi: 'nhạc cụ', focus: ['cụm phụ âm', 'trọng âm'] },
+      { text: 'talent show', ipa: '/ˈtælənt ʃoʊ/', vi: 'cuộc thi tài năng', focus: ['/æ/', '/ʃ/'] },
+      { text: 'The audience clapped loudly after her performance.', vi: 'Khán giả vỗ tay rất to sau màn biểu diễn của cô ấy.', tune: 'fall', focus: ['-ed /t/', 'cụm phụ âm'] },
+      { text: 'Can you play any musical instruments?', vi: 'Bạn có chơi được nhạc cụ nào không?', tune: 'rise', focus: ['ngữ điệu', 'nối âm'] },
+    ],
+  },
+  {
+    id: 'F2-04', title: 'Vì một cộng đồng tốt đẹp hơn', titleEn: 'For a better community', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'Đuôi -tion luôn nhấn âm tiết ngay trước nó: do-NA-tion, or-ga-ni-ZA-tion. Đuôi -teer nhấn chính nó: vol-un-TEER.',
+    tip: 'Em đã từng làm tình nguyện chưa? "volunteer" nhấn ở cuối: vol-un-TEER!',
+    items: [
+      { text: 'volunteer', ipa: '/ˌvɑːlənˈtɪr/', vi: 'tình nguyện viên', focus: ['trọng âm', '/v/'] },
+      { text: 'donation', ipa: '/doʊˈneɪʃən/', vi: 'sự quyên góp', focus: ['trọng âm', '/eɪ/'] },
+      { text: 'organisation', ipa: '/ˌɔːrɡənəˈzeɪʃən/', vi: 'tổ chức', focus: ['trọng âm'] },
+      { text: 'raise money', ipa: '/reɪz ˈmʌni/', vi: 'gây quỹ', focus: ['/z/ cuối', '/eɪ/'] },
+      { text: 'Our class raised money for poor children.', vi: 'Lớp chúng tôi đã gây quỹ cho trẻ em nghèo.', tune: 'fall', focus: ['-ed /d/', '/tʃ/'] },
+      { text: 'Volunteers helped clean the local beach last weekend.', vi: 'Các tình nguyện viên đã giúp dọn bãi biển địa phương cuối tuần trước.', tune: 'fall', focus: ['-ed /t/', 'cụm phụ âm'] },
+    ],
+  },
+  {
+    id: 'F2-05', title: 'Những phát minh thay đổi thế giới', titleEn: 'Inventions', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'in-VEN-tion, IN-ven-tor, tech-NOL-o-gy, com-PU-ter. Các từ cùng gốc có thể nhấn khác nhau, đọc chậm để cảm nhận.',
+    tip: 'Phát minh nào em không sống thiếu được? Điện thoại hay internet?',
+    items: [
+      { text: 'invention', ipa: '/ɪnˈvenʃən/', vi: 'phát minh', focus: ['trọng âm', '/v/'] },
+      { text: 'technology', ipa: '/tekˈnɑːlədʒi/', vi: 'công nghệ', focus: ['trọng âm', '/dʒ/'] },
+      { text: 'useful device', ipa: '/ˈjuːsfəl dɪˈvaɪs/', vi: 'thiết bị hữu ích', focus: ['/l/ cuối', 'trọng âm'] },
+      { text: 'electric car', ipa: '/ɪˈlektrɪk kɑːr/', vi: 'ô tô điện', focus: ['cụm phụ âm', 'trọng âm'] },
+      { text: 'The smartphone is a very useful invention.', vi: 'Điện thoại thông minh là một phát minh rất hữu ích.', tune: 'fall', focus: ['cụm phụ âm', '/v/'] },
+      { text: 'Who invented the first computer?', vi: 'Ai đã phát minh ra chiếc máy tính đầu tiên?', tune: 'fall', focus: ['ngữ điệu', '-ed /ɪd/'] },
+    ],
+  },
+  {
+    id: 'F2-06', title: 'Thể thao học đường', titleEn: 'Sports at school', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'Cẩn thận âm cuối: "match" /tʃ/, "goal" /l/, "scored" /d/. Cụm "basketball" nhấn âm đầu: BAS-ket-ball.',
+    tip: 'Đọc như bình luận viên bóng đá: nhanh, rõ và đầy năng lượng!',
+    items: [
+      { text: 'basketball', ipa: '/ˈbæskɪtbɔːl/', vi: 'bóng rổ', focus: ['trọng âm', '/l/ cuối'] },
+      { text: 'champion', ipa: '/ˈtʃæmpiən/', vi: 'nhà vô địch', focus: ['/tʃ/', 'trọng âm'] },
+      { text: 'score a goal', ipa: '/skɔːr ə ɡoʊl/', vi: 'ghi bàn', focus: ['cụm phụ âm', '/l/ cuối'] },
+      { text: 'the final match', ipa: '/ðə ˈfaɪnəl mætʃ/', vi: 'trận chung kết', focus: ['/tʃ/', '/l/ cuối'] },
+      { text: 'Our team scored two goals in the final match.', vi: 'Đội chúng tôi ghi hai bàn trong trận chung kết.', tune: 'fall', focus: ['-ed /d/', '-s /z/'] },
+      { text: 'Do you prefer football or badminton?', vi: 'Bạn thích bóng đá hay cầu lông hơn?', tune: 'fall', focus: ['ngữ điệu', 'trọng âm'] },
+    ],
+  },
+  {
+    id: 'F2-07', title: 'Ẩm thực đường phố', titleEn: 'Street food', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'Âm /iː/ dài trong "street", "cheap", "eat". Đọc liền "bowl of" thành một nhịp: bowl‿of.',
+    tip: 'Vừa đọc vừa tưởng tượng một tô phở nóng hổi nhé!',
+    items: [
+      { text: 'delicious', ipa: '/dɪˈlɪʃəs/', vi: 'ngon', focus: ['trọng âm', '/ʃ/'] },
+      { text: 'noodle soup', ipa: '/ˈnuːdəl suːp/', vi: 'món phở, bún nước', focus: ['/l/ cuối', '/uː/'] },
+      { text: 'spicy chicken', ipa: '/ˈspaɪsi ˈtʃɪkɪn/', vi: 'gà cay', focus: ['cụm phụ âm', '/tʃ/'] },
+      { text: 'a bowl‿of rice', ipa: '/ə boʊl əv raɪs/', vi: 'một bát cơm', focus: ['nối âm', '/l/ cuối'] },
+      { text: 'Street food in my town is cheap and delicious.', vi: 'Đồ ăn đường phố ở thị trấn tôi rẻ và ngon.', tune: 'fall', focus: ['/iː/', 'cụm phụ âm'] },
+      { text: 'I usually eat a bowl‿of noodle soup for breakfast.', vi: 'Tôi thường ăn một bát phở vào bữa sáng.', tune: 'fall', focus: ['/ʒ/', 'nối âm'] },
+    ],
+  },
+  {
+    id: 'F2-08', title: 'Trò chơi và công nghệ', titleEn: 'Games and gadgets', skill: 'Từ vựng chủ đề (Topic words)',
+    guide: 'Nhiều từ công nghệ nhấn âm đầu: VID-e-o, KEY-board, HEAD-phones. Âm /dʒ/ trong "gadget" bật mạnh, có rung.',
+    tip: 'Game thủ ơi, đọc chuẩn như streamer quốc tế nào!',
+    items: [
+      { text: 'video game', ipa: '/ˈvɪdioʊ ɡeɪm/', vi: 'trò chơi điện tử', focus: ['/v/', 'trọng âm'] },
+      { text: 'gadget', ipa: '/ˈɡædʒɪt/', vi: 'thiết bị nhỏ', focus: ['/dʒ/', '/æ/'] },
+      { text: 'headphones', ipa: '/ˈhedfoʊnz/', vi: 'tai nghe', focus: ['-s /z/', 'trọng âm'] },
+      { text: 'level up', ipa: '/ˈlevəl ʌp/', vi: 'lên cấp', focus: ['nối âm', '/l/ cuối'] },
+      { text: 'Playing video games too much is bad for your eyes.', vi: 'Chơi điện tử quá nhiều không tốt cho mắt.', tune: 'fall', focus: ['/v/', '-s /z/'] },
+      { text: 'Let’s team up and finish this level together!', vi: 'Cùng lập đội và hoàn thành màn này nhé!', tune: 'fall', focus: ['nối âm', '/ð/'] },
+    ],
+  },
+  {
+    id: 'F2-09', title: 'Phim ảnh và nhân vật yêu thích', titleEn: 'Movies and heroes', skill: 'Trọng âm từ (Word stress)',
+    guide: 'Từ 3 âm tiết trở lên: AN-i-ma-ted, AD-ven-ture, SU-per-he-ro, CHAR-ac-ter. Âm tiết không nhấn đọc thành /ə/ nhẹ.',
+    tip: 'Đọc câu cuối bằng giọng hào hứng như đang kể cho bạn thân nghe nhé!',
+    items: [
+      { text: 'adventure', ipa: '/ədˈventʃər/', vi: 'cuộc phiêu lưu', focus: ['trọng âm', '/tʃ/'] },
+      { text: 'character', ipa: '/ˈkærəktər/', vi: 'nhân vật', focus: ['trọng âm', 'cụm phụ âm'] },
+      { text: 'superhero', ipa: '/ˈsuːpərhɪroʊ/', vi: 'siêu anh hùng', focus: ['trọng âm'] },
+      { text: 'animated film', ipa: '/ˈænɪmeɪtɪd fɪlm/', vi: 'phim hoạt hình', focus: ['-ed /ɪd/', 'cụm phụ âm cuối'] },
+      { text: 'My favourite character is brave and funny.', vi: 'Nhân vật yêu thích của tôi dũng cảm và vui tính.', tune: 'fall', focus: ['/v/', 'trọng âm'] },
+      { text: 'Have you watched the new superhero movie yet?', vi: 'Bạn đã xem phim siêu anh hùng mới chưa?', tune: 'rise', focus: ['ngữ điệu', '-ed /t/'] },
+    ],
+  },
+  {
+    id: 'F2-10', boss: true, title: 'Thử thách Boss: Rồng Từ Vựng', titleEn: 'Boss Challenge', skill: 'Tổng hợp (Review)',
+    guide: 'Ôn tập Khu vực 2: từ dài, trọng âm, âm cuối và câu theo các chủ đề học kỳ 1.',
+    tip: 'Rồng Từ Vựng chỉ chịu thua khi em đọc đúng trọng âm của từng từ dài!',
+    items: [
+      { text: 'Everyone should be responsible for the environment.', vi: 'Mọi người nên có trách nhiệm với môi trường.', tune: 'fall', focus: ['trọng âm', '/v/'] },
+      { text: 'The talent show raised money for the community.', vi: 'Cuộc thi tài năng đã gây quỹ cho cộng đồng.', tune: 'fall', focus: ['-ed /d/', 'trọng âm'] },
+      { text: 'Technology has changed the way families live.', vi: 'Công nghệ đã thay đổi cách các gia đình sinh sống.', tune: 'fall', focus: ['-ed /d/', '/dʒ/'] },
+      { text: 'Which invention is the most useful, in your opinion?', vi: 'Theo bạn, phát minh nào hữu ích nhất?', tune: 'fall', focus: ['ngữ điệu', 'trọng âm'] },
+      { text: 'Volunteers planted trees and collected plastic bottles.', vi: 'Các tình nguyện viên đã trồng cây và thu gom chai nhựa.', tune: 'fall', focus: ['-ed /ɪd/', 'cụm phụ âm'] },
+      { text: 'After the match, we celebrated with spicy chicken!', vi: 'Sau trận đấu, chúng tôi ăn mừng bằng món gà cay!', tune: 'fall', focus: ['-ed /ɪd/', '/tʃ/'] },
+    ],
+  },
+];
+
+// Khu vực 3 · Sentence Master: câu dài, hội thoại, ngữ điệu, tiến tới mức cuối học kỳ 1.
+export const g10z3: Level[] = [
+  {
+    id: 'F3-01', title: 'Kể về việc nhà của em', titleEn: 'Talking about chores', skill: 'Nói câu dài (Long sentences)',
+    guide: 'Câu dài: ngắt hơi ở dấu phẩy, nhấn các từ mang nội dung (động từ, danh từ), đọc nhẹ "and", "the", "of".',
+    tip: 'Đọc như đang trả lời phỏng vấn: "What chores do you do at home?"',
+    items: [
+      { text: 'I usually wash the dishes after dinner, and my sister does the laundry.', vi: 'Tôi thường rửa bát sau bữa tối, còn chị tôi giặt quần áo.', tune: 'fall', focus: ['ngắt nghỉ', '/ʒ/', '-s /z/'] },
+      { text: 'Sharing housework makes our family closer and happier.', vi: 'Chia sẻ việc nhà giúp gia đình chúng tôi gắn bó và hạnh phúc hơn.', tune: 'fall', focus: ['/ʃ/', 'cụm phụ âm'] },
+      { text: 'Do you think children should help with the housework?', vi: 'Bạn có nghĩ trẻ em nên giúp làm việc nhà không?', tune: 'rise', focus: ['ngữ điệu', '/θ/'] },
+      { text: 'Yes, I do. It teaches them to be responsible.', vi: 'Có. Việc đó dạy các em biết có trách nhiệm.', tune: 'fall', focus: ['ngữ điệu', 'trọng âm'] },
+      { text: 'My parents both work, so we all have to help at home.', vi: 'Bố mẹ tôi đều đi làm nên tất cả chúng tôi phải phụ giúp ở nhà.', tune: 'fall', focus: ['cụm phụ âm cuối', 'nối âm'] },
+      { text: 'On Sundays, my grandparents cook a big meal for everyone.', vi: 'Vào Chủ nhật, ông bà tôi nấu một bữa thịnh soạn cho cả nhà.', tune: 'fall', focus: ['-s /z/', 'nhịp điệu'] },
+    ],
+  },
+  {
+    id: 'F3-02', title: 'Hành động xanh', titleEn: 'Going green', skill: 'Đưa ra lời khuyên (Giving advice)',
+    guide: 'Khi khuyên ai đó, nhấn vào động từ chính: We SHOULD use less PLASTIC. Xuống giọng ở cuối câu khuyên.',
+    tip: 'Hãy đọc như một đại sứ môi trường đang thuyết phục cả trường!',
+    items: [
+      { text: 'We should turn off the lights when we leave the room.', vi: 'Chúng ta nên tắt đèn khi rời khỏi phòng.', tune: 'fall', focus: ['nối âm', '/iː/'] },
+      { text: 'Why don’t we take reusable bags to the market?', vi: 'Sao chúng ta không mang túi dùng nhiều lần đi chợ nhỉ?', tune: 'fall', focus: ['ngữ điệu', 'trọng âm'] },
+      { text: 'If we recycle more, there will be less rubbish in our city.', vi: 'Nếu chúng ta tái chế nhiều hơn, thành phố sẽ ít rác hơn.', tune: 'fall', focus: ['ngắt nghỉ', 'cụm phụ âm'] },
+      { text: 'Cutting down forests destroys the homes of many animals.', vi: 'Chặt phá rừng phá hủy nơi ở của nhiều loài động vật.', tune: 'fall', focus: ['-s /z/', 'cụm phụ âm cuối'] },
+      { text: 'Let’s ride our bikes to school instead of going by motorbike.', vi: 'Hãy đạp xe đến trường thay vì đi xe máy nhé.', tune: 'fall', focus: ['nối âm', '/aɪ/'] },
+      { text: 'Small changes in our daily lives can protect the planet.', vi: 'Những thay đổi nhỏ trong cuộc sống hằng ngày có thể bảo vệ hành tinh.', tune: 'fall', focus: ['cụm phụ âm', '/v/'] },
+    ],
+  },
+  {
+    id: 'F3-03', title: 'Bình luận về âm nhạc', titleEn: 'Talking about music', skill: 'Bày tỏ ý kiến (Giving opinions)',
+    guide: 'Cụm bày tỏ ý kiến: "In my opinion", "I think", "To be honest". Ngắt nhẹ sau cụm này rồi mới nói ý chính.',
+    tip: 'Em thích thể loại nhạc nào? Pop, rock hay nhạc dân gian? Nói như một nhà phê bình nhé!',
+    items: [
+      { text: 'In my opinion, music helps people relax after a long day.', vi: 'Theo tôi, âm nhạc giúp mọi người thư giãn sau một ngày dài.', tune: 'fall', focus: ['ngắt nghỉ', 'trọng âm'] },
+      { text: 'To be honest, I prefer pop music to classical music.', vi: 'Thật lòng mà nói, tôi thích nhạc pop hơn nhạc cổ điển.', tune: 'fall', focus: ['trọng âm', '/æ/'] },
+      { text: 'What kind of music do you listen to when you study?', vi: 'Bạn nghe loại nhạc nào khi học bài?', tune: 'fall', focus: ['ngữ điệu', 'nối âm'] },
+      { text: 'The singer won the competition with a beautiful song.', vi: 'Ca sĩ đó đã thắng cuộc thi với một bài hát rất hay.', tune: 'fall', focus: ['/ŋ/', 'trọng âm'] },
+      { text: 'Traditional music is an important part of our culture.', vi: 'Âm nhạc truyền thống là một phần quan trọng của văn hóa chúng ta.', tune: 'fall', focus: ['/tʃ/', 'nối âm'] },
+      { text: 'I’d love to learn the guitar, but I don’t have enough time.', vi: 'Tôi rất muốn học đàn ghi-ta nhưng không có đủ thời gian.', tune: 'fall', focus: ['ngắt nghỉ', 'trọng âm'] },
+    ],
+  },
+  {
+    id: 'F3-04', title: 'Dự án cộng đồng', titleEn: 'A community project', skill: 'Đề xuất (Making suggestions)',
+    guide: 'Câu đề xuất "How about...?", "Why don’t we...?" thường xuống giọng ở cuối. Câu hỏi Yes/No lên giọng.',
+    tip: 'Hãy tưởng tượng cả lớp đang họp bàn một dự án giúp đỡ người già trong xóm.',
+    items: [
+      { text: 'How about holding a book fair for the children in our village?', vi: 'Tổ chức một hội chợ sách cho trẻ em trong làng mình thì sao?', tune: 'fall', focus: ['ngữ điệu', '/v/'] },
+      { text: 'We could teach English to younger students for free.', vi: 'Chúng ta có thể dạy tiếng Anh miễn phí cho các em nhỏ.', tune: 'fall', focus: ['/ŋ/', 'cụm phụ âm'] },
+      { text: 'Would you like to join our volunteer club?', vi: 'Bạn có muốn tham gia câu lạc bộ tình nguyện của chúng tôi không?', tune: 'rise', focus: ['ngữ điệu', 'nối âm'] },
+      { text: 'Last summer, we visited old people and cleaned their houses.', vi: 'Hè năm ngoái, chúng tôi đã thăm người già và dọn nhà cho họ.', tune: 'fall', focus: ['-ed /ɪd/', '-ed /d/'] },
+      { text: 'Helping others makes me feel useful and proud.', vi: 'Giúp đỡ người khác khiến tôi thấy mình có ích và tự hào.', tune: 'fall', focus: ['-s /s/', 'cụm phụ âm'] },
+      { text: 'Every small donation can make a big difference.', vi: 'Mỗi khoản quyên góp nhỏ đều có thể tạo nên khác biệt lớn.', tune: 'fall', focus: ['trọng âm', 'nhịp điệu'] },
+    ],
+  },
+  {
+    id: 'F3-05', title: 'Giới thiệu một phát minh', titleEn: 'Presenting an invention', skill: 'Thuyết trình ngắn (Mini presentation)',
+    guide: 'Thuyết trình: mở đầu rõ ràng, nhấn tên phát minh, ngắt nghỉ trước khi nêu lợi ích. Giữ tốc độ vừa phải.',
+    tip: 'Hãy đọc như một nhà khoa học trẻ đang giới thiệu sản phẩm của mình!',
+    items: [
+      { text: 'Today, I’d like to talk about an amazing invention: the robot vacuum cleaner.', vi: 'Hôm nay, tôi muốn nói về một phát minh tuyệt vời: robot hút bụi.', tune: 'fall', focus: ['ngắt nghỉ', 'trọng âm'] },
+      { text: 'It cleans the floor by itself while you are at school.', vi: 'Nó tự lau sàn trong khi bạn ở trường.', tune: 'fall', focus: ['-s /z/', 'nối âm'] },
+      { text: 'This device saves time, but it is quite expensive.', vi: 'Thiết bị này tiết kiệm thời gian nhưng khá đắt.', tune: 'fall', focus: ['/ð/', 'cụm phụ âm'] },
+      { text: 'How does it work, and who can use it?', vi: 'Nó hoạt động như thế nào và ai có thể dùng nó?', tune: 'fall', focus: ['ngữ điệu', 'nối âm'] },
+      { text: 'Without electricity, many modern inventions would be useless.', vi: 'Không có điện, nhiều phát minh hiện đại sẽ trở nên vô dụng.', tune: 'fall', focus: ['trọng âm', '/v/'] },
+      { text: 'In the future, I hope to invent something that helps farmers.', vi: 'Trong tương lai, tôi hy vọng phát minh ra thứ gì đó giúp nông dân.', tune: 'fall', focus: ['/tʃ/', '/θ/'] },
+    ],
+  },
+  {
+    id: 'F3-06', title: 'Đón Tết cổ truyền', titleEn: 'Lunar New Year', skill: 'Kể chuyện (Storytelling)',
+    guide: 'Khi kể chuyện, nối các từ để câu trôi chảy: "lots‿of", "wish‿everyone". Nhấn vào từ chỉ cảm xúc.',
+    tip: 'Tết sắp đến rồi! Kể cho bạn nước ngoài nghe Tết ở quê em nhé.',
+    items: [
+      { text: 'Lunar New Year is the biggest holiday in my country.', vi: 'Tết Nguyên đán là ngày lễ lớn nhất ở đất nước tôi.', tune: 'fall', focus: ['trọng âm', '/ɪ/'] },
+      { text: 'Before the holiday, we clean and decorate our houses.', vi: 'Trước Tết, chúng tôi dọn dẹp và trang trí nhà cửa.', tune: 'fall', focus: ['trọng âm', '-es /ɪz/'] },
+      { text: 'Children receive lucky money in red envelopes.', vi: 'Trẻ em nhận tiền lì xì trong phong bao đỏ.', tune: 'fall', focus: ['/v/', '-s /s/'] },
+      { text: 'We visit our relatives and wish‿everyone good health.', vi: 'Chúng tôi đi thăm họ hàng và chúc mọi người sức khỏe.', tune: 'fall', focus: ['nối âm', '/θ/'] },
+      { text: 'My favourite part is eating sticky rice cakes with my family.', vi: 'Phần tôi thích nhất là ăn bánh chưng cùng gia đình.', tune: 'fall', focus: ['cụm phụ âm', '/v/'] },
+      { text: 'What do people in your country do on New Year’s Eve?', vi: 'Người dân nước bạn làm gì vào đêm Giao thừa?', tune: 'fall', focus: ['ngữ điệu', '/iː/'] },
+    ],
+  },
+  {
+    id: 'F3-07', title: 'Khám phá không gian', titleEn: 'Space adventure', skill: 'Đọc diễn cảm (Expressive reading)',
+    guide: 'Đọc diễn cảm: lên giọng khi hào hứng, ngắt nghỉ trước điều bất ngờ. Chú ý /æ/ trong "planet", /θ/ trong "Earth".',
+    tip: 'Ba, hai, một... phóng! Hãy đọc như một phi hành gia vừa đặt chân lên Sao Hỏa!',
+    items: [
+      { text: 'Astronauts can see the whole Earth from space.', vi: 'Các phi hành gia có thể nhìn thấy cả Trái Đất từ không gian.', tune: 'fall', focus: ['/θ/', 'cụm phụ âm'] },
+      { text: 'Mars is called the red planet because of its colour.', vi: 'Sao Hỏa được gọi là hành tinh đỏ vì màu sắc của nó.', tune: 'fall', focus: ['/æ/', '-ed /d/'] },
+      { text: 'Would you like to travel to the moon one day?', vi: 'Bạn có muốn du hành lên mặt trăng vào một ngày nào đó không?', tune: 'rise', focus: ['ngữ điệu', '/v/'] },
+      { text: 'Scientists are looking for water on other planets.', vi: 'Các nhà khoa học đang tìm kiếm nước trên các hành tinh khác.', tune: 'fall', focus: ['cụm phụ âm', '-s /s/'] },
+      { text: 'There are more stars in the sky than grains of sand on Earth.', vi: 'Có nhiều ngôi sao trên trời hơn số hạt cát trên Trái Đất.', tune: 'fall', focus: ['/ð/', 'cụm phụ âm'] },
+      { text: 'One small step for me, one giant leap for my class!', vi: 'Một bước nhỏ của tôi, một bước tiến lớn của cả lớp!', tune: 'fall', focus: ['nhịp điệu', 'cụm phụ âm'] },
+    ],
+  },
+  {
+    id: 'F3-08', title: 'Thú cưng và động vật hoang dã', titleEn: 'Pets and wild animals', skill: 'So sánh (Comparing)',
+    guide: 'Câu so sánh: nhấn tính từ và đọc nhẹ "than": Dogs are FRIEND-lier than CATS. Chú ý âm cuối /z/ trong "dogs".',
+    tip: 'Team chó hay team mèo? Đọc và bảo vệ lựa chọn của em nhé!',
+    items: [
+      { text: 'Dogs are friendlier than cats, but cats are cleaner.', vi: 'Chó thân thiện hơn mèo, nhưng mèo sạch sẽ hơn.', tune: 'fall', focus: ['-s /z/', 'trọng âm'] },
+      { text: 'Elephants are the largest animals that live on land.', vi: 'Voi là loài động vật lớn nhất sống trên cạn.', tune: 'fall', focus: ['/l/ cuối', 'cụm phụ âm cuối'] },
+      { text: 'My hamster sleeps all day and runs all night.', vi: 'Con chuột hamster của tôi ngủ cả ngày và chạy cả đêm.', tune: 'fall', focus: ['-s /s/', '-s /z/'] },
+      { text: 'Is it a good idea to keep wild animals at home?', vi: 'Nuôi động vật hoang dã ở nhà có phải là ý hay không?', tune: 'rise', focus: ['ngữ điệu', 'nối âm'] },
+      { text: 'We must protect tigers and other endangered species.', vi: 'Chúng ta phải bảo vệ hổ và các loài có nguy cơ tuyệt chủng khác.', tune: 'fall', focus: ['cụm phụ âm', '/dʒ/'] },
+      { text: 'Taking care of a pet teaches us to be patient and kind.', vi: 'Chăm sóc thú cưng dạy chúng ta biết kiên nhẫn và tử tế.', tune: 'fall', focus: ['/ʃ/', 'nhịp điệu'] },
+    ],
+  },
+  {
+    id: 'F3-09', title: 'Đoạn văn cuối học kỳ', titleEn: 'End-of-term reading', skill: 'Đọc đoạn văn (Paragraph reading)',
+    guide: 'Đọc trọn đoạn: ngắt ở dấu phẩy, nghỉ dài hơn ở dấu chấm, xuống giọng cuối mỗi câu kể. Giữ nhịp đều, không vội.',
+    tip: 'Đây là bài luyện mức cuối học kỳ 1. Đọc thầm một lượt trước khi ghi âm nhé!',
+    items: [
+      { text: 'In my family, everyone has a role. My mother cooks, my father fixes things, and I take care of my little brother.', vi: 'Trong gia đình tôi, ai cũng có vai trò. Mẹ nấu ăn, bố sửa đồ, còn tôi chăm em trai.', tune: 'fall', focus: ['ngắt nghỉ', '-es /ɪz/'] },
+      { text: 'Music brings people together. At our school festival, students from every class sang and danced on the same stage.', vi: 'Âm nhạc gắn kết mọi người. Ở lễ hội trường, học sinh mọi lớp cùng hát và nhảy trên một sân khấu.', tune: 'fall', focus: ['ngắt nghỉ', '-ed /t/'] },
+      { text: 'Many inventions make our lives easier. However, we should use technology wisely and spend more time outdoors.', vi: 'Nhiều phát minh giúp cuộc sống dễ dàng hơn. Tuy nhiên, chúng ta nên dùng công nghệ thông minh và dành nhiều thời gian ngoài trời hơn.', tune: 'fall', focus: ['ngắt nghỉ', 'trọng âm'] },
+    ],
+  },
+  {
+    id: 'F3-10', boss: true, title: 'Thử thách Boss: Vua Đảo Lửa', titleEn: 'Final Boss', skill: 'Tổng hợp cuối học kỳ (Term review)',
+    guide: 'Boss cuối học kỳ 1: câu dài, câu hỏi, lời khuyên và đoạn văn. Cần rõ âm cuối, đúng trọng âm và ngữ điệu.',
+    tip: 'Đây là trận cuối của Foundation World. Thắng được Vua Đảo Lửa là em đã sẵn sàng cho học kỳ 2!',
+    items: [
+      { text: 'Do you think families today spend enough time together?', vi: 'Bạn có nghĩ ngày nay các gia đình dành đủ thời gian cho nhau không?', tune: 'rise', focus: ['ngữ điệu', '/θ/', '/ð/'] },
+      { text: 'If everyone recycled, our environment would be much cleaner.', vi: 'Nếu ai cũng tái chế, môi trường của chúng ta sẽ sạch hơn nhiều.', tune: 'fall', focus: ['-ed /d/', 'trọng âm'] },
+      { text: 'The concert was amazing, wasn’t it?', vi: 'Buổi hòa nhạc thật tuyệt, phải không?', tune: 'fall', focus: ['ngữ điệu', 'trọng âm'] },
+      { text: 'Our volunteer club collected books and clothes for poor students in the mountains.', vi: 'Câu lạc bộ tình nguyện của chúng tôi đã quyên góp sách và quần áo cho học sinh nghèo vùng núi.', tune: 'fall', focus: ['-ed /ɪd/', 'cụm phụ âm cuối'] },
+      { text: 'The internet is one of the greatest inventions. It helps us learn, work and stay in touch with friends all over the world.', vi: 'Internet là một trong những phát minh vĩ đại nhất. Nó giúp chúng ta học, làm việc và giữ liên lạc với bạn bè khắp thế giới.', tune: 'fall', focus: ['ngắt nghỉ', 'nhịp điệu'] },
+    ],
+  },
+];
