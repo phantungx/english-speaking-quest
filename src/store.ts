@@ -3,7 +3,7 @@ export type Grade = 10 | 11 | 12;
 export interface LevelProgress { best: number; stars: number; attempts: number; lastAt: string }
 export interface Profile {
   id: string; name: string; className: string; grade: Grade; createdAt: string;
-  placement?: { score: number; band: string; weak: string[]; startLevel: number; date: string };
+  placement?: { score: number; band: string; weak: string[]; startLevel: number; date: string; grade?: Grade };
   levels: Record<string, LevelProgress>;
   xp: number; streak: { last: string; count: number }; badges: string[];
   history: { at: string; levelId: string; score: number; stars: number }[];

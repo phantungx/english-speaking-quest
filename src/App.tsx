@@ -205,6 +205,7 @@ function Welcome({ db, onPick, onCreate }: { db: DB; onPick: (id: string) => voi
               <button type="button" key={gr} className={`grade ${g === gr ? 'sel' : ''}`} style={{ ['--c' as any]: w.theme.sea }} onClick={() => setG(gr)} aria-pressed={g === gr}>
                 <b>Khối {gr}</b><span>{w.name}</span><small>{w.nameVi}: {w.goal}</small></button>); })}</div>
           </fieldset>
+          <p className="note">Sau này em có thể đổi sang khối khác để luyện ngay trên bản đồ, kết quả từng khối được giữ nguyên.</p>
           <button className="btn big" disabled={!name.trim() || !g}>Bắt đầu hành trình</button>
           <p className="note">Hồ sơ và kết quả chỉ lưu trên máy này. Giọng nói được chấm ngay trên máy, không gửi lên mạng và không công khai.</p>
         </form>
@@ -245,21 +246,24 @@ function Placement({ profile, model, onDone, onSkip }: { profile: Profile; model
 }
 
 /* ---------- bản đồ thế giới ---------- */
-function MapView({ profile, onLevel, model }: { profile: Profile; onLevel: (l: Level) => void; model: ModelState }) {
+function MapView({ profile, onLevel, model, onGrade }: { profile: Profile; onLevel: (l: Level) => void; model: ModelState; onGrade: (g: Grade) => void }) {
   const w = WORLDS[profile.grade];
+  // Kết quả kiểm tra đầu vào chỉ áp dụng cho khối đã làm bài kiểm tra
+  const placed = profile.placement && (profile.placement.grade ?? profile.grade) === profile.grade ? profile.placement : undefined;
+  const gradeInfo = (g: Grade) => { const all = WORLDS[g].zones.flat(); return { stars: all.reduce((s, l) => s + (profile.levels[l.id]?.stars ?? 0), 0), passed: all.filter((l) => (profile.levels[l.id]?.best ?? 0) >= 60).length, total: all.length }; };
   const passed = (id: string) => (profile.levels[id]?.best ?? 0) >= 60;
   // Khu vực z mở khi đã qua Boss (Level cuối) của khu vực trước.
   const zoneOpen = (z: number) => z === 0 || (z < w.zones.length && passed(w.zones[z - 1][w.zones[z - 1].length - 1].id));
   const lastOpen = w.zones.reduce((a, _, z) => (zoneOpen(z) ? z : a), 0);
   const [zone, setZone] = useState(lastOpen);
   const levels = w.zones[zone] ?? w.levels;
-  const unlocked = (i: number) => i === 0 || (zone === 0 && profile.placement && i < profile.placement.startLevel) || passed(levels[i - 1].id);
+  const unlocked = (i: number) => i === 0 || (zone === 0 && placed && i < placed.startLevel) || passed(levels[i - 1].id);
   const pts = levels.map((_, i) => { const row = Math.floor(i / 5), col = row % 2 === 0 ? i % 5 : 4 - (i % 5); return { x: 70 + col * 140, y: 80 + row * 150 + (col % 2) * 30 }; });
   const path = pts.map((p, i) => (i === 0 ? `M${p.x} ${p.y}` : `Q${(pts[i - 1].x + p.x) / 2} ${Math.min(pts[i - 1].y, p.y) - 40} ${p.x} ${p.y}`)).join(' ');
   const totalStars = levels.reduce((s, l) => s + (profile.levels[l.id]?.stars ?? 0), 0);
   const hint = zone > 0 && !profile.levels[levels[0].id]
     ? `Chào mừng em đến Khu vực ${zone + 1}: ${ZONES[zone]}! Bài khó hơn, bám sát nội dung học kỳ 1. Cố lên!`
-    : zone === 0 && profile.placement ? `Theo bài kiểm tra đầu vào, em nên bắt đầu từ Level ${profile.placement.startLevel}. Cố lên!`
+    : zone === 0 && placed && !profile.levels[levels[0].id] ? `Theo bài kiểm tra đầu vào, em nên bắt đầu từ Level ${placed.startLevel}. Cố lên!`
     : 'Chạm vào Level đang sáng để bắt đầu. Đạt từ 60 điểm sẽ mở khóa Level tiếp theo.';
   return (
     <main style={{ ['--sea' as any]: w.theme.sea, ['--land' as any]: w.theme.land, ['--acc' as any]: w.theme.accent, ['--deep' as any]: w.theme.deep }}>
@@ -267,6 +271,11 @@ function MapView({ profile, onLevel, model }: { profile: Profile; onLevel: (l: L
         <div><p className="crumb">Khối {w.grade} · {w.nameVi}</p><h1>{w.name}</h1><p>Khu vực {zone + 1}: <b>{ZONES[zone]}</b> · {totalStars}/{levels.length * 3} sao</p></div>
         <Buddy text={hint} />
       </section>
+      <div className="padx gradepick" role="tablist" aria-label="Chọn khối lớp để luyện">
+        {([10, 11, 12] as Grade[]).map((g) => { const W = WORLDS[g], inf = gradeInfo(g); return (
+          <button key={g} role="tab" aria-selected={g === profile.grade} className={`gtab ${g === profile.grade ? 'on' : ''}`} style={{ ['--c' as any]: W.theme.sea }} onClick={() => g !== profile.grade && onGrade(g)}>
+            <b>Khối {g}</b><span>{W.name}</span><small>{inf.passed}/{inf.total} Level · {inf.stars} sao</small></button>); })}
+      </div>
       <div className="padx"><ModelBar m={model} /></div>
       <div className="padx zonetabs" role="tablist" aria-label="Chọn khu vực">
         {w.zones.map((_, z) => { const ok = zoneOpen(z); return (
@@ -449,7 +458,7 @@ export default function App() {
     const avg = Math.round(all.reduce((s, a) => s + a.r.total, 0) / all.length);
     const cnt: Record<string, number> = {}; for (const a of all) for (const w of a.r.weak) cnt[w] = (cnt[w] ?? 0) + 1;
     const weak = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([s]) => s);
-    p.placement = { score: avg, band: BAND(avg), weak, startLevel: avg >= 85 ? 7 : avg >= 70 ? 4 : 1, date: new Date().toISOString() };
+    p.placement = { score: avg, band: BAND(avg), weak, startLevel: avg >= 85 ? 7 : avg >= 70 ? 4 : 1, date: new Date().toISOString(), grade: p.grade };
     for (const w of weak) p.weak[w] = (p.weak[w] ?? 0) + 1;
     p.xp += 30; touchStreak(p);
   });
@@ -468,7 +477,7 @@ export default function App() {
       {((!profile && screen !== 'about') || screen === 'welcome') && <Welcome db={db} onPick={(id) => { commit((d) => { d.active = id; }); go('map'); }}
         onCreate={(n, c, g) => { const p = newProfile(n, c, g); commit((d) => { d.profiles.push(p); d.active = p.id; }); go('placement'); }} />}
       {profile && screen === 'placement' && <PlacementWrap profile={profile} model={model} onDone={(all) => { onPlacement(all); go('profile'); }} onSkip={() => go('map')} />}
-      {profile && screen === 'map' && <MapView profile={profile} model={model} onLevel={(l) => { setLevel(l); go('level'); }} />}
+      {profile && screen === 'map' && <MapView key={profile.grade} profile={profile} model={model} onLevel={(l) => { setLevel(l); go('level'); }} onGrade={(g) => upd((p) => { p.grade = g; })} />}
       {profile && screen === 'level' && level && <LevelView key={level.id} level={level} profile={profile} model={model} onFinish={(s, r) => onFinishLevel(level, s, r)} onBack={() => go('map')} />}
       {profile && screen === 'profile' && <ProfileView p={profile} onSwitch={() => { commit((d) => { d.active = undefined; }); go('welcome'); }} onGrade={(g) => upd((p) => { p.grade = g; })} onRetest={() => go('placement')}
         onDelete={() => { commit((d) => { d.profiles = d.profiles.filter((x) => x.id !== d.active); d.active = undefined; }); go('welcome'); }} />}
