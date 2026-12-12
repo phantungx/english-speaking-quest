@@ -579,3 +579,4 @@ export default function App() {
   );
 }
 function PlacementWrap(props: Parameters<typeof Placement>[0]) { return <Placement {...props} />; }
+export { SpeakView, FreeTalk, LevelView, MapView };
