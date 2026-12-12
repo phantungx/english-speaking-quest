@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { WORLDS, ZONES, PLACEMENT, plain, type Item, type Level } from './content';
 import { load, save, newProfile, touchStreak, toCSV, type DB, type Grade, type Profile } from './store';
 import { Recorder, toWav, decodeFile } from './audio';
 import { scoreItem, starsFor, NoSpeechError, type Result } from './scoring';
 import { loadModel, modelCached } from './model';
+import { SPEAKING, type Topic, type Track } from './speaking';
 
-type Screen = 'welcome' | 'placement' | 'map' | 'level' | 'profile' | 'about';
+type Screen = 'welcome' | 'placement' | 'map' | 'speak' | 'level' | 'profile' | 'about';
 
 /* ---------- tiện ích ---------- */
 function speak(text: string, slow = false) {
@@ -246,7 +247,7 @@ function Placement({ profile, model, onDone, onSkip }: { profile: Profile; model
 }
 
 /* ---------- bản đồ thế giới ---------- */
-function MapView({ profile, onLevel, model, onGrade }: { profile: Profile; onLevel: (l: Level) => void; model: ModelState; onGrade: (g: Grade) => void }) {
+function MapView({ profile, onLevel, model, onGrade, onSpeak }: { profile: Profile; onLevel: (l: Level) => void; model: ModelState; onGrade: (g: Grade) => void; onSpeak: () => void }) {
   const w = WORLDS[profile.grade];
   // Kết quả kiểm tra đầu vào chỉ áp dụng cho khối đã làm bài kiểm tra
   const placed = profile.placement && (profile.placement.grade ?? profile.grade) === profile.grade ? profile.placement : undefined;
@@ -276,6 +277,7 @@ function MapView({ profile, onLevel, model, onGrade }: { profile: Profile; onLev
           <button key={g} role="tab" aria-selected={g === profile.grade} className={`gtab ${g === profile.grade ? 'on' : ''}`} style={{ ['--c' as any]: W.theme.sea }} onClick={() => g !== profile.grade && onGrade(g)}>
             <b>Khối {g}</b><span>{W.name}</span><small>{inf.passed}/{inf.total} Level · {inf.stars} sao</small></button>); })}
       </div>
+      <div className="padx"><button className="card speakcta" onClick={onSpeak}><b>🎤 Luyện nói theo đề cương cuối kỳ I</b><span>{SPEAKING[w.grade].tracks.a.title.replace('Phần 2, chủ đề 1: ', '')} · {SPEAKING[w.grade].tracks.b.title.replace('Phần 2, chủ đề 2: ', '')} · Giới thiệu bản thân. Mở sẵn, không cần qua Level.</span></button></div>
       <div className="padx"><ModelBar m={model} /></div>
       <div className="padx zonetabs" role="tablist" aria-label="Chọn khu vực">
         {w.zones.map((_, z) => { const ok = zoneOpen(z); return (
@@ -313,7 +315,7 @@ function MapView({ profile, onLevel, model, onGrade }: { profile: Profile; onLev
 }
 
 /* ---------- màn luyện một Level ---------- */
-function LevelView({ level, profile, model, onFinish, onBack }: { level: Level; profile: Profile; model: ModelState; onFinish: (score: number, results: Result[]) => void; onBack: () => void }) {
+function LevelView({ level, profile, model, onFinish, onBack, after, backLabel = 'Bản đồ', unit = 'Level' }: { level: Level; profile: Profile; model: ModelState; onFinish: (score: number, results: Result[]) => void; onBack: () => void; after?: ReactNode; backLabel?: string; unit?: string }) {
   const [i, setI] = useState(0);
   const [best, setBest] = useState<(Result | null)[]>(() => level.items.map(() => null));
   const [end, setEnd] = useState<number | null>(null);
@@ -329,18 +331,21 @@ function LevelView({ level, profile, model, onFinish, onBack }: { level: Level; 
       <main className="band narrow">
         <div className="card finish">
           <p className="crumb">{level.id} · {level.title}</p>
-          <h1>{end >= 60 ? 'Hoàn thành nhiệm vụ!' : 'Chưa đạt, luyện thêm chút nữa nhé'}</h1>
+          <h1>{end >= 60 ? (unit === 'Level' ? 'Hoàn thành nhiệm vụ!' : 'Đạt chủ đề này!') : 'Chưa đạt, luyện thêm chút nữa nhé'}</h1>
           <div className="score big"><strong>{end}</strong><span>/100</span><Stars n={st} size={34} /></div>
           {weak.length > 0 && <p>Âm cần luyện thêm: <b>{weak.join(', ')}</b></p>}
-          <Buddy text={end >= 60 ? (level.boss ? 'Em đã vượt qua Boss của khu vực! Thật tuyệt vời.' : 'Level tiếp theo đã mở khóa. Em có thể luyện lại bất cứ lúc nào để nâng điểm.') : 'Cần 60 điểm để mở Level tiếp theo. Nghe mẫu chậm rồi thử lại từng câu nhé.'} />
-          <div className="row"><button className="btn big" onClick={onBack}>Về bản đồ</button><button className="btn ghost" onClick={() => { setEnd(null); setI(0); setBest(level.items.map(() => null)); }}>Luyện lại Level này</button></div>
+          <Buddy text={unit !== 'Level'
+            ? (end >= 60 ? (level.boss ? 'Em đã nói trọn chủ đề này! Giờ hãy tự nói cả bài bằng lời của em ở phần Tự nói nhé.' : 'Chủ đề tiếp theo đã mở. Trước khi đi tiếp, em thử tự trả lời câu hỏi ở phần Tự nói nhé.') : 'Cần 60 điểm để mở chủ đề tiếp theo. Nghe mẫu chậm rồi thử lại từng câu nhé.')
+            : end >= 60 ? (level.boss ? 'Em đã vượt qua Boss của khu vực! Thật tuyệt vời.' : 'Level tiếp theo đã mở khóa. Em có thể luyện lại bất cứ lúc nào để nâng điểm.') : 'Cần 60 điểm để mở Level tiếp theo. Nghe mẫu chậm rồi thử lại từng câu nhé.'} />
+          <div className="row"><button className="btn big" onClick={onBack}>Về {backLabel.toLowerCase()}</button><button className="btn ghost" onClick={() => { setEnd(null); setI(0); setBest(level.items.map(() => null)); }}>Luyện lại {unit === 'Level' ? 'Level' : 'chủ đề'} này</button></div>
         </div>
+        {after}
       </main>
     );
   }
   return (
     <main className="band narrow">
-      <button className="btn ghost small" onClick={onBack}>← Bản đồ</button>
+      <button className="btn ghost small" onClick={onBack}>← {backLabel}</button>
       <p className="crumb">{level.id} · {level.skill} · Câu {i + 1}/{level.items.length}</p>
       <h1>{level.title}</h1>
       <details className="guide" open={i === 0}><summary>Hướng dẫn phát âm</summary><p>{level.guide}</p></details>
@@ -359,10 +364,92 @@ function LevelView({ level, profile, model, onFinish, onBack }: { level: Level; 
         {i > 0 && <button className="btn ghost" onClick={() => setI(i - 1)}>← Câu trước</button>}
         {i + 1 < level.items.length
           ? <button className="btn big" disabled={!r} onClick={() => setI(i + 1)}>Câu tiếp theo →</button>
-          : <button className="btn big" disabled={best.some((b) => !b)} onClick={finish}>Hoàn thành Level</button>}
+          : <button className="btn big" disabled={best.some((b) => !b)} onClick={finish}>Hoàn thành {unit === 'Level' ? 'Level' : 'chủ đề'}</button>}
       </div>
-      {i + 1 === level.items.length && best.some((b) => !b) && <p className="note">Cần ghi âm đủ {level.items.length} câu để hoàn thành Level.</p>}
+      {i + 1 === level.items.length && best.some((b) => !b) && <p className="note">Cần ghi âm đủ {level.items.length} câu để hoàn thành {unit === 'Level' ? 'Level' : 'chủ đề'}.</p>}
+      {after}
     </main>
+  );
+}
+
+/* ---------- luyện nói theo đề cương ---------- */
+function SpeakView({ profile, model, onTopic, onGrade }: { profile: Profile; model: ModelState; onTopic: (t: Topic) => void; onGrade: (g: Grade) => void }) {
+  const sg = SPEAKING[profile.grade], w = WORLDS[profile.grade];
+  const passed = (id: string) => (profile.levels[id]?.best ?? 0) >= 60;
+  const info = (g: Grade) => { const all = SPEAKING[g].topics; return { passed: all.filter((t) => passed(t.id)).length, total: all.length }; };
+  return (
+    <main style={{ ['--sea' as any]: w.theme.sea, ['--land' as any]: w.theme.land, ['--acc' as any]: w.theme.accent, ['--deep' as any]: w.theme.deep }}>
+      <section className="worldhead">
+        <div><p className="crumb">Khối {profile.grade} · Luyện nói</p><h1>Luyện nói cuối kỳ I</h1><p>{sg.intro}</p></div>
+        <Buddy text="Phần này mở sẵn, không cần qua Level trên bản đồ. Mỗi chủ đề có câu mẫu để luyện đọc và phần Tự nói. Đạt từ 60 điểm sẽ mở chủ đề tiếp theo trong cùng phần." />
+      </section>
+      <div className="padx gradepick" role="tablist" aria-label="Chọn khối lớp để luyện nói">
+        {([10, 11, 12] as Grade[]).map((g) => { const inf = info(g); return (
+          <button key={g} role="tab" aria-selected={g === profile.grade} className={`gtab ${g === profile.grade ? 'on' : ''}`} style={{ ['--c' as any]: WORLDS[g].theme.sea }} onClick={() => g !== profile.grade && onGrade(g)}>
+            <b>Khối {g}</b><span>{SPEAKING[g].tracks.a.title.replace('Phần 2, chủ đề 1: ', '')}, {SPEAKING[g].tracks.b.title.replace('Phần 2, chủ đề 2: ', '')}</span><small>{inf.passed}/{inf.total} chủ đề đạt</small></button>); })}
+      </div>
+      <div className="padx"><ModelBar m={model} /></div>
+      <section className="band levels">
+        {(['p1', 'a', 'b'] as Track[]).map((tr) => { const list = sg.topics.filter((t) => t.track === tr), head = sg.tracks[tr]; return (
+          <div key={tr} className="track">
+            <h2>{head.title}</h2>
+            <p className="note">{head.titleEn}. {head.note}</p>
+            {list.map((t, i) => { const ok = i === 0 || passed(list[i - 1].id), pr = profile.levels[t.id]; return (
+              <button key={t.id} className="card lrow" disabled={!ok} onClick={() => onTopic(t)}>
+                <span className="code">{t.boss ? '★' : `${i + 1}`}</span><span className="lt"><b>{t.title}</b><small>{t.ask}</small></span>
+                <span className="lr">{ok ? (pr ? <><Stars n={pr.stars} size={16} /><small>{pr.best} điểm</small></> : <small>Chưa luyện</small>) : <small>🔒 Cần ≥ 60 điểm ở chủ đề trước</small>}</span>
+              </button>); })}
+          </div>); })}
+      </section>
+    </main>
+  );
+}
+
+/* Tự nói: em trả lời câu hỏi của đề cương bằng lời của mình. Không chấm phát âm vì máy không biết trước em sẽ nói gì;
+   chỉ đo thời gian em thực sự nói (theo độ to của giọng) để em biết bài nói đã đủ dài chưa. */
+function FreeTalk({ t }: { t: Topic }) {
+  const [on, setOn] = useState(false);
+  const [secs, setSecs] = useState(0);
+  const [voiced, setVoiced] = useState<number | null>(null);
+  const [url, setUrl] = useState('');
+  const [err, setErr] = useState('');
+  const rec = useRef<Recorder | null>(null), timer = useRef(0), talk = useRef(0);
+  const limit = Math.min(180, t.talkSecs * 2);
+  useEffect(() => () => { clearInterval(timer.current); rec.current?.stop().catch(() => {}); }, []);
+  const mmss = (x: number) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+  async function start() {
+    setErr(''); setVoiced(null);
+    try {
+      const r = new Recorder(); const t0 = Date.now(); let floor = 1, last = 0; talk.current = 0;
+      r.onLevel = (v) => { const now = Date.now() - t0, dt = last ? (now - last) / 1000 : 0; last = now;
+        if (now < 400) { floor = Math.min(floor, v); return; }
+        if (v > Math.max(floor * 4, 0.015)) talk.current += dt; };
+      await r.start(); rec.current = r; setOn(true); setSecs(0);
+      timer.current = window.setInterval(() => { const x = (Date.now() - t0) / 1000; setSecs(x); if (x >= limit) stop(); }, 250);
+    } catch (e: any) { setErr(e?.name === 'NotAllowedError' ? 'Trình duyệt chưa cho phép dùng micro. Bấm vào biểu tượng ổ khóa cạnh địa chỉ web và cho phép Micro.' : 'Không mở được micro. Em hãy kiểm tra lại micro rồi thử lại.'); }
+  }
+  async function stop() {
+    clearInterval(timer.current); const r = rec.current; rec.current = null; if (!r) return;
+    const data = await r.stop(); setOn(false); setVoiced(Math.round(talk.current));
+    setUrl((old) => { if (old) URL.revokeObjectURL(old); return URL.createObjectURL(toWav(data)); });
+  }
+  const enough = voiced !== null && voiced >= t.talkSecs * 0.8;
+  return (
+    <div className="card freetalk">
+      <h2>🗣️ Tự nói: trả lời bằng lời của em</h2>
+      <p className="ask"><b>{t.ask}</b> <button className="btn ghost small" onClick={() => speak(t.ask) || setErr('Máy này chưa có giọng đọc tiếng Anh.')}>🔊 Nghe câu hỏi</button></p>
+      <p className="note">Gợi ý ý chính:</p>
+      <ul className="ideas">{t.ideas.map((x) => <li key={x}>{x}</li>)}</ul>
+      <div className="controls">
+        {!on ? <button className="btn rec" onClick={start}>🎙️ {url ? 'Nói lại' : 'Bắt đầu nói'}</button>
+          : <button className="btn rec on" onClick={stop}>⏹ Dừng ({mmss(secs)})</button>}
+        {url && !on && <button className="btn ghost" onClick={() => new Audio(url).play()}>▶️ Nghe lại bài nói</button>}
+      </div>
+      {on && <p className="note">Nên nói khoảng {mmss(t.talkSecs)}. Nói xong bấm Dừng (tối đa {mmss(limit)}).</p>}
+      {voiced !== null && <p className={`note ${enough ? 'good' : ''}`}>Em đã nói khoảng {voiced} giây trên {Math.round(secs)} giây ghi âm. {enough ? 'Bài nói đã đủ độ dài, tốt lắm!' : `Nên nói khoảng ${t.talkSecs} giây, em thêm ý và ví dụ nhé.`}</p>}
+      {err && <p className="err">{err}</p>}
+      <p className="note">Phần Tự nói không chấm điểm phát âm vì máy không biết trước em sẽ nói gì. Em nghe lại giọng mình, hoặc nhờ thầy cô, bạn bè nhận xét. Bản ghi chỉ ở trên máy này.</p>
+    </div>
   );
 }
 
@@ -431,6 +518,7 @@ export default function App() {
   const [db, setDb] = useState<DB | null>(null);
   const [screen, setScreen] = useState<Screen>('welcome');
   const [level, setLevel] = useState<Level | null>(null);
+  const [from, setFrom] = useState<'map' | 'speak'>('map');
   const model = useModel();
   // Máy đã từng tải bộ chấm thì nạp sẵn ngay khi mở trang, để câu đầu tiên chấm được ngay
   useEffect(() => { modelCached().then((c) => { if (c) model.start(); }); }, []);
@@ -451,7 +539,7 @@ export default function App() {
     const add = (b: string) => { if (!p.badges.includes(b)) p.badges.push(b); };
     if (score >= 60) add('Bước chân đầu tiên');
     if (st === 3) add('Ba sao rực rỡ');
-    if (lv.boss && score >= 60) add(`Hạ Boss khối ${p.grade}`);
+    if (lv.boss && score >= 60) add(lv.id.startsWith('N') ? `Nói trọn chủ đề khối ${p.grade}` : `Hạ Boss khối ${p.grade}`);
     if (p.streak.count >= 3) add('Chuỗi 3 ngày');
   });
   const onPlacement = (all: { item: Item; r: Result }[]) => upd((p) => {
@@ -469,6 +557,7 @@ export default function App() {
         <button className="brand" onClick={() => go(profile ? 'map' : 'welcome')}>English Speaking Quest</button>
         {profile && <nav>
           <button onClick={() => go('map')} className={screen === 'map' ? 'on' : ''}>Bản đồ</button>
+          <button onClick={() => go('speak')} className={screen === 'speak' ? 'on' : ''}>Luyện nói</button>
           <button onClick={() => go('profile')} className={screen === 'profile' ? 'on' : ''}>Hồ sơ</button>
           <button onClick={() => go('about')} className={screen === 'about' ? 'on' : ''}>Cách chấm</button>
           <span className="xp">{profile.xp} XP · 🔥{profile.streak.count}</span>
@@ -477,8 +566,10 @@ export default function App() {
       {((!profile && screen !== 'about') || screen === 'welcome') && <Welcome db={db} onPick={(id) => { commit((d) => { d.active = id; }); go('map'); }}
         onCreate={(n, c, g) => { const p = newProfile(n, c, g); commit((d) => { d.profiles.push(p); d.active = p.id; }); go('placement'); }} />}
       {profile && screen === 'placement' && <PlacementWrap profile={profile} model={model} onDone={(all) => { onPlacement(all); go('profile'); }} onSkip={() => go('map')} />}
-      {profile && screen === 'map' && <MapView key={profile.grade} profile={profile} model={model} onLevel={(l) => { setLevel(l); go('level'); }} onGrade={(g) => upd((p) => { p.grade = g; })} />}
-      {profile && screen === 'level' && level && <LevelView key={level.id} level={level} profile={profile} model={model} onFinish={(s, r) => onFinishLevel(level, s, r)} onBack={() => go('map')} />}
+      {profile && screen === 'map' && <MapView key={profile.grade} profile={profile} model={model} onLevel={(l) => { setLevel(l); setFrom('map'); go('level'); }} onGrade={(g) => upd((p) => { p.grade = g; })} onSpeak={() => go('speak')} />}
+      {profile && screen === 'speak' && <SpeakView key={profile.grade} profile={profile} model={model} onTopic={(t) => { setLevel(t); setFrom('speak'); go('level'); }} onGrade={(g) => upd((p) => { p.grade = g; })} />}
+      {profile && screen === 'level' && level && <LevelView key={level.id} level={level} profile={profile} model={model} onFinish={(s, r) => onFinishLevel(level, s, r)} onBack={() => go(from)}
+        backLabel={from === 'speak' ? 'Luyện nói' : 'Bản đồ'} unit={from === 'speak' ? 'chủ đề' : 'Level'} after={'ask' in level ? <FreeTalk key={level.id} t={level as Topic} /> : undefined} />}
       {profile && screen === 'profile' && <ProfileView p={profile} onSwitch={() => { commit((d) => { d.active = undefined; }); go('welcome'); }} onGrade={(g) => upd((p) => { p.grade = g; })} onRetest={() => go('placement')}
         onDelete={() => { commit((d) => { d.profiles = d.profiles.filter((x) => x.id !== d.active); d.active = undefined; }); go('welcome'); }} />}
       {profile && screen === 'about' && <About />}

@@ -2,18 +2,25 @@
 import { dictionary as cmu } from 'cmu-pronouncing-dictionary';
 import { writeFileSync } from 'node:fs';
 import { WORLDS, PLACEMENT, tokenize } from '../src/content.ts';
+import { ALL_TOPICS } from '../src/speaking.ts';
 
 const OVERRIDES = {
   ai: ['EY1 AY1'],
   "isn't": ['IH1 Z AH0 N T', 'IH1 Z AH0 N'],
   "it's": ['IH1 T S'],
   "everyone's": ['EH1 V R IY0 W AH2 N Z'],
+  // Tên riêng và từ viết theo kiểu Anh trong đề cương
+  tri: ['T R IY1'],
+  anh: ['AA1 N', 'AE1 N'],
+  sseayp: ['EH1 S EH1 S IY1 EY1 W AY1 P IY1', 'S IY1 Y AE2 P'],
+  urbanisation: ['ER2 B AH0 N AH0 Z EY1 SH AH0 N'],
   downtown: ['D AW1 N T AW1 N', 'D AW2 N T AW1 N'],
 };
 
 const items = [];
 for (const w of Object.values(WORLDS)) for (const z of w.zones) for (const l of z) items.push(...l.items);
 for (const p of PLACEMENT) items.push(...p.items);
+for (const t of ALL_TOPICS) items.push(...t.items);
 const lex = {}; const missing = new Set();
 for (const it of items) for (const { word: w } of tokenize(it.text)) {
   if (lex[w]) continue;
