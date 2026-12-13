@@ -30,17 +30,27 @@ const T = (track: Track, id: string, title: string, titleEn: string, ask: string
 });
 
 /* ---------------- Phần 1: giới thiệu bản thân (dùng chung, đổi tuổi theo khối) ---------------- */
+type Me = { talent: string; talentVi: string; why: string; whyVi: string; plan: string; planVi: string; uni: string; uniVi: string };
+const ME: Record<10 | 11 | 12, Me> = {
+  10: { talent: 'drawing', talentVi: 'vẽ', why: 'I love working with children and sharing what I know', whyVi: 'em thích làm việc với trẻ em và chia sẻ những gì mình biết', plan: 'practise speaking English every day', planVi: 'luyện nói tiếng Anh mỗi ngày', uni: 'a university of education', uniVi: 'một trường đại học sư phạm' },
+  11: { talent: 'solving maths problems', talentVi: 'giải toán', why: 'I am interested in computers and new technology', whyVi: 'em thích máy tính và công nghệ mới', plan: 'learn to code in my free time', planVi: 'tự học lập trình lúc rảnh', uni: 'a university of technology', uniVi: 'một trường đại học công nghệ' },
+  12: { talent: 'biology', talentVi: 'môn Sinh học', why: 'I want to help sick people and take care of my community', whyVi: 'em muốn giúp người bệnh và chăm sóc cộng đồng', plan: 'study hard for the graduation exam', planVi: 'học thật chăm cho kỳ thi tốt nghiệp', uni: 'a medical university', uniVi: 'một trường đại học y' },
+};
 function part1(g: 10 | 11 | 12, age: string, cls: string, dream: string, dreamVi: string, secs: string): Topic[] {
+  const m = ME[g];
   const p = `N${g}-P`;
   return [
-    T('p1', `${p}1`, 'Chào hỏi, tên, tuổi, nơi ở', 'Name, age and home', 'Can you introduce yourself?',
-      ['Chào thầy cô', 'Họ tên, lớp', 'Ngày sinh, tuổi', 'Nơi ở, gia đình'], [
+    T('p1', `${p}1`, 'Chào hỏi, thông tin, sở thích, ước mơ', 'Name, home, hobbies and dream', 'Can you introduce yourself?',
+      ['Chào thầy cô', 'Họ tên, lớp', 'Ngày sinh, tuổi', 'Nơi ở, gia đình', 'Sở thích, sở trường', 'Ước mơ'], [
         s('Good morning, teachers.', 'Em chào thầy cô ạ.', ['/ɡ/', 'ngữ điệu']),
         s(`My name is Minh Anh, and I am in class ${cls}.`, `Em tên là Minh Anh, học lớp ${g}A1.`, ['/m/', 'ngắt nghỉ']),
         s('I was born on the fifteenth of May.', 'Em sinh ngày 15 tháng 5.', ['/θ/', '/b/']),
         s(`I am ${age} years old.`, `Em ${age === 'fifteen' ? '15' : age === 'sixteen' ? '16' : '17'} tuổi.`, ['/s/ cuối', '/z/ cuối']),
         s('I live with my family in Quang Tri.', 'Em sống cùng gia đình ở Quảng Trị.', ['/v/ cuối', '/l/']),
         s('There are four people in my family: my parents, my sister and me.', 'Nhà em có bốn người: bố mẹ, chị gái và em.', ['/ð/', '-s /s/']),
+        s('In my free time, I like reading books and playing badminton.', 'Lúc rảnh em thích đọc sách và chơi cầu lông.', ['/ŋ/', '-s /s/']),
+        s(`I am good at ${m.talent}, and I am a friendly person.`, `Em giỏi ${m.talentVi} và là người thân thiện.`, ['/ɡ/', 'nối âm']),
+        s(`My dream is to become ${dream} in the future.`, `Ước mơ của em là sau này trở thành ${dreamVi}.`, ['/m/', 'trọng âm']),
       ], { tip: 'Câu đầu tiên quyết định ấn tượng: chào thầy cô thật tươi và rõ ràng nhé!' }),
     T('p1', `${p}2`, 'Sở thích, môn học, thể thao', 'Hobbies, subjects and sports', 'What do you like doing in your free time?',
       ['Sở thích', 'Môn học yêu thích và lý do', 'Môn thể thao yêu thích', 'Làm gì lúc rảnh, ước mơ'], [
@@ -51,13 +61,31 @@ function part1(g: 10 | 11 | 12, age: string, cls: string, dream: string, dreamVi
         s('At the weekend, I usually help my parents with the housework.', 'Cuối tuần em thường giúp bố mẹ làm việc nhà.', ['/h/', '-s /s/']),
         s(`In the future, I want to become ${dream}.`, `Sau này em muốn trở thành ${dreamVi}.`, ['trọng âm', 'ngắt nghỉ']),
       ], { tip: 'Mỗi ý nên thêm một lý do ngắn ("because...") để bài nói dài và hay hơn.' }),
+    T('p1', `${p}4`, 'Sở trường và điểm mạnh', 'My talents and strengths', 'What are you good at?',
+      ['Em giỏi môn gì, việc gì', 'Ví dụ cho thấy điều đó', 'Tính cách, điểm mạnh', 'Điều em muốn cải thiện'], [
+        s(`I am good at ${m.talent}.`, `Em giỏi ${m.talentVi}.`, ['/ɡ/', 'nối âm']),
+        s('I won a prize in a school competition last year.', 'Năm ngoái em đạt giải trong một cuộc thi ở trường.', ['/w/', '-ed']),
+        s('My friends say that I am hard-working and friendly.', 'Bạn bè nói em chăm chỉ và thân thiện.', ['/h/', '-s /z/']),
+        s('I am also good at working in a team.', 'Em cũng làm việc nhóm tốt.', ['/ŋ/', '/t/']),
+        s('However, I need to be more confident when I speak English.', 'Tuy nhiên, em cần tự tin hơn khi nói tiếng Anh.', ['ngắt nghỉ', '/f/']),
+      ], { tip: 'Nói sở trường kèm một ví dụ cụ thể (một giải thưởng, một việc em đã làm) thì thầy cô sẽ nhớ hơn.', talkSecs: 30 }),
+    T('p1', `${p}5`, 'Ước mơ và dự định tương lai', 'My dream and future plans', 'What do you want to be in the future? Why?',
+      ['Ước mơ nghề nghiệp', 'Vì sao em chọn nghề đó', 'Em sẽ học trường nào', 'Bây giờ em đang chuẩn bị gì'], [
+        s(`My dream is to become ${dream}.`, `Ước mơ của em là trở thành ${dreamVi}.`, ['/m/', 'trọng âm']),
+        s(`I want to do this job because ${m.why}.`, `Em muốn làm nghề này vì ${m.whyVi}.`, ['/ʤ/', 'ngắt nghỉ']),
+        s(`After finishing high school, I hope to study at ${m.uni}.`, `Học xong cấp ba, em mong được học ở ${m.uniVi}.`, ['/ʃ/', 'trọng âm']),
+        s(`To make my dream come true, I ${m.plan}.`, `Để thực hiện ước mơ, em ${m.planVi}.`, ['/tr/', 'nối âm']),
+        s('I know it is not easy, but I will try my best.', 'Em biết không dễ, nhưng em sẽ cố gắng hết sức.', ['ngắt nghỉ', '/st/']),
+      ], { tip: 'Ước mơ nên có lý do và kế hoạch cụ thể, đó là phần thầy cô hay hỏi thêm.', talkSecs: 30 }),
     T('p1', `${p}3`, 'Giới thiệu trọn vẹn', 'My one-minute introduction', `Introduce yourself in ${secs}.`,
-      ['Chào hỏi và nói tên, lớp', 'Ngày sinh, nơi ở', 'Sở thích, môn học, thể thao', 'Thời gian rảnh, ước mơ', 'Cảm ơn thầy cô'], [
+      ['Chào hỏi và nói tên, lớp', 'Ngày sinh, nơi ở', 'Sở thích, môn học, thể thao', 'Sở trường, điểm mạnh', 'Ước mơ, lý do, dự định', 'Cảm ơn thầy cô'], [
         s(`Good morning, teachers. My name is Minh Anh, and I am ${age} years old.`, `Em chào thầy cô. Em tên là Minh Anh, năm nay ${age === 'fifteen' ? '15' : age === 'sixteen' ? '16' : '17'} tuổi.`, ['ngắt nghỉ']),
         s('I was born on the fifteenth of May, and I live with my family in Quang Tri.', 'Em sinh ngày 15 tháng 5 và sống cùng gia đình ở Quảng Trị.', ['/θ/', 'ngắt nghỉ']),
         s('My favourite subject is English, and my favourite sport is badminton.', 'Môn học yêu thích của em là tiếng Anh, môn thể thao yêu thích là cầu lông.', ['trọng âm', 'nối âm']),
         s('In my free time, I read books, listen to music and help my parents at home.', 'Lúc rảnh em đọc sách, nghe nhạc và giúp bố mẹ việc nhà.', ['-s /z/', 'ngắt nghỉ']),
-        s(`I hope to become ${dream} in the future. Thank you for listening.`, `Em mong sau này trở thành ${dreamVi}. Em cảm ơn thầy cô đã lắng nghe.`, ['/θ/', 'ngữ điệu']),
+        s(`I am good at ${m.talent}, and my friends say I am hard-working and friendly.`, `Em giỏi ${m.talentVi}, bạn bè nói em chăm chỉ và thân thiện.`, ['/ɡ/', 'ngắt nghỉ']),
+        s(`My dream is to become ${dream} because ${m.why}.`, `Ước mơ của em là trở thành ${dreamVi} vì ${m.whyVi}.`, ['trọng âm', 'ngắt nghỉ']),
+        s(`So now I ${m.plan}. Thank you for listening.`, `Vì vậy bây giờ em ${m.planVi}. Em cảm ơn thầy cô đã lắng nghe.`, ['/θ/', 'ngữ điệu']),
       ], { boss: true, talkSecs: 60, guide: 'Đây là bài giới thiệu trọn vẹn. Đọc liền mạch từng đoạn, rồi tự nói cả bài bằng thông tin thật của em trong khoảng 1 phút.', tip: 'Thử bấm giờ: nói đủ khoảng 1 phút là đạt yêu cầu phần 1 của đề thi!' }),
   ];
 }
