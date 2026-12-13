@@ -145,3 +145,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .freetalk{margin-top:16px;display:grid;gap:8px}.freetalk h2{margin:0;font-size:19px}
 .freetalk .ask{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;font-size:17px}
 .freetalk .ideas{margin:0;padding-left:20px;color:var(--mute)}
+.freetalk .modes { margin: .5rem 0; gap: .5rem; }
+.hidetoggle { display: flex; gap: .4rem; align-items: center; font-size: .9rem; margin-bottom: .4rem; cursor: pointer; }
+.target.hid .say { opacity: .7; font-style: italic; }
+.freeopen { margin-top: .4rem; }

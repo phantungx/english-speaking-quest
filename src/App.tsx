@@ -71,7 +71,8 @@ function ModelBar({ m }: { m: ModelState }) {
 }
 
 /* ---------- thẻ luyện một câu: nghe mẫu, ghi âm, nghe lại, chấm ---------- */
-function PracticeCard({ item, model, onResult, compact }: { item: Item; model: ModelState; onResult: (r: Result) => void; compact?: boolean }) {
+function PracticeCard({ item, model, onResult, compact, maxSecs = 30, hideable }: { item: Item; model: ModelState; onResult: (r: Result) => void; compact?: boolean; maxSecs?: number; hideable?: boolean }) {
+  const [hidden, setHidden] = useState(false);
   const [phase, setPhase] = useState<'idle' | 'rec' | 'scoring' | 'done'>('idle');
   const [level, setLevel] = useState(0);
   const [secs, setSecs] = useState(0);
@@ -98,7 +99,7 @@ function PracticeCard({ item, model, onResult, compact }: { item: Item; model: M
         if (spoke && lastLoud - spoke > 300 && now - lastLoud > quiet) stopRec();
       };
       await r.start(); rec.current = r; setPhase('rec'); setSecs(0);
-      timer.current = window.setInterval(() => { const s = (Date.now() - t0) / 1000; setSecs(s); if (s >= 30) stopRec(); }, 200);
+      timer.current = window.setInterval(() => { const s = (Date.now() - t0) / 1000; setSecs(s); if (s >= maxSecs) stopRec(); }, 200);
     } catch (e: any) {
       setErr(e?.name === 'NotAllowedError' ? 'Trình duyệt chưa cho phép dùng micro. Bấm vào biểu tượng ổ khóa cạnh địa chỉ web và cho phép Micro.'
         : e?.name === 'NotFoundError' ? 'Máy chưa có micro hoặc micro chưa được cắm. Em có thể chọn file ghi âm có sẵn bên dưới.'
@@ -121,10 +122,11 @@ function PracticeCard({ item, model, onResult, compact }: { item: Item; model: M
 
   return (
     <div className="card practice">
-      <div className="target">
-        <p className={`say ${plain(item.text).length > 60 ? 'long' : ''}`}><Rich text={item.text} /></p>
+      {hideable && <label className="hidetoggle"><input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} /> Che bài mẫu để nói theo trí nhớ</label>}
+      <div className={`target ${hidden ? 'hid' : ''}`}>
+        {hidden ? <p className="say">🙈 Bài mẫu đang được che. Em nói theo trí nhớ nhé!</p> : <p className={`say ${plain(item.text).length > 60 ? 'long' : ''}`}><Rich text={item.text} /></p>}
         {item.ipa && <p className="ipa">{item.ipa}</p>}
-        <p className="vi">{item.vi}{item.tune && <span className="tune"> · Cuối câu {item.tune === 'rise' ? 'lên giọng ↗' : 'xuống giọng ↘'}</span>}</p>
+        {!hidden && <p className="vi">{item.vi}{item.tune && <span className="tune"> · Cuối câu {item.tune === 'rise' ? 'lên giọng ↗' : 'xuống giọng ↘'}</span>}</p>}
       </div>
       <div className="controls">
         <button className="btn ghost" onClick={() => speak(item.text) || setErr('Máy này chưa có giọng đọc tiếng Anh.')}>🔊 Nghe mẫu</button>
@@ -390,14 +392,14 @@ function SpeakView({ profile, model, onTopic, onGrade }: { profile: Profile; mod
       </div>
       <div className="padx"><ModelBar m={model} /></div>
       <section className="band levels">
-        {(['p1', 'a', 'b'] as Track[]).map((tr) => { const list = sg.topics.filter((t) => t.track === tr), head = sg.tracks[tr]; return (
+        {(['p1', 'a', 'b', 'q', 'k'] as Track[]).map((tr) => { const list = sg.topics.filter((t) => t.track === tr), head = sg.tracks[tr]; if (!list.length || !head) return null; return (
           <div key={tr} className="track">
             <h2>{head.title}</h2>
             <p className="note">{head.titleEn}. {head.note}</p>
             {list.map((t, i) => { const ok = i === 0 || passed(list[i - 1].id), pr = profile.levels[t.id]; return (
               <button key={t.id} className="card lrow" disabled={!ok} onClick={() => onTopic(t)}>
                 <span className="code">{t.boss ? '★' : `${i + 1}`}</span><span className="lt"><b>{t.title}</b><small>{t.ask}</small></span>
-                <span className="lr">{ok ? (pr ? <><Stars n={pr.stars} size={16} /><small>{pr.best} điểm</small></> : <small>Chưa luyện</small>) : <small>🔒 Cần ≥ 60 điểm ở chủ đề trước</small>}</span>
+                <span className="lr">{ok ? (pr ? <><Stars n={pr.stars} size={16} /><small>{pr.best} điểm{profile.levels[TL(t.id)] ? ` · Tự nói ${profile.levels[TL(t.id)].best}` : ''}</small></> : <small>Chưa luyện</small>) : <small>🔒 Cần ≥ 60 điểm ở chủ đề trước</small>}</span>
               </button>); })}
           </div>); })}
       </section>
@@ -407,7 +409,35 @@ function SpeakView({ profile, model, onTopic, onGrade }: { profile: Profile; mod
 
 /* Tự nói: em trả lời câu hỏi của đề cương bằng lời của mình. Không chấm phát âm vì máy không biết trước em sẽ nói gì;
    chỉ đo thời gian em thực sự nói (theo độ to của giọng) để em biết bài nói đã đủ dài chưa. */
-function FreeTalk({ t }: { t: Topic }) {
+/* Bài mẫu để chấm phần Tự nói: ghép các câu trả lời mẫu (bỏ câu hỏi) của chủ đề thành một bài nói liền mạch. */
+export function modelAnswer(t: Topic): Item {
+  const xs = t.items.filter((x) => x.tune !== 'rise' && !plain(x.text).trim().endsWith('?'));
+  return { text: xs.map((x) => x.text).join(' '), vi: xs.map((x) => x.vi).join(' '), tune: 'fall', focus: [...new Set(xs.flatMap((x) => x.focus))] };
+}
+export const TL = (id: string) => `${id}-TL`;
+
+function FreeTalk({ t, model, best, onScored }: { t: Topic; model: ModelState; best?: number; onScored: (r: Result) => void }) {
+  const [mode, setMode] = useState<'mau' | 'tudo'>('mau');
+  const ans = useMemo(() => modelAnswer(t), [t]);
+  const words = plain(ans.text).split(/\s+/).length, maxSecs = Math.min(120, Math.max(30, Math.round(words * 0.8) + 10));
+  return (
+    <div className="card freetalk">
+      <h2>🗣️ Tự nói: trả lời câu hỏi của đề cương</h2>
+      <p className="ask"><b>{t.ask}</b> <button className="btn ghost small" onClick={() => speak(t.ask)}>🔊 Nghe câu hỏi</button></p>
+      <div className="row wrap modes" role="tablist">
+        <button role="tab" aria-selected={mode === 'mau'} className={`btn small ${mode === 'mau' ? '' : 'ghost'}`} onClick={() => setMode('mau')}>Nói theo bài mẫu (có chấm điểm)</button>
+        <button role="tab" aria-selected={mode === 'tudo'} className={`btn small ${mode === 'tudo' ? '' : 'ghost'}`} onClick={() => setMode('tudo')}>Nói tự do (không chấm)</button>
+      </div>
+      {mode === 'mau' ? <>
+        <p className="note">Bài mẫu dưới đây ghép từ các câu mẫu của chủ đề. Máy chấm phát âm, trôi chảy và ngữ điệu của em so với đúng bài mẫu này. Luyện quen rồi thì tích "Che bài mẫu" để nói theo trí nhớ, giống lúc kiểm tra.{best !== undefined && <> Điểm cao nhất của em: <b>{best}</b>.</>}</p>
+        <PracticeCard item={ans} model={model} onResult={onScored} maxSecs={maxSecs} hideable compact />
+      </> : <FreeTalkOpen t={t} />}
+    </div>
+  );
+}
+
+/* Nói tự do: không chấm phát âm vì máy không biết trước em sẽ nói gì; chỉ đo thời gian em thực sự nói. */
+function FreeTalkOpen({ t }: { t: Topic }) {
   const [on, setOn] = useState(false);
   const [secs, setSecs] = useState(0);
   const [voiced, setVoiced] = useState<number | null>(null);
@@ -435,9 +465,7 @@ function FreeTalk({ t }: { t: Topic }) {
   }
   const enough = voiced !== null && voiced >= t.talkSecs * 0.8;
   return (
-    <div className="card freetalk">
-      <h2>🗣️ Tự nói: trả lời bằng lời của em</h2>
-      <p className="ask"><b>{t.ask}</b> <button className="btn ghost small" onClick={() => speak(t.ask) || setErr('Máy này chưa có giọng đọc tiếng Anh.')}>🔊 Nghe câu hỏi</button></p>
+    <div className="freeopen">
       <p className="note">Gợi ý ý chính:</p>
       <ul className="ideas">{t.ideas.map((x) => <li key={x}>{x}</li>)}</ul>
       <div className="controls">
@@ -448,7 +476,7 @@ function FreeTalk({ t }: { t: Topic }) {
       {on && <p className="note">Nên nói khoảng {mmss(t.talkSecs)}. Nói xong bấm Dừng (tối đa {mmss(limit)}).</p>}
       {voiced !== null && <p className={`note ${enough ? 'good' : ''}`}>Em đã nói khoảng {voiced} giây trên {Math.round(secs)} giây ghi âm. {enough ? 'Bài nói đã đủ độ dài, tốt lắm!' : `Nên nói khoảng ${t.talkSecs} giây, em thêm ý và ví dụ nhé.`}</p>}
       {err && <p className="err">{err}</p>}
-      <p className="note">Phần Tự nói không chấm điểm phát âm vì máy không biết trước em sẽ nói gì. Em nghe lại giọng mình, hoặc nhờ thầy cô, bạn bè nhận xét. Bản ghi chỉ ở trên máy này.</p>
+      <p className="note">Phần nói tự do không chấm điểm phát âm vì máy không biết trước em sẽ nói gì. Em nghe lại giọng mình, hoặc nhờ thầy cô, bạn bè nhận xét. Bản ghi chỉ ở trên máy này.</p>
     </div>
   );
 }
@@ -521,7 +549,7 @@ export default function App() {
   const [from, setFrom] = useState<'map' | 'speak'>('map');
   const model = useModel();
   // Máy đã từng tải bộ chấm thì nạp sẵn ngay khi mở trang, để câu đầu tiên chấm được ngay
-  useEffect(() => { modelCached().then((c) => { if (c) model.start(); }); }, []);
+  useEffect(() => { const go = () => modelCached().then((c) => { if (c) model.start(); }); const w = window as any; const h = w.requestIdleCallback ? w.requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200); return () => (w.cancelIdleCallback ? w.cancelIdleCallback(h) : clearTimeout(h)); }, []);
   useEffect(() => { load().then((d) => { setDb(d); if (d.active && d.profiles.some((p) => p.id === d.active)) setScreen('map'); }); }, []);
   if (!db) return <p className="band">Đang mở…</p>;
   const profile = db.profiles.find((p) => p.id === db.active);
@@ -541,6 +569,15 @@ export default function App() {
     if (st === 3) add('Ba sao rực rỡ');
     if (lv.boss && score >= 60) add(lv.id.startsWith('N') ? `Nói trọn chủ đề khối ${p.grade}` : `Hạ Boss khối ${p.grade}`);
     if (p.streak.count >= 3) add('Chuỗi 3 ngày');
+  });
+  const onTalk = (t: Topic, r: Result) => upd((p) => {
+    const id = TL(t.id), prev = p.levels[id];
+    p.levels[id] = { best: Math.max(prev?.best ?? 0, r.total), stars: Math.max(prev?.stars ?? 0, r.stars), attempts: (prev?.attempts ?? 0) + 1, lastAt: new Date().toISOString() };
+    p.xp += 10 + r.stars * 10;
+    p.history.push({ at: new Date().toISOString(), levelId: id, score: r.total, stars: r.stars }); if (p.history.length > 500) p.history.shift();
+    for (const s of r.weak) p.weak[s] = (p.weak[s] ?? 0) + 1;
+    touchStreak(p);
+    if (r.total >= 80 && !p.badges.includes('Tự nói tự tin')) p.badges.push('Tự nói tự tin');
   });
   const onPlacement = (all: { item: Item; r: Result }[]) => upd((p) => {
     const avg = Math.round(all.reduce((s, a) => s + a.r.total, 0) / all.length);
@@ -569,7 +606,7 @@ export default function App() {
       {profile && screen === 'map' && <MapView key={profile.grade} profile={profile} model={model} onLevel={(l) => { setLevel(l); setFrom('map'); go('level'); }} onGrade={(g) => upd((p) => { p.grade = g; })} onSpeak={() => go('speak')} />}
       {profile && screen === 'speak' && <SpeakView key={profile.grade} profile={profile} model={model} onTopic={(t) => { setLevel(t); setFrom('speak'); go('level'); }} onGrade={(g) => upd((p) => { p.grade = g; })} />}
       {profile && screen === 'level' && level && <LevelView key={level.id} level={level} profile={profile} model={model} onFinish={(s, r) => onFinishLevel(level, s, r)} onBack={() => go(from)}
-        backLabel={from === 'speak' ? 'Luyện nói' : 'Bản đồ'} unit={from === 'speak' ? 'chủ đề' : 'Level'} after={'ask' in level ? <FreeTalk key={level.id} t={level as Topic} /> : undefined} />}
+        backLabel={from === 'speak' ? 'Luyện nói' : 'Bản đồ'} unit={from === 'speak' ? 'chủ đề' : 'Level'} after={'ask' in level ? <FreeTalk key={level.id} t={level as Topic} model={model} best={profile.levels[TL(level.id)]?.best} onScored={(r) => onTalk(level as Topic, r)} /> : undefined} />}
       {profile && screen === 'profile' && <ProfileView p={profile} onSwitch={() => { commit((d) => { d.active = undefined; }); go('welcome'); }} onGrade={(g) => upd((p) => { p.grade = g; })} onRetest={() => go('placement')}
         onDelete={() => { commit((d) => { d.profiles = d.profiles.filter((x) => x.id !== d.active); d.active = undefined; }); go('welcome'); }} />}
       {profile && screen === 'about' && <About />}
