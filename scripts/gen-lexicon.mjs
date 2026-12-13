@@ -5,6 +5,8 @@ import { WORLDS, PLACEMENT, tokenize } from '../src/content.ts';
 import { ALL_TOPICS } from '../src/speaking.ts';
 
 const OVERRIDES = {
+  organise: ['AO1 R G AH0 N AY2 Z'],
+  ecofriendly: ['IY1 K OW0 F R EH1 N D L IY0', 'EH1 K OW0 F R EH1 N D L IY0'],
   maths: ['M AE1 TH S'],
   ai: ['EY1 AY1'],
   "isn't": ['IH1 Z AH0 N T', 'IH1 Z AH0 N'],

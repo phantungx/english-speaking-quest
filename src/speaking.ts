@@ -10,6 +10,7 @@ export interface Topic extends Level {
   ask: string;        // câu hỏi trong đề cương để học sinh tự trả lời
   ideas: string[];    // gợi ý ý trả lời (tiếng Việt)
   talkSecs: number;   // thời lượng nên nói khi tự trả lời
+  src?: string;       // bám mục nào của đề cương
 }
 export interface SpeakGrade {
   intro: string;
@@ -21,8 +22,8 @@ const s = (text: string, vi: string, focus: string[] = ['trôi chảy'], tune: I
 const v = (text: string, vi: string, focus: string[] = ['trọng âm']): Item => ({ text, vi, focus });
 const q = (text: string, vi: string, focus: string[] = ['ngữ điệu']): Item => ({ text, vi, focus, tune: 'rise' });
 
-const T = (track: Track, id: string, title: string, titleEn: string, ask: string, ideas: string[], items: Item[], o: { guide?: string; tip?: string; boss?: boolean; talkSecs?: number } = {}): Topic => ({
-  id, track, title, titleEn, ask, ideas, items,
+const T = (track: Track, id: string, title: string, titleEn: string, ask: string, ideas: string[], items: Item[], o: { guide?: string; tip?: string; boss?: boolean; talkSecs?: number; src?: string } = {}): Topic => ({
+  id, track, title, titleEn, ask, ideas, items, src: o.src,
   skill: o.boss ? 'Nói trọn bài (Full talk)' : 'Luyện nói theo đề cương (Speaking test)',
   guide: o.guide ?? 'Đọc từng câu mẫu thật trôi chảy, ngắt hơi ở dấu phẩy, nhấn vào từ mang nghĩa chính. Sau đó tự trả lời câu hỏi bằng lời của em ở phần "Tự nói".',
   tip: o.tip ?? 'Đọc mẫu cho quen miệng rồi thay bằng thông tin thật của em nhé!',
@@ -51,7 +52,7 @@ function part1(g: 10 | 11 | 12, age: string, cls: string, dream: string, dreamVi
         s('In my free time, I like reading books and playing badminton.', 'Lúc rảnh em thích đọc sách và chơi cầu lông.', ['/ŋ/', '-s /s/']),
         s(`I am good at ${m.talent}, and I am a friendly person.`, `Em giỏi ${m.talentVi} và là người thân thiện.`, ['/ɡ/', 'nối âm']),
         s(`My dream is to become ${dream} in the future.`, `Ước mơ của em là sau này trở thành ${dreamVi}.`, ['/m/', 'trọng âm']),
-      ], { tip: 'Câu đầu tiên quyết định ấn tượng: chào thầy cô thật tươi và rõ ràng nhé!' }),
+      ], { src: `Khối ${g}, Phần 1: tên, lớp, ngày sinh, nơi ở, sở thích; thêm sở trường, ước mơ theo yêu cầu`, tip: 'Câu đầu tiên quyết định ấn tượng: chào thầy cô thật tươi và rõ ràng nhé!' }),
     T('p1', `${p}2`, 'Sở thích, môn học, thể thao', 'Hobbies, subjects and sports', 'What do you like doing in your free time?',
       ['Sở thích', 'Môn học yêu thích và lý do', 'Môn thể thao yêu thích', 'Làm gì lúc rảnh, ước mơ'], [
         s('In my free time, I like reading books and listening to music.', 'Lúc rảnh em thích đọc sách và nghe nhạc.', ['/ŋ/', '-s /s/']),
@@ -60,7 +61,7 @@ function part1(g: 10 | 11 | 12, age: string, cls: string, dream: string, dreamVi
         s('I often play it with my friends after school.', 'Em thường chơi với bạn bè sau giờ học.', ['/z/ cuối', '/l/ cuối']),
         s('At the weekend, I usually help my parents with the housework.', 'Cuối tuần em thường giúp bố mẹ làm việc nhà.', ['/h/', '-s /s/']),
         s(`In the future, I want to become ${dream}.`, `Sau này em muốn trở thành ${dreamVi}.`, ['trọng âm', 'ngắt nghỉ']),
-      ], { tip: 'Mỗi ý nên thêm một lý do ngắn ("because...") để bài nói dài và hay hơn.' }),
+      ], { src: `Khối ${g}, Phần 1: sở thích, môn học yêu thích, môn thể thao yêu thích, thời gian rảnh`, tip: 'Mỗi ý nên thêm một lý do ngắn ("because...") để bài nói dài và hay hơn.' }),
     T('p1', `${p}4`, 'Sở trường và điểm mạnh', 'My talents and strengths', 'What are you good at?',
       ['Em giỏi môn gì, việc gì', 'Ví dụ cho thấy điều đó', 'Tính cách, điểm mạnh', 'Điều em muốn cải thiện'], [
         s(`I am good at ${m.talent}.`, `Em giỏi ${m.talentVi}.`, ['/ɡ/', 'nối âm']),
@@ -68,7 +69,7 @@ function part1(g: 10 | 11 | 12, age: string, cls: string, dream: string, dreamVi
         s('My friends say that I am hard-working and friendly.', 'Bạn bè nói em chăm chỉ và thân thiện.', ['/h/', '-s /z/']),
         s('I am also good at working in a team.', 'Em cũng làm việc nhóm tốt.', ['/ŋ/', '/t/']),
         s('However, I need to be more confident when I speak English.', 'Tuy nhiên, em cần tự tin hơn khi nói tiếng Anh.', ['ngắt nghỉ', '/f/']),
-      ], { tip: 'Nói sở trường kèm một ví dụ cụ thể (một giải thưởng, một việc em đã làm) thì thầy cô sẽ nhớ hơn.', talkSecs: 30 }),
+      ], { src: `Khối ${g}, Phần 1: mục "…" (sở trường), bổ sung theo yêu cầu`, tip: 'Nói sở trường kèm một ví dụ cụ thể (một giải thưởng, một việc em đã làm) thì thầy cô sẽ nhớ hơn.', talkSecs: 30 }),
     T('p1', `${p}5`, 'Ước mơ và dự định tương lai', 'My dream and future plans', 'What do you want to be in the future? Why?',
       ['Ước mơ nghề nghiệp', 'Vì sao em chọn nghề đó', 'Em sẽ học trường nào', 'Bây giờ em đang chuẩn bị gì'], [
         s(`My dream is to become ${dream}.`, `Ước mơ của em là trở thành ${dreamVi}.`, ['/m/', 'trọng âm']),
@@ -76,7 +77,7 @@ function part1(g: 10 | 11 | 12, age: string, cls: string, dream: string, dreamVi
         s(`After finishing high school, I hope to study at ${m.uni}.`, `Học xong cấp ba, em mong được học ở ${m.uniVi}.`, ['/ʃ/', 'trọng âm']),
         s(`To make my dream come true, I ${m.plan}.`, `Để thực hiện ước mơ, em ${m.planVi}.`, ['/tr/', 'nối âm']),
         s('I know it is not easy, but I will try my best.', 'Em biết không dễ, nhưng em sẽ cố gắng hết sức.', ['ngắt nghỉ', '/st/']),
-      ], { tip: 'Ước mơ nên có lý do và kế hoạch cụ thể, đó là phần thầy cô hay hỏi thêm.', talkSecs: 30 }),
+      ], { src: `Khối ${g}, Phần 1: mục "…" (ước mơ), bổ sung theo yêu cầu`, tip: 'Ước mơ nên có lý do và kế hoạch cụ thể, đó là phần thầy cô hay hỏi thêm.', talkSecs: 30 }),
     T('p1', `${p}3`, 'Giới thiệu trọn vẹn', 'My one-minute introduction', `Introduce yourself in ${secs}.`,
       ['Chào hỏi và nói tên, lớp', 'Ngày sinh, nơi ở', 'Sở thích, môn học, thể thao', 'Sở trường, điểm mạnh', 'Ước mơ, lý do, dự định', 'Cảm ơn thầy cô'], [
         s(`Good morning, teachers. My name is Minh Anh, and I am ${age} years old.`, `Em chào thầy cô. Em tên là Minh Anh, năm nay ${age === 'fifteen' ? '15' : age === 'sixteen' ? '16' : '17'} tuổi.`, ['ngắt nghỉ']),
@@ -86,66 +87,49 @@ function part1(g: 10 | 11 | 12, age: string, cls: string, dream: string, dreamVi
         s(`I am good at ${m.talent}, and my friends say I am hard-working and friendly.`, `Em giỏi ${m.talentVi}, bạn bè nói em chăm chỉ và thân thiện.`, ['/ɡ/', 'ngắt nghỉ']),
         s(`My dream is to become ${dream} because ${m.why}.`, `Ước mơ của em là trở thành ${dreamVi} vì ${m.whyVi}.`, ['trọng âm', 'ngắt nghỉ']),
         s(`So now I ${m.plan}. Thank you for listening.`, `Vì vậy bây giờ em ${m.planVi}. Em cảm ơn thầy cô đã lắng nghe.`, ['/θ/', 'ngữ điệu']),
-      ], { boss: true, talkSecs: 60, guide: 'Đây là bài giới thiệu trọn vẹn. Đọc liền mạch từng đoạn, rồi tự nói cả bài bằng thông tin thật của em trong khoảng 1 phút.', tip: 'Thử bấm giờ: nói đủ khoảng 1 phút là đạt yêu cầu phần 1 của đề thi!' }),
+      ], { src: `Khối ${g}, Phần 1: giới thiệu bản thân trong ${secs}`, boss: true, talkSecs: 60, guide: 'Đây là bài giới thiệu trọn vẹn. Đọc liền mạch từng đoạn, rồi tự nói cả bài bằng thông tin thật của em trong khoảng 1 phút.', tip: 'Thử bấm giờ: nói đủ khoảng 1 phút là đạt yêu cầu phần 1 của đề thi!' }),
   ];
 }
 
 
 /* ---------------- Từ vựng chủ đề (đứng đầu mỗi chủ đề Phần 2) ---------------- */
-const vocab = (track: Track, id: string, title: string, titleEn: string, ask: string, ideas: string[], items: Item[]) =>
-  T(track, id, `Từ vựng: ${title}`, titleEn, ask, ideas, items, { guide: 'Đọc từng từ, cụm từ cho đúng trọng âm (âm tiết nhấn được đọc to, dài hơn) và bật rõ âm cuối. Thuộc các cụm này thì bài nói sẽ tự nhiên hơn.', tip: 'Thử đặt một câu với mỗi cụm từ ở phần Tự nói nhé!', talkSecs: 30 });
+const vocab = (track: Track, id: string, title: string, titleEn: string, ask: string, ideas: string[], items: Item[], src?: string) =>
+  T(track, id, `Từ vựng: ${title}`, titleEn, ask, ideas, items, { src, guide: 'Đọc từng từ, cụm từ cho đúng trọng âm (âm tiết nhấn được đọc to, dài hơn) và bật rõ âm cuối. Thuộc các cụm này thì bài nói sẽ tự nhiên hơn.', tip: 'Thử đặt một câu với mỗi cụm từ ở phần Tự nói nhé!', talkSecs: 30 });
 
-/* ---------------- Kỹ năng nói dùng chung cho mọi chủ đề ---------------- */
-function skills(g: 10 | 11 | 12, topic: string, point1: string, point2: string): Topic[] {
-  const p = `N${g}-K`;
+/* ---------------- Kỹ năng nói, gắn với chủ đề Phần 2 của đề cương từng khối ---------------- */
+type SkillSet = { src: string; open: [string, string, string, string]; openVi: string; opinion: Item[]; link: Item[]; mean: [string, string]; close: Item[] };
+function skills(g: 10 | 11 | 12, k: SkillSet): Topic[] {
+  const p = `N${g}-K`, [topic, reason, p1, p2] = k.open;
   return [
     T('k', `${p}1`, 'Mở bài ấn tượng', 'Opening your talk', 'Start your talk about your exam topic.',
-      ['Chào thầy cô', 'Nói tên chủ đề', 'Nói trước bài có mấy ý'], [
-        s(`Today I would like to talk about ${topic}.`, `Hôm nay em xin nói về ${topic === 'green living' ? 'lối sống xanh' : 'chủ đề của em'}.`, ['ngắt nghỉ', 'trọng âm']),
-        s('This topic is very interesting to me.', 'Chủ đề này rất thú vị với em.', ['/ð/', 'trọng âm']),
-        s('There are two main points in my talk.', 'Bài nói của em có hai ý chính.', ['/ð/', 'cụm phụ âm']),
-        s(`First, I will talk about ${point1}.`, 'Đầu tiên, em sẽ nói về ý thứ nhất.', ['cụm phụ âm', '/l/ cuối']),
-        s(`Then, I will talk about ${point2}.`, 'Sau đó, em sẽ nói về ý thứ hai.', ['/ð/', '/l/ cuối']),
-      ], { tip: 'Mở bài rõ ràng giúp thầy cô theo dõi bài nói của em dễ hơn.', talkSecs: 20 }),
+      ['Chào thầy cô', 'Nói tên chủ đề trong đề cương', 'Nói trước bài có mấy ý'], [
+        s('Good morning, teachers.', 'Em chào thầy cô ạ.', ['/ɡ/', 'ngữ điệu']),
+        s(`Today I would like to talk about ${topic}.`, `Hôm nay em xin nói về ${k.openVi}.`, ['ngắt nghỉ', 'trọng âm']),
+        s(reason, 'Đây là chủ đề em rất quan tâm.', ['/ð/', 'trọng âm']),
+        s(`First, I will talk about ${p1}.`, 'Đầu tiên, em sẽ nói ý thứ nhất.', ['cụm phụ âm', '/l/ cuối']),
+        s(`Then, I will talk about ${p2}.`, 'Sau đó, em sẽ nói ý thứ hai.', ['/ð/', '/l/ cuối']),
+      ], { src: k.src, tip: 'Mở bài nói đúng tên chủ đề trong đề cương giúp thầy cô theo dõi bài nói của em dễ hơn.', talkSecs: 20 }),
     T('k', `${p}2`, 'Nêu ý kiến của em', 'Giving your opinion', 'What is your opinion about your exam topic?',
-      ['In my opinion...', 'I believe that...', 'From my point of view...'], [
-        s('In my opinion, this is a very important topic.', 'Theo em, đây là một chủ đề rất quan trọng.', ['trọng âm', '/p/']),
-        s('I strongly believe that young people can make a difference.', 'Em tin chắc rằng người trẻ có thể tạo ra sự khác biệt.', ['cụm phụ âm', 'trọng âm']),
-        s('From my point of view, everyone should take action.', 'Theo quan điểm của em, mọi người nên hành động.', ['/v/', '/ʃ/']),
-        s('I agree that it is not easy, but it is possible.', 'Em đồng ý là không dễ, nhưng có thể làm được.', ['ngắt nghỉ', '/z/']),
-        s('I am not completely sure, but I think so.', 'Em không hoàn toàn chắc, nhưng em nghĩ là vậy.', ['/θ/', 'ngữ điệu']),
-      ], { talkSecs: 20 }),
+      ['In my opinion...', 'I strongly believe that...', 'From my point of view...'], k.opinion, { src: k.src, talkSecs: 25 }),
     T('k', `${p}3`, 'Nối ý và đưa ví dụ', 'Linking ideas and giving examples', 'Give two reasons and one example for your opinion.',
-      ['Firstly... Secondly...', 'In addition...', 'For example...', 'However... That is why...'], [
-        s('Firstly, it is good for our health.', 'Thứ nhất, nó tốt cho sức khỏe của chúng ta.', ['/f/', '/θ/']),
-        s('In addition, it helps us save money.', 'Ngoài ra, nó giúp chúng ta tiết kiệm tiền.', ['/ʃ/', 'nối âm']),
-        s('For example, my family saves a lot every month.', 'Ví dụ, gia đình em tiết kiệm được nhiều mỗi tháng.', ['-s /z/', '/θ/']),
-        s('However, some people do not care about it.', 'Tuy nhiên, một số người không quan tâm đến điều đó.', ['ngắt nghỉ', '/k/']),
-        s('That is why we need to work together.', 'Đó là lý do chúng ta cần chung tay.', ['/ð/', '/w/']),
-      ], { talkSecs: 30 }),
+      ['Firstly... In addition...', 'For example...', 'However... That is why...'], k.link, { src: k.src, talkSecs: 30 }),
     T('k', `${p}4`, 'Khi chưa nghe rõ hoặc cần suy nghĩ', 'Asking again and buying time', 'Your teacher asks a question you did not hear clearly. What do you say?',
       ['Xin nhắc lại câu hỏi', 'Xin vài giây suy nghĩ', 'Hỏi lại cho chắc ý'], [
         q('Sorry, could you repeat the question, please?', 'Xin lỗi, thầy cô có thể nhắc lại câu hỏi được không ạ?'),
         s('That is an interesting question.', 'Đó là một câu hỏi thú vị.', ['/ð/', 'trọng âm']),
         s('Let me think for a moment.', 'Cho em suy nghĩ một chút ạ.', ['/θ/', 'cụm phụ âm']),
-        q('Do you mean my home town?', 'Ý thầy cô là quê của em ạ?'),
+        q(k.mean[0], k.mean[1]),
         s('Well, I have never thought about it before, but I think it is a good idea.', 'Em chưa từng nghĩ về điều này, nhưng em nghĩ đó là ý hay.', ['/θ/', 'ngắt nghỉ']),
-      ], { tip: 'Không nghe rõ thì cứ lịch sự hỏi lại, thầy cô đánh giá cao điều đó hơn là im lặng.', talkSecs: 15 }),
+      ], { src: k.src, tip: 'Không nghe rõ thì cứ lịch sự hỏi lại, thầy cô đánh giá cao điều đó hơn là im lặng.', talkSecs: 15 }),
     T('k', `${p}5`, 'Kết bài gọn gàng', 'Closing your talk', 'Finish your talk about your exam topic.',
-      ['In conclusion... / To sum up...', 'Nhắc lại ý chính', 'Cảm ơn thầy cô'], [
-        s('In conclusion, I think it is very useful for everyone.', 'Tóm lại, em nghĩ điều này rất có ích cho mọi người.', ['/ʃ/', 'trọng âm']),
-        s('To sum up, there are many benefits.', 'Tóm lại, có rất nhiều lợi ích.', ['/ʌ/', '-s /s/']),
-        s('I hope we can all do something small every day.', 'Em mong mỗi chúng ta đều làm một việc nhỏ mỗi ngày.', ['/h/', 'nối âm']),
-        s('That is all for my talk.', 'Bài nói của em đến đây là hết.', ['/ð/', '/ɔː/']),
-        s('Thank you for listening.', 'Em cảm ơn thầy cô đã lắng nghe.', ['/θ/', '/ŋ/']),
-      ], { talkSecs: 15 }),
+      ['In conclusion... / To sum up...', 'Nhắc lại ý chính', 'Cảm ơn thầy cô'], k.close, { src: k.src, talkSecs: 15 }),
   ];
 }
 
 /* ---------------- Câu hỏi thêm của thầy cô (hỏi nhanh, đáp gọn) ---------------- */
-const qa = (id: string, title: string, titleEn: string, ask: string, items: Item[]) =>
-  T('q', id, title, titleEn, ask, ['Trả lời ngắn, có một lý do', 'Dùng because hoặc so', 'Nhìn thầy cô và nói tự tin'], items,
-    { guide: 'Câu hỏi Yes/No lên giọng ở cuối, câu hỏi có từ để hỏi (What, Why, How) xuống giọng. Câu trả lời ngắn gọn, có lý do.', tip: 'Thầy cô thường hỏi thêm một vài câu sau bài nói. Luyện phản xạ ở đây nhé!', talkSecs: 30 });
+const qa = (id: string, title: string, titleEn: string, ask: string, items: Item[], src: string) =>
+  T('q', id, title, titleEn, ask, ['Câu hỏi lấy đúng từ câu hỏi gợi ý của đề cương', 'Trả lời ngắn, có một lý do', 'Nhìn thầy cô và nói tự tin'], items,
+    { src, guide: 'Câu hỏi Yes/No lên giọng ở cuối, câu hỏi có từ để hỏi (What, Why, How) xuống giọng. Câu trả lời ngắn gọn, có lý do.', tip: 'Thầy cô thường hỏi thêm một vài câu sau bài nói. Luyện phản xạ ở đây nhé!', talkSecs: 30 });
 const wh = (text: string, vi: string): Item => ({ text, vi, focus: ['ngữ điệu'], tune: 'fall' });
 
 /* ---------------- Khối 10 ---------------- */
@@ -153,13 +137,13 @@ const g10: Topic[] = [
   ...part1(10, 'fifteen', 'ten a one', 'an English teacher', 'giáo viên tiếng Anh', '1 minute'),
   vocab('a', 'N10-A0', 'Âm nhạc và truyền hình', 'Music and TV shows', 'Use three of these words in your own sentences.',
     ['Chọn 3 cụm từ', 'Mỗi cụm đặt một câu về chương trình em thích'], [
-      v('music show and game show', 'chương trình âm nhạc và trò chơi truyền hình'),
-      v('talented contestants', 'thí sinh tài năng'),
-      v('famous judges', 'giám khảo nổi tiếng'),
-      v('perform on stage', 'biểu diễn trên sân khấu'),
-      v('vote for your favourite singer', 'bình chọn cho ca sĩ yêu thích'),
+      v('a TV music show or game show', 'chương trình âm nhạc hoặc trò chơi truyền hình'),
+      v('the name of the show', 'tên chương trình'),
+      v('the aim of the show', 'mục đích của chương trình'),
+      v('find talented young singers', 'tìm ra ca sĩ trẻ tài năng'),
+      v('watch it every week with my family', 'xem mỗi tuần cùng gia đình'),
       v('entertaining and relaxing', 'giải trí và thư giãn'),
-    ]),
+    ], 'Khối 10, Phần 2, chủ đề 1 (Music): tên chương trình, mục đích, xem bao lâu và với ai, vì sao thích'),
   T('a', 'N10-A1', 'Tên chương trình', 'The name of the show', 'What is the name of the show?',
     ['Tên chương trình âm nhạc hoặc trò chơi truyền hình', 'Chiếu trên kênh nào, khi nào', 'Ai là giám khảo hoặc người dẫn'], [
       s('One of my favourite TV music shows is The Voice.', 'Một trong những chương trình âm nhạc em thích nhất là Giọng hát Việt.', ['/v/', '/ɔɪ/']),
@@ -202,13 +186,13 @@ const g10: Topic[] = [
     ], { boss: true }),
   vocab('b', 'N10-B0', 'Tình nguyện vì cộng đồng', 'Volunteering words', 'Use three of these words in your own sentences.',
     ['Chọn 3 cụm từ', 'Mỗi cụm đặt một câu về hoạt động tình nguyện'], [
-      v('volunteer and community', 'tình nguyện viên và cộng đồng'),
-      v('donate books and clothes', 'quyên góp sách và quần áo'),
-      v('raise money for charity', 'gây quỹ từ thiện'),
-      v('help the elderly', 'giúp đỡ người già'),
-      v('people in remote areas', 'người dân vùng sâu vùng xa'),
-      v('make a difference', 'tạo ra sự khác biệt'),
-    ]),
+      v('volunteer activities', 'hoạt động tình nguyện'),
+      v('help the community', 'giúp đỡ cộng đồng'),
+      v('do volunteer work', 'làm công việc tình nguyện'),
+      v('collect rubbish and give gifts', 'nhặt rác và tặng quà'),
+      v('the benefits of volunteering', 'lợi ích của hoạt động tình nguyện'),
+      v('learn new skills and make new friends', 'học kỹ năng mới và kết bạn mới'),
+    ], 'Khối 10, Phần 2, chủ đề 2 (For a better community): hoạt động tình nguyện, vì sao làm, đã từng làm chưa, lợi ích'),
   T('b', 'N10-B1', 'Các hoạt động tình nguyện', 'Volunteer activities', 'What volunteer activities can people do to help the community?',
     ['Dọn rác, trồng cây', 'Quyên góp sách vở, quần áo', 'Dạy học cho trẻ em vùng khó khăn', 'Giúp người già, người neo đơn'], [
       s('volunteer work', 'công việc tình nguyện', ['trọng âm', '/v/']),
@@ -249,37 +233,61 @@ const g10: Topic[] = [
       s('Volunteering helps us learn new skills and become more confident and responsible.', 'Tình nguyện giúp ta học kỹ năng mới, tự tin và có trách nhiệm hơn.', ['trọng âm', 'cụm phụ âm']),
       s('Most of all, it makes us happy to help others. Thank you for listening.', 'Trên hết, giúp người khác làm ta hạnh phúc. Em cảm ơn thầy cô.', ['ngữ điệu', '/θ/']),
     ], { boss: true }),
-  qa('N10-Q1', 'Hỏi nhanh về âm nhạc', 'Quick questions: music', 'Do you prefer music shows or game shows? Why?', [
-    q('Do you prefer music shows or game shows?', 'Em thích chương trình âm nhạc hay trò chơi hơn?'),
-    s('I prefer music shows because I love singing.', 'Em thích chương trình âm nhạc hơn vì em mê ca hát.'),
-    wh('Who is your favourite singer?', 'Ca sĩ em yêu thích là ai?'),
-    s('My favourite singer is Taylor Swift. Her songs are beautiful.', 'Ca sĩ em thích là Taylor Swift. Bài hát của cô ấy rất hay.'),
-    q('Would you like to join a talent show?', 'Em có muốn tham gia một cuộc thi tài năng không?'),
-    s('Yes, I would, but I need to practise a lot.', 'Có ạ, nhưng em cần luyện tập nhiều.'),
-  ]),
-  qa('N10-Q2', 'Hỏi nhanh về tình nguyện', 'Quick questions: volunteering', 'Would you like to do volunteer work in the summer? Why?', [
-    q('Is there a volunteer club at your school?', 'Trường em có câu lạc bộ tình nguyện không?'),
-    s('Yes, there is. It is called the Green Summer Club.', 'Có ạ. Câu lạc bộ tên là Mùa hè xanh.'),
-    wh('What is the most useful volunteer activity?', 'Hoạt động tình nguyện nào hữu ích nhất?'),
-    s('I think teaching poor children is the most useful.', 'Em nghĩ dạy học cho trẻ em nghèo là hữu ích nhất.'),
-    wh('How do you feel after helping people?', 'Em cảm thấy thế nào sau khi giúp người khác?'),
-    s('I feel happy and proud of myself.', 'Em thấy vui và tự hào về bản thân.'),
-  ]),
-  ...skills(10, 'the benefits of volunteering', 'volunteer activities', 'their benefits'),
+  qa('N10-Q1', 'Hỏi nhanh về chương trình em thích', 'Quick questions: my favourite show', 'Answer the teacher\'s quick questions about your favourite show.', [
+    wh('What is the name of the show?', 'Chương trình tên là gì?'),
+    s('It is called The Voice.', 'Chương trình tên là Giọng hát Việt.', ['/v/', '/ɔɪ/']),
+    wh('What is the aim of the show?', 'Mục đích của chương trình là gì?'),
+    s('It aims to find talented young singers.', 'Chương trình nhằm tìm ra những ca sĩ trẻ tài năng.', ['/eɪ/', '-s /z/']),
+    wh('How often do you watch it? Who do you watch it with?', 'Em xem bao lâu một lần? Em xem với ai?'),
+    s('I watch it every week with my family.', 'Em xem mỗi tuần cùng gia đình.', ['/w/', '/tʃ/']),
+  ], 'Khối 10, Phần 2, chủ đề 1: câu hỏi gợi ý 1, 2, 3'),
+  qa('N10-Q2', 'Hỏi nhanh về tình nguyện', 'Quick questions: volunteering', 'Answer the teacher\'s quick questions about volunteer work.', [
+    wh('Why do people do volunteer work?', 'Vì sao mọi người làm tình nguyện?'),
+    s('Because they want to help the community.', 'Vì họ muốn giúp đỡ cộng đồng.', ['/k/', '/j/']),
+    q('Have you ever done volunteer work before?', 'Em đã từng làm tình nguyện chưa?'),
+    s('Yes, I have. Last summer, I collected rubbish along the river.', 'Rồi ạ. Hè năm ngoái em nhặt rác dọc bờ sông.', ['-ed /ɪd/', '/r/']),
+    wh('What benefits can you get from volunteer work?', 'Em nhận được lợi ích gì từ công việc tình nguyện?'),
+    s('I can learn new skills and make new friends.', 'Em học được kỹ năng mới và có thêm bạn mới.', ['-s /z/', 'cụm phụ âm']),
+  ], 'Khối 10, Phần 2, chủ đề 2: câu hỏi gợi ý 2, 3, 4'),
+  ...skills(10, {
+    src: 'Khối 10, Phần 2: Music và For a better community',
+    open: ['my favourite TV music show, The Voice', 'I watch this show every week, so I know it very well.', 'the aim of the show', 'why I like it'],
+    openVi: 'chương trình âm nhạc em yêu thích, Giọng hát Việt',
+    opinion: [
+      s('In my opinion, volunteer work is very important.', 'Theo em, công việc tình nguyện rất quan trọng.', ['trọng âm', '/p/']),
+      s('I strongly believe that young people can help the community.', 'Em tin chắc rằng người trẻ có thể giúp đỡ cộng đồng.', ['cụm phụ âm', 'trọng âm']),
+      s('From my point of view, every student should do volunteer work.', 'Theo quan điểm của em, học sinh nào cũng nên làm tình nguyện.', ['/v/', '/dʒ/']),
+      s('I agree that it is not easy, but it is very useful.', 'Em đồng ý là không dễ, nhưng rất hữu ích.', ['ngắt nghỉ', '/z/']),
+    ],
+    link: [
+      s('Firstly, volunteer work helps people in need.', 'Thứ nhất, công việc tình nguyện giúp những người khó khăn.', ['/f/', '-s /s/']),
+      s('In addition, we can learn new skills and make new friends.', 'Ngoài ra, chúng ta học được kỹ năng mới và có thêm bạn mới.', ['/ʃ/', 'nối âm']),
+      s('For example, last summer I collected rubbish along the river.', 'Ví dụ, hè năm ngoái em nhặt rác dọc bờ sông.', ['-ed /ɪd/', '/r/']),
+      s('However, some students think they are too busy.', 'Tuy nhiên, một số bạn nghĩ mình quá bận.', ['ngắt nghỉ', '/θ/']),
+      s('That is why schools should organise more volunteer activities.', 'Vì vậy trường nên tổ chức thêm hoạt động tình nguyện.', ['/ð/', '-s /z/']),
+    ],
+    mean: ['Do you mean my favourite music show?', 'Ý thầy cô là chương trình âm nhạc em thích ạ?'],
+    close: [
+      s('In conclusion, volunteer work is good for the community and for us.', 'Tóm lại, công việc tình nguyện tốt cho cộng đồng và cho chính chúng ta.', ['/ʃ/', 'trọng âm']),
+      s('To sum up, there are many benefits of volunteering activities.', 'Tóm lại, hoạt động tình nguyện có rất nhiều lợi ích.', ['/ʌ/', '-s /s/']),
+      s('I hope more students will join volunteer activities.', 'Em mong sẽ có nhiều bạn tham gia hoạt động tình nguyện hơn.', ['/h/', '/dʒ/']),
+      s('That is all for my talk. Thank you for listening.', 'Bài nói của em đến đây là hết. Em cảm ơn thầy cô đã lắng nghe.', ['/θ/', '/ŋ/']),
+    ],
+  }),
 ];
 
 /* ---------------- Khối 11 ---------------- */
 const g11: Topic[] = [
   ...part1(11, 'sixteen', 'eleven a one', 'a software engineer', 'kỹ sư phần mềm', 'thirty seconds to one minute'),
   vocab('a', 'N11-A0', 'Thành phố tương lai', 'Cities of the future words', 'Use three of these words in your own sentences.',
-    ['Chọn 3 cụm từ', 'Mỗi cụm đặt một câu về thành phố mơ ước'], [
-      v('smart city', 'thành phố thông minh'),
-      v('public transport', 'giao thông công cộng'),
-      v('electric vehicles', 'phương tiện chạy điện'),
-      v('green spaces and parks', 'không gian xanh và công viên'),
-      v('artificial intelligence', 'trí tuệ nhân tạo'),
-      v('a sustainable future', 'một tương lai bền vững'),
-    ]),
+    ['Chọn 3 cụm từ', 'Mỗi cụm đặt một câu về thành phố lý tưởng'], [
+      v('the ideal city of the future', 'thành phố lý tưởng trong tương lai'),
+      v('not too big and not too crowded', 'không quá lớn, không quá đông'),
+      v('travel by electric buses and trains', 'đi lại bằng xe buýt và tàu điện'),
+      v('driverless taxis and flying cars', 'taxi không người lái và ô tô bay'),
+      v('smart and eco-friendly buildings', 'tòa nhà thông minh, thân thiện môi trường'),
+      v('use AI technologies', 'sử dụng công nghệ AI'),
+    ], 'Khối 11, Phần 2a (Cities of the future): thành phố lớn cỡ nào, đi lại thế nào, nhà ở kiểu gì, dùng AI thế nào'),
   T('a', 'N11-A1', 'Thành phố lớn hay nhỏ', 'How big will it be?', 'How big will the ideal city of the future be?',
     ['Không quá lớn', 'Nhiều công viên, cây xanh', 'Ít người ở trung tâm, không đông đúc'], [
       s('In my opinion, the ideal city of the future will not be too big.', 'Theo em, thành phố lý tưởng trong tương lai sẽ không quá lớn.', ['trọng âm', '/tʃ/']),
@@ -320,15 +328,15 @@ const g11: Topic[] = [
       s('They will live in smart buildings with solar panels and green roofs.', 'Họ sẽ sống trong tòa nhà thông minh có pin mặt trời và mái nhà xanh.', ['-s /z/', 'nối âm']),
       s('AI will help us control traffic, do housework and find diseases early. Thank you for listening.', 'AI sẽ giúp điều khiển giao thông, làm việc nhà và phát hiện bệnh sớm. Em cảm ơn thầy cô.', ['ngắt nghỉ', 'ngữ điệu']),
     ], { boss: true }),
-  vocab('b', 'N11-B0', 'ASEAN và Việt Nam', 'ASEAN and Viet Nam words', 'Use three of these words in your own sentences.',
-    ['Chọn 3 cụm từ', 'Mỗi cụm đặt một câu về chương trình giao lưu thanh niên'], [
-      v('ASEAN member countries', 'các nước thành viên ASEAN'),
-      v('cultural exchange', 'giao lưu văn hóa'),
-      v('youth programme', 'chương trình thanh niên'),
+  vocab('b', 'N11-B0', 'Kỹ năng cho SSEAYP', 'SSEAYP skills words', 'Use three of these words in your own sentences.',
+    ['Chọn 3 cụm từ', 'Mỗi cụm đặt một câu về kỹ năng em thấy quan trọng nhất'], [
+      v('current issues in ASEAN countries', 'các vấn đề hiện nay ở các nước ASEAN'),
       v('community work experience', 'kinh nghiệm làm việc cộng đồng'),
+      v('speaking good English', 'nói tiếng Anh tốt'),
+      v('being confident speakers', 'là người nói tự tin'),
       v('teamwork skills', 'kỹ năng làm việc nhóm'),
-      v('a confident speaker', 'người nói tự tin'),
-    ]),
+      v('understanding different cultures', 'hiểu các nền văn hóa khác nhau'),
+    ], 'Khối 11, Phần 2b (ASEAN and Viet Nam): đúng 6 ý gợi ý về kỹ năng và kinh nghiệm cho người tham gia SSEAYP'),
   T('b', 'N11-B1', 'Chương trình SSEAYP là gì', 'What is SSEAYP?', 'What do you know about SSEAYP?',
     ['Chương trình Tàu thanh niên Đông Nam Á và Nhật Bản', 'Thanh niên các nước ASEAN và Nhật Bản', 'Cùng đi tàu, giao lưu văn hóa'], [
       s('SSEAYP stands for the Ship for Southeast Asian and Japanese Youth Programme.', 'SSEAYP là Chương trình Tàu thanh niên Đông Nam Á và Nhật Bản.', ['/θ/', 'trọng âm']),
@@ -369,23 +377,47 @@ const g11: Topic[] = [
       s('Second, teamwork skills help them live and work well with people from different cultures.', 'Thứ hai, kỹ năng làm việc nhóm giúp họ sống và làm việc tốt với người từ nhiều nền văn hóa.', ['ngắt nghỉ', 'cụm phụ âm']),
       s('With these two skills, they will have a wonderful journey. Thank you for listening.', 'Với hai kỹ năng này, họ sẽ có một chuyến đi tuyệt vời. Em cảm ơn thầy cô.', ['/ð/', 'ngữ điệu']),
     ], { boss: true }),
-  qa('N11-Q1', 'Hỏi nhanh về thành phố tương lai', 'Quick questions: future cities', 'Would you like to live in a big city in the future? Why?', [
-    q('Would you like to live in a big city in the future?', 'Sau này em có muốn sống ở thành phố lớn không?'),
-    s('Yes, I would, because there are more chances to study and work.', 'Có ạ, vì ở đó có nhiều cơ hội học tập và làm việc hơn.'),
-    wh('What is the biggest problem in cities today?', 'Vấn đề lớn nhất của các thành phố hiện nay là gì?'),
-    s('I think traffic jams and air pollution are the biggest problems.', 'Em nghĩ tắc đường và ô nhiễm không khí là vấn đề lớn nhất.'),
-    wh('How can AI make city life better?', 'AI có thể làm cuộc sống thành phố tốt hơn thế nào?'),
-    s('It can control the traffic and help people save energy.', 'AI có thể điều khiển giao thông và giúp mọi người tiết kiệm năng lượng.'),
-  ]),
-  qa('N11-Q2', 'Hỏi nhanh về ASEAN', 'Quick questions: ASEAN', 'Which ASEAN country would you like to visit? Why?', [
-    wh('How many countries are there in ASEAN?', 'ASEAN có bao nhiêu nước thành viên?'),
-    s('There are ten member countries in ASEAN.', 'ASEAN có mười nước thành viên.'),
-    wh('Which ASEAN country would you like to visit?', 'Em muốn đến thăm nước ASEAN nào?'),
-    s('I would like to visit Thailand because the food is delicious.', 'Em muốn đến Thái Lan vì đồ ăn rất ngon.'),
-    q('Would you like to join SSEAYP one day?', 'Em có muốn tham gia SSEAYP một ngày nào đó không?'),
-    s('Yes, I would. It would be a wonderful experience.', 'Có ạ. Đó sẽ là một trải nghiệm tuyệt vời.'),
-  ]),
-  ...skills(11, 'the ideal city of the future', 'transport and buildings', 'AI technologies'),
+  qa('N11-Q1', 'Hỏi nhanh về thành phố tương lai', 'Quick questions: the ideal city', 'Answer the teacher\'s quick questions about the ideal city of the future.', [
+    wh('How big will it be?', 'Thành phố sẽ lớn cỡ nào?'),
+    s('It will not be too big, and it will have a lot of parks.', 'Thành phố sẽ không quá lớn và có nhiều công viên.', ['/b/', '-s /s/']),
+    wh('How will people travel?', 'Mọi người sẽ đi lại thế nào?'),
+    s('People will travel by electric buses and trains.', 'Mọi người sẽ đi lại bằng xe buýt và tàu điện.', ['/tr/', '-s /ɪz/']),
+    q('Will people use AI technologies?', 'Mọi người có dùng công nghệ AI không?'),
+    s('Yes, they will. AI will control the traffic and help people at home.', 'Có ạ. AI sẽ điều khiển giao thông và giúp mọi người ở nhà.', ['/tr/', 'ngắt nghỉ']),
+  ], 'Khối 11, Phần 2a: câu hỏi gợi ý 1, 2, 4'),
+  qa('N11-Q2', 'Hỏi nhanh về SSEAYP', 'Quick questions: SSEAYP', 'Answer the teacher\'s quick questions about SSEAYP skills.', [
+    wh('What is SSEAYP?', 'SSEAYP là gì?'),
+    s('It is a programme for young people from ASEAN countries and Japan.', 'Đó là chương trình dành cho thanh niên các nước ASEAN và Nhật Bản.', ['/dʒ/', '-s /z/']),
+    wh('What are the top two skills for SSEAYP participants?', 'Hai kỹ năng quan trọng nhất với người tham gia SSEAYP là gì?'),
+    s('I think they are speaking good English and having teamwork skills.', 'Em nghĩ đó là nói tiếng Anh tốt và có kỹ năng làm việc nhóm.', ['/ŋ/', '-s /s/']),
+    wh('Why is understanding different cultures important?', 'Vì sao hiểu các nền văn hóa khác nhau lại quan trọng?'),
+    s('Because participants live and work together on the ship.', 'Vì người tham gia sống và làm việc cùng nhau trên tàu.', ['/ʃ/', '-s /s/']),
+  ], 'Khối 11, Phần 2b: các ý speaking good English, teamwork skills, understanding different cultures'),
+  ...skills(11, {
+    src: 'Khối 11, Phần 2: Cities of the future và ASEAN and Viet Nam',
+    open: ['the ideal city of the future', 'I often think about what my city will look like in the future.', 'how people will travel', 'how people will use AI technologies'],
+    openVi: 'thành phố lý tưởng trong tương lai',
+    opinion: [
+      s('In my opinion, speaking good English is the most important skill for SSEAYP.', 'Theo em, nói tiếng Anh tốt là kỹ năng quan trọng nhất cho SSEAYP.', ['trọng âm', '/ŋ/']),
+      s('I strongly believe that teamwork skills are also very important.', 'Em tin chắc rằng kỹ năng làm việc nhóm cũng rất quan trọng.', ['cụm phụ âm', '-s /z/']),
+      s('From my point of view, participants should understand different cultures.', 'Theo quan điểm của em, người tham gia nên hiểu các nền văn hóa khác nhau.', ['/v/', '/tʃ/']),
+      s('I agree that being a confident speaker is not easy, but it is possible.', 'Em đồng ý là trở thành người nói tự tin không dễ, nhưng làm được.', ['ngắt nghỉ', '/f/']),
+    ],
+    link: [
+      s('Firstly, people will travel by electric buses and trains.', 'Thứ nhất, mọi người sẽ đi lại bằng xe buýt và tàu điện.', ['/tr/', '-s /ɪz/']),
+      s('In addition, they will live in smart and eco-friendly buildings.', 'Ngoài ra, họ sẽ sống trong tòa nhà thông minh, thân thiện môi trường.', ['/l/', '-s /z/']),
+      s('For example, smart homes will use solar energy.', 'Ví dụ, nhà thông minh sẽ dùng năng lượng mặt trời.', ['/z/', '/dʒ/']),
+      s('However, the city may become very crowded.', 'Tuy nhiên, thành phố có thể trở nên rất đông đúc.', ['ngắt nghỉ', '/kr/']),
+      s('That is why we need good public transport.', 'Vì vậy chúng ta cần giao thông công cộng tốt.', ['/ð/', 'cụm phụ âm']),
+    ],
+    mean: ['Do you mean the city of the future?', 'Ý thầy cô là thành phố tương lai ạ?'],
+    close: [
+      s('In conclusion, the ideal city of the future will be smart and green.', 'Tóm lại, thành phố lý tưởng trong tương lai sẽ thông minh và xanh.', ['/ʃ/', 'trọng âm']),
+      s('To sum up, AI technologies will make city life easier.', 'Tóm lại, công nghệ AI sẽ làm cuộc sống thành phố dễ dàng hơn.', ['/ʌ/', '-s /z/']),
+      s('I hope I can live in a city like that one day.', 'Em mong một ngày nào đó được sống ở thành phố như vậy.', ['/h/', '/l/']),
+      s('That is all for my talk. Thank you for listening.', 'Bài nói của em đến đây là hết. Em cảm ơn thầy cô đã lắng nghe.', ['/θ/', '/ŋ/']),
+    ],
+  }),
 ];
 
 /* ---------------- Khối 12 ---------------- */
@@ -394,12 +426,12 @@ const g12: Topic[] = [
   vocab('a', 'N12-A0', 'Sống xanh', 'Green living words', 'Use three of these words in your own sentences.',
     ['Chọn 3 cụm từ', 'Mỗi cụm đặt một câu về thói quen xanh của em'], [
       v('a green lifestyle', 'lối sống xanh'),
-      v('reduce, reuse and recycle', 'giảm thiểu, tái sử dụng, tái chế'),
-      v('single use plastic', 'nhựa dùng một lần'),
-      v('save energy and water', 'tiết kiệm năng lượng và nước'),
-      v('renewable energy', 'năng lượng tái tạo'),
-      v('protect the environment', 'bảo vệ môi trường'),
-    ]),
+      v('save electricity and water', 'tiết kiệm điện và nước'),
+      v('reduce, reuse and recycle waste', 'giảm thiểu, tái sử dụng, tái chế rác thải'),
+      v('green activities at school', 'hoạt động xanh ở trường'),
+      v('in my neighbourhood', 'ở khu phố em'),
+      v('benefit people and the environment', 'có lợi cho con người và môi trường'),
+    ], 'Khối 12, Phần 2a (Green living): từ khóa của 5 câu hỏi gợi ý'),
   T('a', 'N12-A1', 'Lối sống xanh là gì', 'What does a green lifestyle mean?', 'What does a green lifestyle mean to you?',
     ['Sống hài hòa với thiên nhiên', 'Bảo vệ môi trường hằng ngày', 'Tiết kiệm tài nguyên'], [
       s('To me, a green lifestyle means living in harmony with nature.', 'Với em, lối sống xanh là sống hài hòa với thiên nhiên.', ['trọng âm', '/tʃ/']),
@@ -450,13 +482,13 @@ const g12: Topic[] = [
     ], { boss: true }),
   vocab('b', 'N12-B0', 'Đô thị hóa', 'Urbanisation words', 'Use three of these words in your own sentences.',
     ['Chọn 3 cụm từ', 'Mỗi cụm đặt một câu về quê em'], [
-      v('urbanisation', 'đô thị hóa'),
-      v('rural and urban areas', 'nông thôn và thành thị'),
-      v('job opportunities', 'cơ hội việc làm'),
-      v('traffic congestion', 'tắc nghẽn giao thông'),
-      v('living standards', 'mức sống'),
-      v('overcrowded cities', 'thành phố quá đông đúc'),
-    ]),
+      v('urbanisation in my home town', 'đô thị hóa ở quê em'),
+      v('a village, a small town, or a big city', 'làng, thị trấn hay thành phố lớn'),
+      v('changed over the past ten years', 'thay đổi trong mười năm qua'),
+      v('good for the local people', 'tốt cho người dân địa phương'),
+      v('bad for the local people', 'không tốt cho người dân địa phương'),
+      v('the local government', 'chính quyền địa phương'),
+    ], 'Khối 12, Phần 2b (Urbanisation): từ khóa của 5 câu hỏi gợi ý'),
   T('b', 'N12-B1', 'Em sống ở làng, thị trấn hay thành phố', 'Where I live', 'Do you live in a village, a small town, or a big city?',
     ['Nơi em sống', 'Đặc điểm: yên bình, đông vui...', 'Điều em thích ở đó'], [
       s('I live in a small town in Quang Tri province.', 'Em sống ở một thị trấn nhỏ thuộc tỉnh Quảng Trị.', ['/v/ cuối', 'cụm phụ âm']),
@@ -505,24 +537,53 @@ const g12: Topic[] = [
       s('However, there is more traffic, noise and air pollution.', 'Tuy nhiên, giao thông, tiếng ồn và ô nhiễm không khí tăng lên.', ['ngắt nghỉ', '/ʃ/']),
       s('The local government has built new parks and improved public transport. Thank you for listening.', 'Chính quyền đã xây công viên mới và cải thiện giao thông công cộng. Em cảm ơn thầy cô.', ['-ed /d/', 'ngữ điệu']),
     ], { boss: true }),
-  qa('N12-Q1', 'Hỏi nhanh về sống xanh', 'Quick questions: green living', 'Is it difficult to live a green lifestyle? Why?', [
-    q('Is it difficult to live a green lifestyle?', 'Sống xanh có khó không?'),
-    s('No, it is not. We can start with small habits.', 'Không ạ. Chúng ta có thể bắt đầu từ những thói quen nhỏ.'),
-    wh('What green habit do you want to start?', 'Em muốn bắt đầu thói quen xanh nào?'),
-    s('I want to cycle to school instead of going by motorbike.', 'Em muốn đạp xe đến trường thay vì đi xe máy.'),
-    wh('Why should students care about the environment?', 'Vì sao học sinh nên quan tâm đến môi trường?'),
-    s('Because we will live on this planet in the future.', 'Vì chúng em sẽ sống trên hành tinh này trong tương lai.'),
-  ]),
-  qa('N12-Q2', 'Hỏi nhanh về đô thị hóa', 'Quick questions: urbanisation', 'Would you prefer to live in the countryside or in a city? Why?', [
-    q('Would you prefer to live in the countryside or in a city?', 'Em thích sống ở nông thôn hay thành phố hơn?', ['ngữ điệu']),
-    s('I would prefer to live in a city because it is more convenient.', 'Em thích sống ở thành phố hơn vì tiện lợi hơn.'),
-    wh('Why do many young people move to big cities?', 'Vì sao nhiều người trẻ chuyển lên thành phố lớn?'),
-    s('They move there to find better jobs and higher incomes.', 'Họ đến đó để tìm việc tốt hơn và thu nhập cao hơn.'),
-    wh('What should we do to keep our town green?', 'Chúng ta nên làm gì để giữ thị trấn xanh?'),
-    s('We should plant more trees and use public transport.', 'Chúng ta nên trồng thêm cây và dùng phương tiện công cộng.'),
-  ]),
-  ...skills(12, 'green living', 'my green habits', 'their benefits'),
+  qa('N12-Q1', 'Hỏi nhanh về sống xanh', 'Quick questions: green living', 'Answer the teacher\'s quick questions about green living.', [
+    wh('What does a green lifestyle mean to you?', 'Lối sống xanh có nghĩa là gì với em?'),
+    s('It means living in a way that protects the environment.', 'Đó là sống theo cách bảo vệ môi trường.', ['/v/', 'trọng âm']),
+    wh('How do you reduce, reuse and recycle waste?', 'Em giảm thiểu, tái sử dụng, tái chế rác thải thế nào?'),
+    s('I bring my own bag and bottle, and I sort my rubbish.', 'Em mang túi và bình nước riêng, và phân loại rác.', ['/b/', '/ɔː/']),
+    wh('How does a greener lifestyle benefit people and the environment?', 'Lối sống xanh hơn có lợi gì cho con người và môi trường?'),
+    s('It keeps the air clean and helps us save money.', 'Nó giữ không khí trong lành và giúp tiết kiệm tiền.', ['/kl/', '/s/']),
+  ], 'Khối 12, Phần 2a: câu hỏi gợi ý 1, 3, 5'),
+  qa('N12-Q2', 'Hỏi nhanh về đô thị hóa', 'Quick questions: urbanisation', 'Answer the teacher\'s quick questions about your home town.', [
+    wh('Do you live in a village, a small town, or a big city?', 'Em sống ở làng, thị trấn hay thành phố lớn?'),
+    s('I live in a small town in Quang Tri province.', 'Em sống ở một thị trấn nhỏ thuộc tỉnh Quảng Trị.', ['/v/ cuối', 'cụm phụ âm']),
+    wh('How has your home town changed over the past ten years?', 'Quê em đã thay đổi thế nào trong mười năm qua?'),
+    s('There are more roads, shops and factories now.', 'Bây giờ có nhiều đường sá, cửa hàng và nhà máy hơn.', ['-s /z/', '/ð/']),
+    wh('What has the local government done to make it a better place?', 'Chính quyền địa phương đã làm gì để nơi đó tốt hơn?'),
+    s('They have built new parks, schools and a hospital.', 'Họ đã xây công viên, trường học và một bệnh viện mới.', ['-s /s/', '/b/']),
+  ], 'Khối 12, Phần 2b: câu hỏi gợi ý 1, 2, 5'),
+  ...skills(12, {
+    src: 'Khối 12, Phần 2: Green living và Urbanisation',
+    open: ['green habits and activities I often do to promote a greener lifestyle', 'I try to live a green lifestyle every day.', 'how I save electricity and water', 'how a greener lifestyle benefits people and the environment'],
+    openVi: 'những thói quen và hoạt động xanh em thường làm',
+    opinion: [
+      s('In my opinion, urbanisation brings many good changes to my home town.', 'Theo em, đô thị hóa mang lại nhiều thay đổi tốt cho quê em.', ['trọng âm', '/tʃ/']),
+      s('I strongly believe that the local people have better jobs now.', 'Em tin chắc rằng người dân địa phương giờ có việc làm tốt hơn.', ['cụm phụ âm', '/dʒ/']),
+      s('From my point of view, traffic is the biggest problem.', 'Theo quan điểm của em, giao thông là vấn đề lớn nhất.', ['/v/', '/tr/']),
+      s('I agree that the town is more crowded, but life is more convenient.', 'Em đồng ý là thị trấn đông đúc hơn, nhưng cuộc sống tiện lợi hơn.', ['ngắt nghỉ', '/kr/']),
+    ],
+    link: [
+      s('Firstly, I turn off the lights when I leave a room.', 'Thứ nhất, em tắt đèn khi ra khỏi phòng.', ['/f/', '-s /s/']),
+      s('In addition, I take short showers to save water.', 'Ngoài ra, em tắm nhanh để tiết kiệm nước.', ['/ʃ/', '-s /z/']),
+      s('For example, I reuse plastic bottles as flower pots.', 'Ví dụ, em dùng lại chai nhựa làm chậu hoa.', ['/z/', '-s /s/']),
+      s('However, some people still use a lot of plastic bags.', 'Tuy nhiên, nhiều người vẫn dùng rất nhiều túi nilon.', ['ngắt nghỉ', '-s /z/']),
+      s('That is why we should all change our habits.', 'Vì vậy tất cả chúng ta nên thay đổi thói quen.', ['/ð/', '/tʃ/']),
+    ],
+    mean: ['Do you mean my home town?', 'Ý thầy cô là quê của em ạ?'],
+    close: [
+      s('In conclusion, a greener lifestyle benefits people and the environment.', 'Tóm lại, lối sống xanh hơn có lợi cho con người và môi trường.', ['/ʃ/', 'trọng âm']),
+      s('To sum up, small green habits can make a big difference.', 'Tóm lại, những thói quen xanh nhỏ có thể tạo ra khác biệt lớn.', ['/ʌ/', '-s /z/']),
+      s('I hope everyone will live a greener life.', 'Em mong mọi người đều sống xanh hơn.', ['/h/', '/v/']),
+      s('That is all for my talk. Thank you for listening.', 'Bài nói của em đến đây là hết. Em cảm ơn thầy cô đã lắng nghe.', ['/θ/', '/ŋ/']),
+    ],
+  }),
 ];
+
+/* Gắn mục đề cương cho các chủ đề Phần 2 lấy thẳng từ câu hỏi gợi ý */
+for (const [g, list] of [[10, g10], [11, g11], [12, g12]] as const)
+  for (const t of list) if (!t.src && (t.track === 'a' || t.track === 'b'))
+    t.src = `Khối ${g}, Phần 2${t.track}: ${t.boss ? 'đề bài' : 'câu hỏi gợi ý'} "${t.ask}"`;
 
 export const SPEAKING: Record<10 | 11 | 12, SpeakGrade> = {
   10: {
@@ -531,8 +592,8 @@ export const SPEAKING: Record<10 | 11 | 12, SpeakGrade> = {
       p1: { title: 'Phần 1: Giới thiệu bản thân', titleEn: 'Introduce yourself', note: 'Tên, ngày sinh, sở thích, môn học, thể thao, nơi ở, thời gian rảnh.' },
       a: { title: 'Phần 2, chủ đề 1: Music', titleEn: 'A favourite TV music show or game show', note: 'Tên chương trình, mục đích, xem bao lâu một lần và với ai, vì sao thích.' },
       b: { title: 'Phần 2, chủ đề 2: For a better community', titleEn: 'Benefits of volunteering activities', note: 'Hoạt động tình nguyện, lý do, trải nghiệm của em, lợi ích.' },
-      q: { title: 'Câu hỏi thêm của thầy cô', titleEn: 'Quick questions and answers', note: 'Thầy cô thường hỏi thêm vài câu ngắn sau bài nói. Luyện phản xạ hỏi và đáp.' },
-      k: { title: 'Kỹ năng nói dùng chung', titleEn: 'Useful speaking skills', note: 'Mở bài, nêu ý kiến, nối ý, xin nhắc lại câu hỏi, kết bài. Dùng được cho mọi chủ đề.' },
+      q: { title: 'Câu hỏi thêm của thầy cô', titleEn: 'Quick questions and answers', note: 'Câu hỏi lấy đúng từ câu hỏi gợi ý của đề cương, hỏi nhanh và đáp gọn như lúc thầy cô hỏi thêm.' },
+      k: { title: 'Kỹ năng nói dùng chung', titleEn: 'Useful speaking skills', note: 'Mở bài, nêu ý kiến, nối ý, xin nhắc lại câu hỏi, kết bài, viết theo đúng hai chủ đề Phần 2 của đề cương.' },
     },
     topics: g10,
   },
@@ -542,8 +603,8 @@ export const SPEAKING: Record<10 | 11 | 12, SpeakGrade> = {
       p1: { title: 'Phần 1: Giới thiệu bản thân', titleEn: 'Introduce yourself (30 seconds to 1 minute)', note: 'Tên, ngày sinh, sở thích, môn học, thể thao, nơi ở, thời gian rảnh.' },
       a: { title: 'Phần 2, chủ đề 1: Cities of the future', titleEn: 'The ideal city of the future', note: 'Quy mô, cách đi lại, nhà ở, ứng dụng AI.' },
       b: { title: 'Phần 2, chủ đề 2: ASEAN and Viet Nam', titleEn: 'Top two skills and experience for SSEAYP participants', note: 'Tiếng Anh, tự tin, làm việc nhóm, hiểu văn hóa, vấn đề ASEAN, kinh nghiệm cộng đồng.' },
-      q: { title: 'Câu hỏi thêm của thầy cô', titleEn: 'Quick questions and answers', note: 'Thầy cô thường hỏi thêm vài câu ngắn sau bài nói. Luyện phản xạ hỏi và đáp.' },
-      k: { title: 'Kỹ năng nói dùng chung', titleEn: 'Useful speaking skills', note: 'Mở bài, nêu ý kiến, nối ý, xin nhắc lại câu hỏi, kết bài. Dùng được cho mọi chủ đề.' },
+      q: { title: 'Câu hỏi thêm của thầy cô', titleEn: 'Quick questions and answers', note: 'Câu hỏi lấy đúng từ câu hỏi gợi ý của đề cương, hỏi nhanh và đáp gọn như lúc thầy cô hỏi thêm.' },
+      k: { title: 'Kỹ năng nói dùng chung', titleEn: 'Useful speaking skills', note: 'Mở bài, nêu ý kiến, nối ý, xin nhắc lại câu hỏi, kết bài, viết theo đúng hai chủ đề Phần 2 của đề cương.' },
     },
     topics: g11,
   },
@@ -553,8 +614,8 @@ export const SPEAKING: Record<10 | 11 | 12, SpeakGrade> = {
       p1: { title: 'Phần 1: Giới thiệu bản thân', titleEn: 'Introduce yourself (1 minute)', note: 'Tên, ngày sinh, sở thích, môn học, thể thao, nơi ở, thời gian rảnh.' },
       a: { title: 'Phần 2, chủ đề 1: Green living', titleEn: 'Green habits and activities', note: 'Lối sống xanh, tiết kiệm điện nước, 3R, hoạt động xanh, lợi ích.' },
       b: { title: 'Phần 2, chủ đề 2: Urbanisation', titleEn: 'Urbanisation in your home town', note: 'Nơi em sống, thay đổi, mặt tốt, mặt chưa tốt, chính quyền đã làm gì.' },
-      q: { title: 'Câu hỏi thêm của thầy cô', titleEn: 'Quick questions and answers', note: 'Thầy cô thường hỏi thêm vài câu ngắn sau bài nói. Luyện phản xạ hỏi và đáp.' },
-      k: { title: 'Kỹ năng nói dùng chung', titleEn: 'Useful speaking skills', note: 'Mở bài, nêu ý kiến, nối ý, xin nhắc lại câu hỏi, kết bài. Dùng được cho mọi chủ đề.' },
+      q: { title: 'Câu hỏi thêm của thầy cô', titleEn: 'Quick questions and answers', note: 'Câu hỏi lấy đúng từ câu hỏi gợi ý của đề cương, hỏi nhanh và đáp gọn như lúc thầy cô hỏi thêm.' },
+      k: { title: 'Kỹ năng nói dùng chung', titleEn: 'Useful speaking skills', note: 'Mở bài, nêu ý kiến, nối ý, xin nhắc lại câu hỏi, kết bài, viết theo đúng hai chủ đề Phần 2 của đề cương.' },
     },
     topics: g12,
   },

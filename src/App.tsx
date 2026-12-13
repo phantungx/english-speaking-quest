@@ -424,6 +424,7 @@ function FreeTalk({ t, model, best, onScored }: { t: Topic; model: ModelState; b
     <div className="card freetalk">
       <h2>🗣️ Tự nói: trả lời câu hỏi của đề cương</h2>
       <p className="ask"><b>{t.ask}</b> <button className="btn ghost small" onClick={() => speak(t.ask)}>🔊 Nghe câu hỏi</button></p>
+      {t.src && <p className="note src">📋 Bám đề cương: {t.src}</p>}
       <div className="row wrap modes" role="tablist">
         <button role="tab" aria-selected={mode === 'mau'} className={`btn small ${mode === 'mau' ? '' : 'ghost'}`} onClick={() => setMode('mau')}>Nói theo bài mẫu (có chấm điểm)</button>
         <button role="tab" aria-selected={mode === 'tudo'} className={`btn small ${mode === 'tudo' ? '' : 'ghost'}`} onClick={() => setMode('tudo')}>Nói tự do (không chấm)</button>
