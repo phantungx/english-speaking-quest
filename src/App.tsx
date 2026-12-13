@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { speak, inAppBrowser } from './tts';
 import { WORLDS, ZONES, PLACEMENT, plain, type Item, type Level } from './content';
 import { load, save, newProfile, touchStreak, toCSV, type DB, type Grade, type Profile } from './store';
 import { Recorder, toWav, decodeFile } from './audio';
@@ -9,16 +10,6 @@ import { SPEAKING, type Topic, type Track } from './speaking';
 type Screen = 'welcome' | 'placement' | 'map' | 'speak' | 'level' | 'profile' | 'about';
 
 /* ---------- tiện ích ---------- */
-function speak(text: string, slow = false) {
-  try {
-    const s = window.speechSynthesis; if (!s) return false;
-    s.cancel();
-    const u = new SpeechSynthesisUtterance(plain(text));
-    const v = s.getVoices().filter((x) => x.lang.replace('_', '-').startsWith('en-US'));
-    u.voice = v.find((x) => /Google|Samantha|Aria|Jenny|Natural/i.test(x.name)) ?? v[0] ?? null;
-    u.lang = 'en-US'; u.rate = slow ? 0.6 : 0.9; s.speak(u); return true;
-  } catch { return false; }
-}
 function Rich({ text }: { text: string }) {
   const parts = text.split(/(\*[^*]+\*)/g);
   return <>{parts.map((p, i) => p.startsWith('*') ? <b key={i} className="stress">{p.slice(1, -1)}</b> : <span key={i}>{p.split('‿').map((q, j) => <span key={j}>{j > 0 && <i className="link">‿</i>}{q}</span>)}</span>)}</>;
@@ -129,8 +120,8 @@ function PracticeCard({ item, model, onResult, compact, maxSecs = 30, hideable }
         {!hidden && <p className="vi">{item.vi}{item.tune && <span className="tune"> · Cuối câu {item.tune === 'rise' ? 'lên giọng ↗' : 'xuống giọng ↘'}</span>}</p>}
       </div>
       <div className="controls">
-        <button className="btn ghost" onClick={() => speak(item.text) || setErr('Máy này chưa có giọng đọc tiếng Anh.')}>🔊 Nghe mẫu</button>
-        <button className="btn ghost" onClick={() => speak(item.text, true)}>🐢 Nghe chậm</button>
+        <button className="btn ghost" onClick={() => { setErr(''); speak(item.text, false, setErr); }}>🔊 Nghe mẫu</button>
+        <button className="btn ghost" onClick={() => { setErr(''); speak(item.text, true, setErr); }}>🐢 Nghe chậm</button>
         {phase !== 'rec'
           ? <button className="btn rec" onClick={startRec} disabled={phase === 'scoring'}>🎙️ {res ? 'Ghi âm lại' : 'Ghi âm'}</button>
           : <button className="btn rec on" onClick={stopRec}>⏹ Dừng ({secs.toFixed(0)}s)</button>}
@@ -418,12 +409,14 @@ export const TL = (id: string) => `${id}-TL`;
 
 function FreeTalk({ t, model, best, onScored }: { t: Topic; model: ModelState; best?: number; onScored: (r: Result) => void }) {
   const [mode, setMode] = useState<'mau' | 'tudo'>('mau');
+  const [ttsErr, setTtsErr] = useState('');
   const ans = useMemo(() => modelAnswer(t), [t]);
   const words = plain(ans.text).split(/\s+/).length, maxSecs = Math.min(120, Math.max(30, Math.round(words * 0.8) + 10));
   return (
     <div className="card freetalk">
       <h2>🗣️ Tự nói: trả lời câu hỏi của đề cương</h2>
-      <p className="ask"><b>{t.ask}</b> <button className="btn ghost small" onClick={() => speak(t.ask)}>🔊 Nghe câu hỏi</button></p>
+      <p className="ask"><b>{t.ask}</b> <button className="btn ghost small" onClick={() => { setTtsErr(''); speak(t.ask, false, setTtsErr); }}>🔊 Nghe câu hỏi</button></p>
+      {ttsErr && <p className="err">{ttsErr}</p>}
       {t.src && <p className="note src">📋 Bám đề cương: {t.src}</p>}
       <div className="row wrap modes" role="tablist">
         <button role="tab" aria-selected={mode === 'mau'} className={`btn small ${mode === 'mau' ? '' : 'ghost'}`} onClick={() => setMode('mau')}>Nói theo bài mẫu (có chấm điểm)</button>
@@ -601,6 +594,7 @@ export default function App() {
           <span className="xp">{profile.xp} XP · 🔥{profile.streak.count}</span>
         </nav>}
       </header>
+      {inAppBrowser() && <p className="inapp">Em đang mở trang trong Zalo hoặc Facebook. Ở đây máy không đọc được câu mẫu và micro hay bị chặn. Bấm ⋮ hoặc ··· ở góc trên, chọn "Mở bằng trình duyệt" (Chrome hoặc Safari) để luyện đầy đủ.</p>}
       {((!profile && screen !== 'about') || screen === 'welcome') && <Welcome db={db} onPick={(id) => { commit((d) => { d.active = id; }); go('map'); }}
         onCreate={(n, c, g) => { const p = newProfile(n, c, g); commit((d) => { d.profiles.push(p); d.active = p.id; }); go('placement'); }} />}
       {profile && screen === 'placement' && <PlacementWrap profile={profile} model={model} onDone={(all) => { onPlacement(all); go('profile'); }} onSkip={() => go('map')} />}
