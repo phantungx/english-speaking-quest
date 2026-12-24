@@ -134,24 +134,27 @@ const TUNES={
 "Jingle Bells":[["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",1],["E4",.5],["E4",.5],["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2],["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",1],["E4",.5],["E4",.5],["G4",1],["G4",1],["F4",1],["D4",1],["C4",4]],
 "We Wish You a Merry Christmas":[["G4",1],["C5",1],["C5",.5],["D5",.5],["C5",.5],["B4",.5],["A4",1],["A4",1],["A4",1],["D5",1],["D5",.5],["E5",.5],["D5",.5],["C5",.5],["B4",1],["G4",1],["G4",1],["E5",1],["E5",.5],["F5",.5],["E5",.5],["D5",.5],["C5",1],["A4",1],["G4",.5],["G4",.5],["A4",1],["D5",1],["B4",1],["C5",3]]};
 const FQ={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
-let actx=null,playing=null;
-function play(name,btn){
-  try{
-    if(playing){playing.stop();playing=null;document.querySelectorAll(".tune").forEach(b=>b.textContent="Nghe giai điệu "+b.dataset.t);return}
-    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
-    actx.resume&&actx.resume();
-    const beat=0.32,t0=actx.currentTime+0.05,g=actx.createGain();g.gain.value=0.18;g.connect(actx.destination);
-    let t=t0,last=null;
-    for(const [n,d] of TUNES[name]){
-      const m=12*(+n[1]+1)+FQ[n[0]],f=440*2**((m-69)/12);
-      const o=actx.createOscillator(),e=actx.createGain();o.type="triangle";o.frequency.value=f;
-      e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(1,t+0.02);e.gain.exponentialRampToValueAtTime(0.001,t+d*beat*0.95);
-      o.connect(e);e.connect(g);o.start(t);o.stop(t+d*beat);t+=d*beat;last=o;
+const wavCache={};
+function wavURL(name){
+  if(wavCache[name])return wavCache[name];
+  const sr=22050,beat=0.34,notes=TUNES[name];
+  const total=Math.ceil(notes.reduce((x,n)=>x+n[1],0)*beat*sr)+sr;
+  const pcm=new Float32Array(total);let pos=0;
+  for(const [n,d] of notes){
+    const m=12*(+n[1]+1)+FQ[n[0]],f=440*2**((m-69)/12),len=Math.floor(d*beat*sr);
+    for(let i=0;i<len+sr*0.15&&pos+i<total;i++){
+      const t=i/sr,env=Math.min(1,t/0.01)*Math.exp(-3*t/(d*beat+0.1));
+      pcm[pos+i]+=env*(Math.sin(2*Math.PI*f*t)+0.35*Math.sin(4*Math.PI*f*t)+0.15*Math.sin(6*Math.PI*f*t));
     }
-    btn.textContent="Dừng";
-    playing={stop(){try{g.disconnect()}catch(e){}}};
-    last.onended=()=>{if(playing){playing=null;btn.textContent="Nghe giai điệu "+name}};
-  }catch(e){btn.textContent="Máy này không phát được âm thanh"}
+    pos+=len;
+  }
+  let peak=0;for(const v of pcm)peak=Math.max(peak,Math.abs(v));
+  const k=0.9/(peak||1),buf=new ArrayBuffer(44+total*2),dv=new DataView(buf);
+  const w=(o,str)=>{for(let i=0;i<str.length;i++)dv.setUint8(o+i,str.charCodeAt(i))};
+  w(0,"RIFF");dv.setUint32(4,36+total*2,true);w(8,"WAVE");w(12,"fmt ");dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);
+  dv.setUint32(24,sr,true);dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,"data");dv.setUint32(40,total*2,true);
+  for(let i=0;i<total;i++)dv.setInt16(44+i*2,Math.max(-1,Math.min(1,pcm[i]*k))*32767,true);
+  return wavCache[name]=URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));
 }
 const canSay="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
 function say(text){
@@ -195,12 +198,12 @@ function openSt(i){
   const s=S[i],box=$("station");box.hidden=false;
   box.innerHTML=`<h2 style="font-size:32px">Trạm ${i+1}. ${esc(s.name)}</h2><p class="unit">${esc(s.unit)}</p>
   ${s.passage?`<div class="passage" style="margin-top:12px"><b>Đọc đoạn văn sau:</b> ${esc(s.passage)}</div>`:""}
-  ${s.song?`<div class="passage" style="margin-top:12px"><b>Khởi động:</b> nghe giai điệu hai bài hát, hát theo nếu em thuộc lời.<div class="row">${Object.keys(TUNES).map(t=>`<button class="alt tune" data-t="${esc(t)}">Nghe giai điệu ${esc(t)}</button>`).join("")}</div>${canSay?"":`<p class="small">Máy này chưa có giọng đọc tiếng Anh, em đọc kỹ câu hát và chọn từ hợp nghĩa.</p>`}</div>`:""}
+  ${s.song?`<div class="passage" style="margin-top:12px"><b>Khởi động:</b> bấm nút phát để nghe giai điệu hai bài hát, hát theo nếu em thuộc lời.<div></div>${Object.keys(TUNES).map(t=>`<p style="margin:10px 0 4px;font-weight:600">${esc(t)}</p><audio class="tune" data-t="${esc(t)}" controls preload="auto" style="width:100%"></audio>`).join("")}<p class="small">Nếu không nghe thấy, em tăng âm lượng nhạc (media) của điện thoại và tắt chế độ im lặng.</p>${canSay?"":`<p class="small">Máy này chưa có giọng đọc tiếng Anh, em đọc kỹ câu hát và chọn từ hợp nghĩa.</p>`}</div>`:""}
   ${s.qs.map((q,k)=>`<div class="q" id="q${k}"><p><span class="num">Câu ${k+1}.</span>${esc(q.q)}</p>${q.say&&canSay?`<button class="alt say" data-k="${k}" style="margin-bottom:8px">Nghe câu hát</button>`:""}<div class="opts">${st.order[k].map((oi,j)=>`<button class="opt" data-k="${k}" data-o="${oi}" aria-pressed="false">${"ABCD"[j]}. ${esc(q.o[oi])}</button>`).join("")}</div><p class="why" hidden></p></div>`).join("")}
   <p class="res" id="res" aria-live="polite"></p>
   <div class="row"><button class="go" id="submit">Nộp trạm ${i+1}</button><button class="alt" id="back">Về bản đồ</button></div>`;
   box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(box.dataset.locked)return;const k=+b.dataset.k;st.pick[k]=+b.dataset.o;box.querySelectorAll(`.opt[data-k="${k}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b));save()});
-  box.querySelectorAll(".tune").forEach(b=>b.onclick=()=>play(b.dataset.t,b));
+  box.querySelectorAll("audio.tune").forEach(a=>{try{a.src=wavURL(a.dataset.t)}catch(e){a.replaceWith(Object.assign(document.createElement("p"),{className:"small",textContent:"Máy này không phát được giai điệu."}))}});
   box.querySelectorAll(".say").forEach(b=>b.onclick=()=>say(s.qs[+b.dataset.k].say));
   delete box.dataset.locked;
   $("submit").onclick=()=>grade(i);
