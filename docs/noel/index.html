@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truy tìm quà của ông già Noel</title>
+<meta name="claude:search" content="Trò chơi ôn tập Tiếng Anh lớp 10 chủ đề Giáng sinh, chạy trên điện thoại. Học sinh đi qua 6 trạm trên bản đồ, mỗi trạm 4 câu trắc nghiệm theo một Unit của học kỳ I và một trạm bài hát Giáng sinh có giai điệu và giọng đọc lời, làm đúng ít nhất 3 câu thì mở trạm sau, cuối cùng nhận phiếu quà có mã. Giống một escape room hay một cuộc săn kho báu mùa Noel, nền xanh thông với hộp quà đỏ và vàng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Lobster&display=swap&subset=vietnamese">
+<style>
+:root{color-scheme:light dark;--pine:#0f4d34;--red:#c8102e;--gold:#e8b23a;--bg:#fbf7f0;--card:#ffffff;--ink:#1b2a22;--soft:#5b6b62;--line:#e5ddcf;--ok:#1d7a46;--bad:#b3261e;--sel:#fff4d6;--rig:#e3f5ea;--pas:#f3efe6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b2419;--card:#123426;--ink:#f4efe6;--soft:#b9c8bf;--line:#24503d;--ok:#5fd08f;--bad:#ff8a80;--sel:#2a4a2f;--rig:#174a30;--pas:#0e2c20}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b2419;--card:#123426;--ink:#f4efe6;--soft:#b9c8bf;--line:#24503d;--ok:#5fd08f;--bad:#ff8a80;--sel:#2a4a2f;--rig:#174a30;--pas:#0e2c20}:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lobster,"Be Vietnam Pro",serif;font-weight:400;line-height:1.1;margin:0}
+button,input{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:10px 18px;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{position:relative;background:var(--pine);color:#fdf8ec;overflow:hidden;padding:28px 16px 0}
+.hero .in{max-width:760px;margin:0 auto;position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,8vw,52px)}
+.hero p{margin:8px 0 0;color:#d8e6dc;max-width:60ch}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+.map{display:block;width:100%;height:auto;margin-top:10px}
+.map .st{cursor:pointer}
+.map .st text{font:700 15px "Be Vietnam Pro",sans-serif;fill:#fff}
+.map .lab{font:600 12px "Be Vietnam Pro",sans-serif;fill:#e7f0ea}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input[type=text]{width:100%;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.go{background:var(--red);color:#fff}
+.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.q{border-top:1px solid var(--line);padding:14px 0}
+.q:first-of-type{border-top:0}
+.q p{margin:0 0 8px;font-weight:600}
+.q .num{color:var(--red);margin-right:4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.opt{text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:400}
+.opt[aria-pressed=true]{border-color:var(--gold);background:var(--sel)}
+.opt.right{border-color:var(--ok);background:var(--rig)}
+.opt.wrong{border-color:var(--bad)}
+.why{margin:8px 0 0;font-size:15px;color:var(--soft)}
+.why b{color:var(--ink)}
+.passage{background:var(--pas);border-left:4px solid var(--gold);padding:12px 14px;border-radius:8px;margin:0 0 6px}
+.res{font-size:18px;font-weight:600}
+.res.ok{color:var(--ok)}.res.bad{color:var(--bad)}
+.unit{color:var(--soft);margin:6px 0 0}
+.gift{background:var(--red);color:#fff;border-radius:20px;padding:22px;text-align:center;position:relative;overflow:hidden}
+.gift:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;margin-left:-13px;background:var(--gold);opacity:.9}
+.gift>*{position:relative}
+.gift .code{display:inline-block;background:#fff;color:var(--red);font:800 26px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.04em;padding:12px 18px;border-radius:12px;margin:12px 0}
+.gift h2{font-size:34px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.stats div{background:rgba(255,255,255,.15);border-radius:12px;padding:10px}
+.stats b{display:block;font-size:24px}
+.small{font-size:13px;color:var(--soft)}
+footer{max-width:760px;margin:0 auto;padding:0 16px 30px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="snow" id="snow"></div>
+  <div class="in">
+    <h1>Truy tìm quà của ông già Noel</h1>
+    <p>Ôn tập kiểm tra cuối kỳ I, Tiếng Anh 10, Unit 1 đến Unit 5. Đi qua 6 trạm, mỗi trạm 4 câu, trạm cuối là bài hát Giáng sinh. Đúng từ 3 câu trở lên thì mở được trạm tiếp theo.</p>
+    <svg class="map" id="map" viewBox="0 0 700 250" role="img" aria-label="Bản đồ 6 trạm"></svg>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="start">
+    <h2 style="font-size:30px">Bắt đầu hành trình</h2>
+    <label for="nm">Họ và tên</label>
+    <input type="text" id="nm" autocomplete="name" placeholder="Mời nhập họ tên">
+    <label for="cl">Lớp</label>
+    <input type="text" id="cl" placeholder="Ví dụ: 10A3">
+    <div class="row">
+      <button class="go" id="begin">Vào trạm 1</button>
+      <button class="alt" id="cont" hidden>Tiếp tục hành trình</button>
+    </div>
+    <p class="small" id="hint">Tiến trình được lưu trên máy này. Làm xong, em chụp màn hình phiếu quà gửi thầy cô.</p>
+  </section>
+
+  <section class="card" id="station" hidden></section>
+  <section id="final" hidden></section>
+</main>
+<footer><p class="small">Trường THPT Quảng Trị. Câu hỏi tự soạn bám nội dung Unit 1 đến 5 sách Tiếng Anh 10 Global Success, chủ đề Giáng sinh. Lời bài hát Jingle Bells (1857) và We Wish You a Merry Christmas (dân ca Anh) thuộc phạm vi công cộng; giai điệu do trang tự phát.</p></footer>
+
+<script>
+{
+const S=[
+{name:"Ngôi nhà ấm áp",unit:"Unit 1. Family life",qs:[
+{q:"Every Christmas, my father ____ the heavy lifting when we decorate the house.",o:["do","does","is doing","did"],a:1,w:"Thói quen lặp lại (every Christmas) dùng thì hiện tại đơn, chủ ngữ số ít nên chọn <b>does</b>."},
+{q:"Look! Mum ____ a Christmas cake in the kitchen right now.",o:["bakes","is baking","baked","has baked"],a:1,w:"Có Look! và right now: việc đang diễn ra, dùng hiện tại tiếp diễn <b>is baking</b>."},
+{q:"The person who earns money to support the family is called the ____.",o:["homemaker","breadwinner","grocer","housewife"],a:1,w:"<b>breadwinner</b>: trụ cột kiếm tiền trong gia đình. homemaker là người lo việc nhà."},
+{q:"In our family, everyone ____ the housework, so Mum has more time to get ready for Christmas.",o:["shares","makes","puts","takes"],a:0,w:"Cụm <b>share the housework</b>: cùng chia sẻ việc nhà."}]},
+{name:"Rừng thông xanh",unit:"Unit 2. Humans and the environment",qs:[
+{q:"We decided last week. We ____ use a real pine tree in a pot instead of a plastic one this year.",o:["will","are going to","are","have"],a:1,w:"Kế hoạch đã quyết định từ trước dùng <b>be going to</b>."},
+{q:"I think more people ____ reusable gift bags in the future.",o:["will use","are using","used","use"],a:0,w:"Dự đoán với I think, in the future dùng <b>will</b> + động từ nguyên mẫu."},
+{q:"Thousands of Christmas cards ____ from recycled paper by students every year.",o:["make","are made","are making","made"],a:1,w:"Thiệp được làm ra, có by students: câu bị động thì hiện tại đơn <b>are made</b>."},
+{q:"LED lights are an ____ way to decorate your house because they save energy.",o:["eco-friendly","harmful","wasteful","expensive"],a:0,w:"<b>eco-friendly</b>: thân thiện với môi trường, hợp với ý tiết kiệm năng lượng."}]},
+{name:"Đêm nhạc Giáng sinh",unit:"Unit 3. Music",qs:[
+{q:"Our class wanted to win the Christmas talent show, ____ we practised every afternoon.",o:["but","or","so","because"],a:2,w:"Vế sau là kết quả của vế trước, câu ghép dùng <b>so</b>."},
+{q:"The music teacher let us ____ our own version of Jingle Bells.",o:["sing","to sing","singing","sang"],a:0,w:"Sau <b>let</b> + tân ngữ dùng động từ nguyên mẫu không to: let us <b>sing</b>."},
+{q:"She decided ____ a Christmas song for her grandparents.",o:["write","to write","writing","wrote"],a:1,w:"Sau <b>decide</b> dùng to + động từ: decided <b>to write</b>."},
+{q:"The ____ gave the highest score to the group from class 10A3.",o:["audience","judges","contestants","fans"],a:1,w:"Người chấm điểm trong cuộc thi là <b>judges</b> (ban giám khảo)."}]},
+{name:"Món quà yêu thương",unit:"Unit 4. For a better community",qs:[
+{q:"We ____ gifts for the children at the village school when it started to rain.",o:["wrapped","were wrapping","are wrapping","wrap"],a:1,w:"Hành động đang diễn ra thì một việc khác xen vào (when + quá khứ đơn): dùng quá khứ tiếp diễn <b>were wrapping</b>."},
+{q:"While the volunteers were singing carols, a little girl ____ them a handmade card.",o:["gave","was giving","gives","has given"],a:0,w:"Việc ngắn xen vào giữa hành động đang diễn ra (while ... were singing): dùng quá khứ đơn <b>gave</b>."},
+{q:"Every December, our school club ____ warm clothes to children in remote areas.",o:["donates","benefits","volunteers","receives"],a:0,w:"<b>donate</b> something to somebody: quyên góp, tặng cho ai."},
+{q:"Thank you so much for being so ____ at our Christmas charity fair.",o:["help","helpful","helpless","helping"],a:1,w:"Sau being so cần tính từ mang nghĩa tích cực: <b>helpful</b> (hay giúp đỡ). helpless là bất lực."}]},
+{name:"Xưởng quà của ông già Noel",unit:"Unit 5. Inventions",
+passage:"In 1882, Edward Johnson, a friend of Thomas Edison, decorated his Christmas tree with 80 small electric bulbs. Before that, people put candles on their trees, and candles were quite dangerous. Today, many families choose LED lights because they are safe and they save energy.",
+qs:[
+{q:"Scientists ____ many useful robots since 2020.",o:["invented","have invented","invent","are inventing"],a:1,w:"Có <b>since</b> + mốc thời gian: dùng hiện tại hoàn thành <b>have invented</b>."},
+{q:"This smart speaker is used for ____ Christmas music by voice.",o:["play","to play","playing","played"],a:2,w:"Nói công dụng: be used for + V-ing, nên chọn <b>playing</b>."},
+{q:"Đọc đoạn văn: What did people put on Christmas trees before electric lights?",o:["LED lights","Candles","Small bulbs","Paper stars"],a:1,w:"Câu trong bài: Before that, people put <b>candles</b> on their trees."},
+{q:"Đọc đoạn văn: Why do many families choose LED lights today?",o:["They are cheap and colourful.","They are safe and save energy.","Edison invented them in 1882.","They are more dangerous."],a:1,w:"Câu cuối bài: because they are <b>safe and they save energy</b>."}]},
+{name:"Đêm hát mừng Giáng sinh",unit:"Bài hát: Jingle Bells và We Wish You a Merry Christmas (ôn thêm Unit 3)",song:true,
+qs:[
+{q:"Nghe câu hát rồi điền từ: Dashing through the ____, in a one-horse open sleigh.",say:"Dashing through the snow, in a one-horse open sleigh.",o:["snow","rain","town","night"],a:0,w:"Câu hát mở đầu Jingle Bells: Dashing through the <b>snow</b> (lướt qua tuyết)."},
+{q:"Nghe câu hát rồi điền từ: Oh, what fun it is ____ in a one-horse open sleigh!",say:"Oh, what fun it is to ride in a one-horse open sleigh!",o:["to ride","riding","ride","rode"],a:0,w:"Cấu trúc It is fun + <b>to V</b>: what fun it is <b>to ride</b>. Đây cũng là to V trong Unit 3."},
+{q:"Nghe câu hát rồi điền từ: We wish you a Merry Christmas and a Happy New ____.",say:"We wish you a Merry Christmas and a Happy New Year.",o:["Day","Year","Song","Life"],a:1,w:"Lời chúc quen thuộc: a Merry Christmas and a Happy New <b>Year</b>."},
+{q:"The song Jingle Bells ____ by James Lord Pierpont in 1857.",o:["published","was published","is publishing","publishes"],a:1,w:"Bài hát được xuất bản, có by + người: câu bị động quá khứ <b>was published</b>."}]}
+];
+const TUNES={
+"Jingle Bells":[["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",1],["E4",.5],["E4",.5],["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2],["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",1],["E4",.5],["E4",.5],["G4",1],["G4",1],["F4",1],["D4",1],["C4",4]],
+"We Wish You a Merry Christmas":[["G4",1],["C5",1],["C5",.5],["D5",.5],["C5",.5],["B4",.5],["A4",1],["A4",1],["A4",1],["D5",1],["D5",.5],["E5",.5],["D5",.5],["C5",.5],["B4",1],["G4",1],["G4",1],["E5",1],["E5",.5],["F5",.5],["E5",.5],["D5",.5],["C5",1],["A4",1],["G4",.5],["G4",.5],["A4",1],["D5",1],["B4",1],["C5",3]]};
+const FQ={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+let actx=null,playing=null;
+function play(name,btn){
+  try{
+    if(playing){playing.stop();playing=null;document.querySelectorAll(".tune").forEach(b=>b.textContent="Nghe giai điệu "+b.dataset.t);return}
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    actx.resume&&actx.resume();
+    const beat=0.32,t0=actx.currentTime+0.05,g=actx.createGain();g.gain.value=0.18;g.connect(actx.destination);
+    let t=t0,last=null;
+    for(const [n,d] of TUNES[name]){
+      const m=12*(+n[1]+1)+FQ[n[0]],f=440*2**((m-69)/12);
+      const o=actx.createOscillator(),e=actx.createGain();o.type="triangle";o.frequency.value=f;
+      e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(1,t+0.02);e.gain.exponentialRampToValueAtTime(0.001,t+d*beat*0.95);
+      o.connect(e);e.connect(g);o.start(t);o.stop(t+d*beat);t+=d*beat;last=o;
+    }
+    btn.textContent="Dừng";
+    playing={stop(){try{g.disconnect()}catch(e){}}};
+    last.onended=()=>{if(playing){playing=null;btn.textContent="Nghe giai điệu "+name}};
+  }catch(e){btn.textContent="Máy này không phát được âm thanh"}
+}
+const canSay="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+function say(text){
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.8;
+    const v=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}
+}
+const KEY="noel-quest-10-v2";const LAST=S.length-1;
+let st={name:"",cls:"",open:0,first:[],best:[],cur:-1,pick:[],order:[],done:false};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>st);
+
+function snow(){const b=$("snow");b.innerHTML=Array.from({length:36},()=>{const s=3+Math.random()*5;return `<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(7+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*14).toFixed(1)}s"></i>`}).join("")}
+
+const P=[[60,180],[175,105],[295,175],[415,95],[530,170],[640,100]];
+function map(){
+  const m=$("map");
+  let path=`<path d="M${P.map(p=>p.join(",")).join(" L")}" fill="none" stroke="#e8b23a" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>`;
+  path+=`<g fill="#0a3a27"><path d="M10 250 L45 170 L80 250Z"/><path d="M660 250 L685 195 L710 250Z"/><path d="M260 250 L290 200 L320 250Z"/></g>`;
+  path+=`<circle cx="560" cy="40" r="20" fill="#fdf3d0" opacity=".9"/>`;
+  path+=P.map((p,i)=>{
+    const done=st.best[i]>=3,open=i<=st.open,col=done?"#2f9e5b":open?"#c8102e":"#4d6b5c";
+    const [x,y]=p;
+    return `<g class="st" data-i="${i}" tabindex="${open?0:-1}" role="button" aria-label="Trạm ${i+1}${open?"":", chưa mở"}">
+      <rect x="${x-24}" y="${y-22}" width="48" height="40" rx="6" fill="${col}" stroke="#fff" stroke-width="2"/>
+      <rect x="${x-5}" y="${y-22}" width="10" height="40" fill="#e8b23a"/>
+      <path d="M${x} ${y-22} c-14 -16 -22 -2 0 0 c14 -16 22 -2 0 0" fill="none" stroke="#e8b23a" stroke-width="4"/>
+      <text x="${x}" y="${y+5}" text-anchor="middle">${open?i+1:"?"}</text>
+      <text class="lab" x="${x}" y="${y+38}" text-anchor="middle">${done?"Xong "+st.best[i]+"/4":open?"Đang mở":"Khóa"}</text></g>`}).join("");
+  m.innerHTML=path;
+  m.querySelectorAll(".st").forEach(g=>{const i=+g.dataset.i;const f=()=>{if(i<=st.open&&st.name)openSt(i)};g.onclick=f;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
+}
+
+function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function openSt(i){
+  st.cur=i;st.pick=[-1,-1,-1,-1];st.order=S[i].qs.map(q=>shuffle(q.o.length));save();
+  $("start").hidden=true;$("final").hidden=true;
+  const s=S[i],box=$("station");box.hidden=false;
+  box.innerHTML=`<h2 style="font-size:32px">Trạm ${i+1}. ${esc(s.name)}</h2><p class="unit">${esc(s.unit)}</p>
+  ${s.passage?`<div class="passage" style="margin-top:12px"><b>Đọc đoạn văn sau:</b> ${esc(s.passage)}</div>`:""}
+  ${s.song?`<div class="passage" style="margin-top:12px"><b>Khởi động:</b> nghe giai điệu hai bài hát, hát theo nếu em thuộc lời.<div class="row">${Object.keys(TUNES).map(t=>`<button class="alt tune" data-t="${esc(t)}">Nghe giai điệu ${esc(t)}</button>`).join("")}</div>${canSay?"":`<p class="small">Máy này chưa có giọng đọc tiếng Anh, em đọc kỹ câu hát và chọn từ hợp nghĩa.</p>`}</div>`:""}
+  ${s.qs.map((q,k)=>`<div class="q" id="q${k}"><p><span class="num">Câu ${k+1}.</span>${esc(q.q)}</p>${q.say&&canSay?`<button class="alt say" data-k="${k}" style="margin-bottom:8px">Nghe câu hát</button>`:""}<div class="opts">${st.order[k].map((oi,j)=>`<button class="opt" data-k="${k}" data-o="${oi}" aria-pressed="false">${"ABCD"[j]}. ${esc(q.o[oi])}</button>`).join("")}</div><p class="why" hidden></p></div>`).join("")}
+  <p class="res" id="res" aria-live="polite"></p>
+  <div class="row"><button class="go" id="submit">Nộp trạm ${i+1}</button><button class="alt" id="back">Về bản đồ</button></div>`;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(box.dataset.locked)return;const k=+b.dataset.k;st.pick[k]=+b.dataset.o;box.querySelectorAll(`.opt[data-k="${k}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b));save()});
+  box.querySelectorAll(".tune").forEach(b=>b.onclick=()=>play(b.dataset.t,b));
+  box.querySelectorAll(".say").forEach(b=>b.onclick=()=>say(s.qs[+b.dataset.k].say));
+  delete box.dataset.locked;
+  $("submit").onclick=()=>grade(i);
+  $("back").onclick=home;
+  box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function grade(i){
+  const box=$("station"),s=S[i];
+  if(box.dataset.locked){openSt(i);return}
+  if(st.pick.includes(-1)){$("res").className="res bad";$("res").textContent="Em chọn đủ 4 câu rồi nộp nhé.";return}
+  let c=0;
+  s.qs.forEach((q,k)=>{const ok=st.pick[k]===q.a;if(ok)c++;
+    box.querySelectorAll(`.opt[data-k="${k}"]`).forEach(b=>{const o=+b.dataset.o;if(o===q.a)b.classList.add("right");else if(o===st.pick[k])b.classList.add("wrong")});
+    const w=box.querySelector(`#q${k} .why`);w.hidden=false;w.innerHTML=(ok?"Đúng rồi. ":"Chưa đúng. ")+q.w});
+  box.dataset.locked="1";
+  if(st.first[i]==null)st.first[i]=c;
+  st.best[i]=Math.max(st.best[i]||0,c);
+  const pass=c>=3;
+  if(pass&&st.open<=i)st.open=Math.min(i+1,LAST);
+  if(pass&&i===LAST)st.done=true;
+  save();map();
+  $("res").className="res "+(pass?"ok":"bad");
+  $("res").textContent=pass?`Em đúng ${c}/4 câu. ${i<LAST?"Trạm "+(i+2)+" đã mở!":"Em đã tìm thấy món quà!"}`:`Em đúng ${c}/4 câu. Cần đúng ít nhất 3 câu, em xem lời giải rồi làm lại nhé.`;
+  const row=box.querySelector(".row");
+  row.innerHTML=pass?(i<LAST?`<button class="go" id="nx">Sang trạm ${i+2}</button>`:`<button class="go" id="nx">Mở quà</button>`)+`<button class="alt" id="again">Làm lại trạm này</button>`:`<button class="go" id="again">Làm lại trạm ${i+1}</button><button class="alt" id="back">Về bản đồ</button>`;
+  if($("nx"))$("nx").onclick=()=>i<LAST?openSt(i+1):final();
+  $("again").onclick=()=>openSt(i);
+  if($("back"))$("back").onclick=home;
+}
+
+function code(){let h=7;for(const ch of (st.name+"|"+st.cls+"|"+st.first.join(""))){h=(h*31+ch.charCodeAt(0))>>>0}return "NOEL-"+h.toString(36).toUpperCase().slice(-5).padStart(5,"X")}
+function final(){
+  $("station").hidden=true;$("start").hidden=true;
+  const f=$("final");f.hidden=false;
+  const ft=st.first.reduce((a,b)=>a+(b||0),0),bt=st.best.reduce((a,b)=>a+(b||0),0);
+  const d=new Date(),ds=`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+  f.innerHTML=`<div class="gift"><h2>Merry Christmas!</h2><p>${esc(st.name)}, lớp ${esc(st.cls)} đã tìm thấy quà của ông già Noel.</p><div class="code">${code()}</div>
+  <div class="stats"><div><b>${ft}/${S.length*4}</b>Đúng ở lần làm đầu</div><div><b>${bt}/${S.length*4}</b>Kết quả tốt nhất</div></div><p class="small" style="color:#ffe8e8;margin-top:12px">Ngày ${ds}. Em chụp màn hình phiếu này gửi thầy cô.</p></div>
+  <div class="card"><h3 style="font-size:24px">Em còn yếu phần nào?</h3><p>${S.map((s,i)=>`${esc(s.unit)}: lần đầu ${st.first[i]??0}/4`).join("<br>")}</p>
+  <div class="row"><button class="alt" id="rv">Làm lại một trạm</button><button class="alt" id="reset">Chơi lại từ đầu</button></div></div>`;
+  $("rv").onclick=home;
+  $("reset").onclick=()=>{const n=st.name,c=st.cls;st={name:n,cls:c,open:0,first:[],best:[],cur:-1,pick:[],order:[],done:false};save();map();openSt(0)};
+  f.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function home(){
+  $("station").hidden=true;$("final").hidden=true;$("start").hidden=false;
+  $("nm").value=st.name;$("cl").value=st.cls;
+  $("cont").hidden=!st.name;$("cont").textContent=st.done?"Xem phiếu quà":"Tiếp tục ở trạm "+(st.open+1);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("begin").onclick=()=>{
+  const n=$("nm").value.trim(),c=$("cl").value.trim();
+  if(!n||!c){$("hint").textContent="Em ghi họ tên và lớp trước khi bắt đầu nhé.";return}
+  if(n!==st.name||c!==st.cls){st={name:n,cls:c,open:0,first:[],best:[],cur:-1,pick:[],order:[],done:false}}
+  save();map();openSt(st.done?0:st.open);
+};
+$("cont").onclick=()=>st.done?final():openSt(st.open);
+snow();map();home();
+}
+</script>
+</body>
+</html>
