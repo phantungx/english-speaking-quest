@@ -91,7 +91,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 30px}
   <section class="card" id="station" hidden></section>
   <section id="final" hidden></section>
 </main>
-<footer><p class="small">Trường THPT Quảng Trị. Câu hỏi tự soạn bám nội dung Unit 1 đến 5 sách Tiếng Anh 10 Global Success, chủ đề Giáng sinh. Lời bài hát Jingle Bells (1857) và We Wish You a Merry Christmas (dân ca Anh) thuộc phạm vi công cộng; giai điệu do trang tự phát.</p></footer>
+<footer><p class="small">Trường THPT Quảng Trị. Câu hỏi tự soạn bám nội dung Unit 1 đến 5 sách Tiếng Anh 10 Global Success, chủ đề Giáng sinh. Lời bài hát Jingle Bells (1857) và We Wish You a Merry Christmas (dân ca Anh) thuộc phạm vi công cộng; giai điệu do trang tự phát. Bản 24/12/2026, 13:05.</p></footer>
 
 <script>
 {
@@ -133,6 +133,7 @@ qs:[
 const TUNES={
 "Jingle Bells":[["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",1],["E4",.5],["E4",.5],["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2],["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",1],["E4",.5],["E4",.5],["G4",1],["G4",1],["F4",1],["D4",1],["C4",4]],
 "We Wish You a Merry Christmas":[["G4",1],["C5",1],["C5",.5],["D5",.5],["C5",.5],["B4",.5],["A4",1],["A4",1],["A4",1],["D5",1],["D5",.5],["E5",.5],["D5",.5],["C5",.5],["B4",1],["G4",1],["G4",1],["E5",1],["E5",.5],["F5",.5],["E5",.5],["D5",.5],["C5",1],["A4",1],["G4",.5],["G4",.5],["A4",1],["D5",1],["B4",1],["C5",3]]};
+const MP3={"Jingle Bells":"jingle-bells.mp3","We Wish You a Merry Christmas":"we-wish-you.mp3"};
 const FQ={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 const wavCache={};
 function wavURL(name){
@@ -203,7 +204,7 @@ function openSt(i){
   <p class="res" id="res" aria-live="polite"></p>
   <div class="row"><button class="go" id="submit">Nộp trạm ${i+1}</button><button class="alt" id="back">Về bản đồ</button></div>`;
   box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(box.dataset.locked)return;const k=+b.dataset.k;st.pick[k]=+b.dataset.o;box.querySelectorAll(`.opt[data-k="${k}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b));save()});
-  box.querySelectorAll("audio.tune").forEach(a=>{try{a.src=wavURL(a.dataset.t)}catch(e){a.replaceWith(Object.assign(document.createElement("p"),{className:"small",textContent:"Máy này không phát được giai điệu."}))}});
+  box.querySelectorAll("audio.tune").forEach(a=>{a.onerror=()=>{if(a.dataset.fb)return;a.dataset.fb=1;try{a.src=wavURL(a.dataset.t)}catch(e){}};a.src=MP3[a.dataset.t];a.load()});
   box.querySelectorAll(".say").forEach(b=>b.onclick=()=>say(s.qs[+b.dataset.k].say));
   delete box.dataset.locked;
   $("submit").onclick=()=>grade(i);
